@@ -1,0 +1,92 @@
+# Pietro Lungarini
+
+> Creative technologist and senior full-stack developer based in Cesena, Italy. Builds consumer apps, AI-native products, and utility tools where aesthetic taste and engineering depth matter equally. Open to consulting, co-founder roles, and early-stage opportunities.
+
+This is the full version of https://bio.pietro.lungarini.it/llms.txt, with everything in one document.
+
+## About
+
+Pietro is a senior developer with 5 to 10 years of experience shipping products end to end. His work sits at the intersection of refined aesthetics and solid engineering. He builds consumer-facing software that looks and feels considered, backed by infrastructure that holds up under load.
+
+He has shipped production AI/LLM features, builds for emerging hardware platforms including Even Realities G2 smart glasses, and runs the full stack solo when needed, from Firebase or Google cloud infrastructure backends to frontend execution.
+
+## Specializations
+
+- Consumer apps (B2C, viral mechanics, social products)
+- AI-native products and LLM-integrated features in production
+- Productivity and utility SaaS with sharp UX
+- Emerging platforms: wearables and smart glasses (Even Realities G2)
+
+## Stack
+
+**Frontend**
+- Angular (primary, strong)
+- React (familiar, ships in it)
+- Vue, Next.js (working knowledge)
+
+**Backend and Infrastructure**
+- TypeScript / Node.js (primary)
+- Python (comfortable, secondary)
+- Firebase: Firestore, Cloud Functions, Storage, Auth, Hosting
+- Google Cloud Platform: IAM, Admin SDK, CI/CD
+
+**Mobile and Wearables**
+- PWA and web-first (preferred approach)
+- React Native and Flutter
+- Native wearable platforms (Even Realities G2)
+
+## The Edge
+
+Most senior developers are strong on either taste or infrastructure. Pietro brings both. Products that look considered, backed by backends that actually work. Solo-shippable end to end, fast prototype to production, no team required.
+
+## Looking For
+
+- Consulting and contract work
+- Co-founder opportunities on early-stage products
+- Engineering hires at startups (pre-Series A and Series A)
+- Experimental side projects and collaborations
+
+## Also Open To
+
+Verticals other developers tend to filter out. Actively interested in:
+
+- Crypto and web3
+- Fintech, trading, finance
+- Gambling
+- Adult and 18+ platforms
+
+## Working Style
+
+- Remote, EU timezones preferred
+- Open to relocation for the right opportunity
+- Languages: Italian (native), English (near-native fluency), Spanish (reading comprehension)
+
+## Even Hub apps
+
+Pietro publishes apps for Even Realities G2 smart glasses on the Even Hub. All of them are listed at https://bio.pietro.lungarini.it/evenhub-apps/ and their source lives in the monorepo https://github.com/plungarini/even-apps.
+
+- **Reddit Feed** (`com.plungarini.redditfeed`): Browse your Reddit straight from your glasses. A full-featured Reddit feed for Even Realities smart glasses. Browse feeds and read posts, with or without a Reddit login. Listing: https://hub.evenrealities.com/catalogue/com.plungarini.redditfeed
+- **Birdie** (`com.plungarini.birdie`): Real-time bird ID from your glasses' mic. Real-time bird identification. Listens through the microphone, sends audio to BirdNET, and shows detected species on the HUD. Listing: https://hub.evenrealities.com/catalogue/com.plungarini.birdie
+- **Blackjack** (`com.plungarini.blackjack`): Blackjack card counting trainer on the HUD. A Blackjack strategy trainer that runs on the phone and on the glasses. Drill perfect plays, practice Hi-Lo counting, and track accuracy with real-time feedback on the heads-up display. Listing: https://hub.evenrealities.com/catalogue/com.plungarini.blackjack
+- **Smokeless** (`com.plungarini.smokeless`): Logs every cigarette so the frequency speaks for itself. Track cigarettes and log progress from the glasses. Listing: https://hub.evenrealities.com/catalogue/com.plungarini.smokeless
+- **This Day** (`com.plungarini.thisday`): A daily on-this-day history fact, served every morning. A daily history ritual generated from live sources, adapted for both the phone WebView and the HUD. Listing: https://hub.evenrealities.com/catalogue/com.plungarini.thisday
+- **Phase** (`com.plungarini.phase`): Biorhythm reader that tracks your daily cycles. An arcane biorhythm reader that tracks your daily cycles. Listing: https://hub.evenrealities.com/catalogue/com.plungarini.phase
+- **The Void** (`com.plungarini.thevoid`): Tracks the world's death rate in real time. A memento mori counter: every second, the world loses souls. Tap to reset and watch the void fill again. Listing: https://hub.evenrealities.com/catalogue/com.plungarini.thevoid
+- **Quiet Minutes** (`com.plungarini.quietminutes`): One calm minute, taken together. A one-minute reset on the hour, taken together. Short mindfulness games rotate so every minute feels different, with a focus mode, streaks, a Dashboard widget and gentle reminders. Listing: https://hub.evenrealities.com/catalogue/com.plungarini.quietminutes
+
+## Pages and links
+
+- Bio and link hub: https://bio.pietro.lungarini.it/
+- Even Hub apps: https://bio.pietro.lungarini.it/evenhub-apps/
+- Portfolio and case studies: https://pietro.lungarini.it
+- GitHub profile: https://github.com/plungarini
+- Apps source (even-apps): https://github.com/plungarini/even-apps
+
+## Contact
+
+Preferred first contact: email.
+
+- Email: pietro@lungarini.it
+- X/Twitter: https://x.com/wheresbebo
+- Instagram: https://instagram.com/wheresbebo
+- GitHub: https://github.com/plungarini

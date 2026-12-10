@@ -78,6 +78,19 @@
 		<link rel="manifest" href="/site.webmanifest" />
 
 		<link rel="stylesheet" href="/styles.css" />
+		<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+		<link
+			rel="alternate"
+			type="text/plain"
+			href="/llms.txt"
+			title="LLM-friendly summary"
+		/>
+		<link
+			rel="alternate"
+			type="text/plain"
+			href="/llms-full.txt"
+			title="LLM-friendly full profile"
+		/>
 		<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 		<script
 			defer
@@ -753,6 +766,23 @@
 				text-align: center;
 			}
 
+			.footer-links {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 6px 10px;
+				margin-top: 6px;
+			}
+
+			.footer-links a {
+				color: inherit;
+				text-decoration: none;
+			}
+
+			.footer-links a:hover {
+				color: var(--fg-2, var(--fg-3));
+			}
+
 			/* ── Entrance animation ── */
 			@keyframes fadeUp {
 				from {
@@ -828,7 +858,7 @@
 						"@type": "ItemList",
 						"@id": "https://bio.pietro.lungarini.it/evenhub-apps/#applist",
 						"name": "Even Realities G2 Apps",
-						"numberOfItems": 7,
+						"numberOfItems": 8,
 						"itemListOrder": "https://schema.org/ItemListOrderAscending",
 						"itemListElement": [
 							{
@@ -933,6 +963,21 @@
 									"url": "https://hub.evenrealities.com/catalogue/com.plungarini.thevoid",
 									"identifier": "com.plungarini.thevoid",
 									"image": "https://bio.pietro.lungarini.it/assets/icons/thevoid.svg",
+									"author": { "@id": "https://pietro.lungarini.it/#person" }
+								}
+							},
+							{
+								"@type": "ListItem",
+								"position": 8,
+								"item": {
+									"@type": "SoftwareApplication",
+									"name": "Quiet Minutes",
+									"description": "One calm minute, taken together.",
+									"applicationCategory": "HealthApplication",
+									"operatingSystem": "Even Realities G2",
+									"url": "https://hub.evenrealities.com/catalogue/com.plungarini.quietminutes",
+									"identifier": "com.plungarini.quietminutes",
+									"image": "https://bio.pietro.lungarini.it/assets/icons/quietminutes.svg",
 									"author": { "@id": "https://pietro.lungarini.it/#person" }
 								}
 							}
@@ -1055,7 +1100,7 @@
 							/>
 						</h1>
 						<p class="bio-tag">// full stack web developer</p>
-						<span class="location"><i data-lucide="map-pin"></i> Italy</span>
+						<span class="location"><i data-lucide="map-pin"></i> Cesena, Italy</span>
 					</div>
 				</div>
 
@@ -1365,6 +1410,32 @@
 				</a>
 
 				<a
+					href="https://hub.evenrealities.com/catalogue/com.plungarini.quietminutes"
+					class="app-card"
+					target="_blank"
+					rel="noopener"
+					data-umami-event="project_click"
+					data-umami-event-project="quiet-minutes"
+					data-umami-event-position="8"
+					data-umami-event-location="apps_grid"
+					data-umami-event-destination-type="product"
+				>
+					<div class="app-icon" style="background: var(--pastel-butter)">
+						<img
+							src="/assets/icons/quietminutes.svg"
+							width="20"
+							height="20"
+							alt="Quiet Minutes"
+							class="app-icon-img"
+						/>
+					</div>
+					<div class="app-info">
+						<span class="app-name">Quiet Minutes</span>
+						<span class="app-desc">One calm minute, taken together.</span>
+					</div>
+				</a>
+
+				<a
 					href="https://buymeacoffee.com/wheresbebo"
 					class="link-card bmc-card"
 					target="_blank"
@@ -1372,7 +1443,7 @@
 					data-umami-event="link_click"
 					data-umami-event-link="buymeacoffee"
 					data-umami-event-category="support"
-					data-umami-event-position="8"
+					data-umami-event-position="9"
 					data-umami-event-location="apps_grid"
 				>
 					<div class="bmc-inner">
@@ -1489,6 +1560,44 @@
 					data-umami-event-location="footer"
 					>} pietro.lungarini.it</a
 				>
+
+				<nav class="footer-links" aria-label="Site files">
+					<a
+						href="/sitemap.xml"
+						target="_blank"
+						rel="noopener"
+						data-umami-event="link_click"
+						data-umami-event-link="sitemap"
+						data-umami-event-category="seo"
+						data-umami-event-position="2"
+						data-umami-event-location="footer"
+						>sitemap</a
+					>
+					<span aria-hidden="true">&#183;</span>
+					<a
+						href="/llms.txt"
+						target="_blank"
+						rel="noopener"
+						data-umami-event="link_click"
+						data-umami-event-link="llms"
+						data-umami-event-category="seo"
+						data-umami-event-position="3"
+						data-umami-event-location="footer"
+						>llms.txt</a
+					>
+					<span aria-hidden="true">&#183;</span>
+					<a
+						href="/llms-full.txt"
+						target="_blank"
+						rel="noopener"
+						data-umami-event="link_click"
+						data-umami-event-link="llms-full"
+						data-umami-event-category="seo"
+						data-umami-event-position="4"
+						data-umami-event-location="footer"
+						>llms-full.txt</a
+					>
+				</nav>
 			</footer>
 		</div>
 
