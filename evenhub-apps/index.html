@@ -78,6 +78,19 @@
 		<link rel="manifest" href="/site.webmanifest" />
 
 		<link rel="stylesheet" href="/styles.css" />
+		<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+		<link
+			rel="alternate"
+			type="text/plain"
+			href="/llms.txt"
+			title="LLM-friendly summary"
+		/>
+		<link
+			rel="alternate"
+			type="text/plain"
+			href="/llms-full.txt"
+			title="LLM-friendly full profile"
+		/>
 		<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 		<script
 			defer
@@ -751,6 +764,23 @@
 				font-size: var(--fs-micro);
 				color: var(--fg-3);
 				text-align: center;
+			}
+
+			.footer-links {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 6px 10px;
+				margin-top: 6px;
+			}
+
+			.footer-links a {
+				color: inherit;
+				text-decoration: none;
+			}
+
+			.footer-links a:hover {
+				color: var(--fg-2, var(--fg-3));
 			}
 
 			/* ── Entrance animation ── */
@@ -1530,6 +1560,44 @@
 					data-umami-event-location="footer"
 					>} pietro.lungarini.it</a
 				>
+
+				<nav class="footer-links" aria-label="Site files">
+					<a
+						href="/sitemap.xml"
+						target="_blank"
+						rel="noopener"
+						data-umami-event="link_click"
+						data-umami-event-link="sitemap"
+						data-umami-event-category="seo"
+						data-umami-event-position="2"
+						data-umami-event-location="footer"
+						>sitemap</a
+					>
+					<span aria-hidden="true">&#183;</span>
+					<a
+						href="/llms.txt"
+						target="_blank"
+						rel="noopener"
+						data-umami-event="link_click"
+						data-umami-event-link="llms"
+						data-umami-event-category="seo"
+						data-umami-event-position="3"
+						data-umami-event-location="footer"
+						>llms.txt</a
+					>
+					<span aria-hidden="true">&#183;</span>
+					<a
+						href="/llms-full.txt"
+						target="_blank"
+						rel="noopener"
+						data-umami-event="link_click"
+						data-umami-event-link="llms-full"
+						data-umami-event-category="seo"
+						data-umami-event-position="4"
+						data-umami-event-location="footer"
+						>llms-full.txt</a
+					>
+				</nav>
 			</footer>
 		</div>
 
