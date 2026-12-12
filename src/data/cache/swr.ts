@@ -1,28 +1,37 @@
 export interface CachedValueOptions<T> {
 	load: () => Promise<T>;
 	ttlMs: number;
+	/** How long a value may be served at all: the gap to `ttlMs` is the grace past its lifetime. */
 	maxStaleMs: number;
+	/** The lifetime of one loaded value, when it is not the same for all (`ttlMs` otherwise). */
+	ttlFor?: (value: T, now: number) => number;
 	retryMs: number;
 	/** How long a stale read waits for the refresh: Cloud Run throttles the CPU between requests. */
 	staleWaitMs?: number;
+	/** How long a read with nothing cached waits for the first load. */
+	coldWaitMs?: number;
 	now?: () => number;
 }
 
 export interface CachedValue<T> {
-	/** Never rejects; `null` only while nothing has ever loaded. */
+	/** Never rejects; `null` while nothing has loaded yet. */
 	get(): Promise<T | null>;
 }
 
 export function createCachedValue<T>(options: CachedValueOptions<T>): CachedValue<T> {
-	const { load, ttlMs, maxStaleMs, retryMs, staleWaitMs = 600, now = Date.now } = options;
-	let entry: { value: T; loadedAt: number } | null = null;
+	const { load, ttlMs, maxStaleMs, retryMs, ttlFor, now = Date.now } = options;
+	const grace = maxStaleMs - ttlMs;
+	const { staleWaitMs = 600, coldWaitMs = 800 } = options;
+	let entry: { value: T; freshUntil: number; staleUntil: number } | null = null;
 	let failedAt: number | null = null;
 	let inFlight: Promise<void> | null = null;
 
 	async function run(): Promise<void> {
 		try {
 			const value = await load();
-			entry = { value, loadedAt: now() };
+			const loadedAt = now();
+			const lifetime = ttlFor ? ttlFor(value, loadedAt) : ttlMs;
+			entry = { value, freshUntil: loadedAt + lifetime, staleUntil: loadedAt + lifetime + grace };
 			failedAt = null;
 		} catch {
 			// Adapters log their own failures; here the last good value simply stays.
@@ -40,18 +49,26 @@ export function createCachedValue<T>(options: CachedValueOptions<T>): CachedValu
 		return inFlight;
 	}
 
+	/** Read through a function: the load assigns `entry` behind the type checker's back. */
+	function currentValue(): T | null {
+		return entry ? entry.value : null;
+	}
+
 	return {
 		async get() {
 			if (entry) {
-				const age = now() - entry.loadedAt;
-				if (age < ttlMs) return entry.value;
-				if (age < maxStaleMs) {
+				const time = now();
+				if (time < entry.freshUntil) return entry.value;
+				if (time < entry.staleUntil) {
 					await waitAtMost(refresh(), staleWaitMs);
 					return entry.value;
 				}
+				await refresh();
+				return entry.value;
 			}
-			await refresh();
-			return entry ? entry.value : null;
+			// The load keeps running: the caller answers with its fallback in the meantime.
+			await waitAtMost(refresh(), coldWaitMs);
+			return currentValue();
 		},
 	};
 }

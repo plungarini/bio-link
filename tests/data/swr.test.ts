@@ -13,6 +13,28 @@ function setup(load: () => Promise<string>) {
 	return { cache, advance: (ms: number) => (time += ms) };
 }
 
+describe('createCachedValue with a lifetime per value', () => {
+	it('keeps a value fresh for the time its own lifetime says, and as long past it as the grace allows', async () => {
+		let time = 0;
+		const load = vi.fn<() => Promise<string>>().mockResolvedValueOnce('a').mockResolvedValue('b');
+		const cache = createCachedValue({
+			load,
+			ttlMs: 100,
+			maxStaleMs: 1000, // 900 ms of grace past the lifetime
+			ttlFor: () => 5000,
+			retryMs: 50,
+			now: () => time,
+		});
+		await cache.get();
+		time = 4999;
+		expect(await cache.get()).toBe('a');
+		expect(load).toHaveBeenCalledTimes(1);
+		time = 5001;
+		expect(await cache.get()).toBe('b');
+		expect(load).toHaveBeenCalledTimes(2);
+	});
+});
+
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 describe('createCachedValue', () => {
@@ -91,5 +113,34 @@ describe('createCachedValue', () => {
 		expect(load).toHaveBeenCalledTimes(1);
 		advance(50);
 		expect(await cache.get()).toBe('a');
+	});
+
+	it('answers null after the cold wait and keeps the load running', async () => {
+		let finish: (value: string) => void = () => {};
+		const load = vi.fn(() => new Promise<string>((resolve) => (finish = resolve)));
+		const cache = createCachedValue({
+			load,
+			ttlMs: 100,
+			maxStaleMs: 1000,
+			retryMs: 50,
+			coldWaitMs: 5,
+		});
+		expect(await cache.get()).toBeNull();
+		finish('a');
+		await settle();
+		expect(await cache.get()).toBe('a');
+		expect(load).toHaveBeenCalledTimes(1);
+	});
+
+	it('waits about 800 ms on a cold start by default', async () => {
+		vi.useFakeTimers();
+		const { cache } = setup(() => new Promise<string>(() => {}));
+		let answer: string | null | undefined;
+		void cache.get().then((value) => (answer = value));
+		await vi.advanceTimersByTimeAsync(799);
+		expect(answer).toBeUndefined();
+		await vi.advanceTimersByTimeAsync(1);
+		expect(answer).toBeNull();
+		vi.useRealTimers();
 	});
 });
