@@ -1,7 +1,7 @@
 # ARCHITECTURE.md
 
 Rules for `bio-link`. Apply with judgment. Extend this file by adding rules or directions only, never
-inventories. How to edit links, run and deploy lives in `README.md`.
+inventories. How to edit links, run and deploy lives in `docs/operations.md`.
 
 ## Goal
 
@@ -42,7 +42,7 @@ Never the other way round. Outside a module, import from its `index.ts` barrel; 
 
 - **S**: one repository per upstream, one builder per document, one component per visual block.
 - **O**: a new link kind or social icon is a schema enum value, a component and one registry line (also
-  list it in `README.md` and the template script). No growing `if` chains in pages. The apps page picks
+  list it in `docs/operations.md` and the template script). No growing `if` chains in pages. The apps page picks
   the link kinds it shows.
 - **L**: any adapter behind a port (live, default, fake) is interchangeable and never throws to a page.
 - **I**: a component takes only the fields it renders.
