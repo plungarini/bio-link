@@ -1,15 +1,18 @@
 ---
 import ArrowRight from '@lucide/astro/icons/arrow-right';
-import { linkAttributes } from '../../core/content';
+import { PERSON } from '../../config/person';
+import { SITE } from '../../config/site';
+import { isOwnProfile, linkAttributes } from '../../core/content';
 import type { LinkEntryProps } from './link-entry';
 import './link-card.css';
 
 type Props = LinkEntryProps;
 
 const { title, description, url, tracking } = Astro.props;
+const me = isOwnProfile(url, [PERSON.githubUrl, SITE.portfolioUrl]);
 ---
 
-<a href={url} class="link-card" {...linkAttributes(url)} {...tracking}>
+<a href={url} class="link-card" {...linkAttributes(url, false, me)} {...tracking}>
 	<div class="link-info">
 		<span class="link-title">{title}</span>
 		<span class="link-desc">{description}</span>
