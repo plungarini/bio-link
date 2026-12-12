@@ -1,0 +1,6 @@
+.apps {
+	display: flex;
+	flex-direction: column;
+	gap: var(--sp-3);
+	animation: fadeUp 420ms cubic-bezier(0.22, 0.61, 0.36, 1) 100ms both;
+}

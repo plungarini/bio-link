@@ -1,0 +1,14 @@
+---
+import { SITE } from '../../config/site';
+import { linkAttributes } from '../../core/content';
+import './app-card.css';
+
+const hubUrl = new URL('/', SITE.hubCatalogueUrl).href;
+---
+
+<a href={hubUrl} class="app-card" {...linkAttributes(hubUrl)}>
+	<div class="app-info">
+		<span class="app-name">App list temporarily unavailable</span>
+		<span class="app-desc">Browse the apps on the Even Hub in the meantime.</span>
+	</div>
+</a>
