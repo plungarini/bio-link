@@ -10,7 +10,7 @@ export function buildHomeJsonLd(facts: SiteFacts, modified?: string): object {
 		name: facts.title,
 		description: facts.description,
 		...(modified && { dateModified: modified }),
-		inLanguage: 'en',
+		inLanguage: facts.language,
 		mainEntity: personRef(facts),
 		isPartOf: websiteRef(facts),
 		hasPart: [{ '@id': `${facts.url}${facts.appsPath}#collectionpage` }],

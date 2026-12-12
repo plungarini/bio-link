@@ -1,5 +1,5 @@
-# Checks only. Deployment is not done in Actions: Firebase App Hosting deploys `master`
-# through its own GitHub integration.
+# Checks only. Deployment is not done in Actions: the App Hosting backend `bio-link` is connected to this
+# repository and rolls out every push to `master` itself.
 name: CI
 
 on:

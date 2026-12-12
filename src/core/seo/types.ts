@@ -19,6 +19,8 @@ export interface PersonFacts {
 export interface SiteFacts {
 	/** Origin, without a trailing slash. */
 	url: string;
+	/** BCP 47 code of the language the pages are written in. */
+	language: string;
 	title: string;
 	description: string;
 	email: string;

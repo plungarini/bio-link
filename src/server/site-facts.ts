@@ -6,6 +6,7 @@ const absolute = (path: string) => new URL(path, SITE.url).href;
 
 export const siteFacts: SiteFacts = {
 	url: SITE.url,
+	language: SITE.language,
 	title: SITE.title,
 	description: SITE.description,
 	email: SITE.email,

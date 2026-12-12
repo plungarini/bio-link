@@ -10,6 +10,7 @@ export function statsApp(id: string, name: string, extra: Partial<StatsApp> = {}
 		name,
 		tagline: `${name} tagline.`,
 		category: [],
+		tags: [],
 		createdAt: '2026-05-01T00:00:00Z',
 		stats: {},
 		...extra,
@@ -22,6 +23,7 @@ export function snapshot(...apps: StatsApp[]): StatsSnapshot {
 
 export const FACTS: SiteFacts = {
 	url: 'https://bio.pietro.lungarini.it',
+	language: 'en',
 	title: 'Pietro Lungarini',
 	description: 'Site description.',
 	email: 'pietro@lungarini.it',

@@ -9,7 +9,7 @@ import PitchForm from '../../components/pitch/PitchForm.astro';
 import Profile from '../../components/profile/Profile.astro';
 import TopBar from '../../components/theme/TopBar.astro';
 import { APPS_PAGE, SITE } from '../../config/site';
-import { buildAppsJsonLd, serializeJsonLd } from '../../core/seo';
+import { buildAppsJsonLd, serializeJsonLd, withSocialProfiles } from '../../core/seo';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { loadAppsPage, setPageCache, siteFacts } from '../../server';
 
@@ -20,7 +20,7 @@ const { path, title, description, heading, intro } = APPS_PAGE;
 const { ogImage } = APPS_PAGE;
 const image = { url: new URL(ogImage.path, SITE.url).href, width: ogImage.width, height: ogImage.height };
 const jsonLd = serializeJsonLd(
-	buildAppsJsonLd(siteFacts, { path, title, description, image, modified }, catalog),
+	buildAppsJsonLd(withSocialProfiles(siteFacts, socialLinks), { path, title, description, image, modified }, catalog),
 );
 ---
 

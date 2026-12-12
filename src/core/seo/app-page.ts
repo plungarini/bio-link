@@ -28,7 +28,7 @@ export function buildAppJsonLd(facts: SiteFacts, page: PageFacts, app: AppListin
 			webPageNode(facts, page, pageUrl, appRef),
 			breadcrumbNode(facts, pageUrl, app.name),
 			{
-				...appNode(app, personRef(facts)),
+				...appNode(app, personRef(facts), facts.language),
 				...(page.modified && { dateModified: page.modified }),
 				...appRef,
 			},
@@ -46,7 +46,7 @@ function webPageNode(facts: SiteFacts, page: PageFacts, pageUrl: string, appRef:
 		name: page.title,
 		description: page.description,
 		...(page.modified && { dateModified: page.modified }),
-		inLanguage: 'en',
+		inLanguage: facts.language,
 		isPartOf: websiteRef(facts),
 		creator: personRef(facts),
 		mainEntity: appRef,

@@ -4,6 +4,9 @@ export const SITE = {
 	url: 'https://bio.pietro.lungarini.it',
 	host: 'bio.pietro.lungarini.it',
 	name: 'Pietro Lungarini',
+	language: 'en',
+	/** Meta robots of every indexable page: full previews allowed. */
+	robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
 	title: 'Pietro Lungarini · Full stack web developer',
 	description:
 		'Pietro Lungarini, full stack web developer building consumer apps, AI products, and apps for Even Realities G2 smart glasses.',
@@ -11,13 +14,13 @@ export const SITE = {
 	location: 'Cesena, Italy',
 	email: 'pietro@lungarini.it',
 	portfolioUrl: 'https://pietro.lungarini.it',
-	social: { x: 'https://x.com/wheresbebo', instagram: 'https://instagram.com/wheresbebo' },
 	twitterHandle: '@wheresbebo',
 	avatarPath: '/assets/avatar.jpeg',
 	ogImage: {
-		path: '/assets/og/og-preview.png',
+		path: '/og.jpg',
 		width: 1200,
 		height: 630,
+		type: 'image/jpeg',
 		alt: 'Pietro Lungarini, full stack web developer',
 	},
 	umami: {
@@ -38,9 +41,10 @@ export const APPS_PAGE = {
 	description:
 		'Apps by Pietro Lungarini for Even Realities G2 smart glasses, available on the Even Hub, with live likes, installs and weekly users.',
 	ogImage: {
-		path: '/assets/og/og-apps.png',
+		path: '/evenhub-apps/og.jpg',
 		width: 1200,
 		height: 630,
+		type: 'image/jpeg',
 		alt: 'Even Realities G2 apps by Pietro Lungarini',
 	},
 } as const;

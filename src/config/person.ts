@@ -37,12 +37,8 @@ export const PERSON: PersonFacts = {
 		'Progressive Web Apps',
 		'Consumer apps',
 	],
-	sameAs: [
-		'https://x.com/wheresbebo',
-		'https://instagram.com/wheresbebo',
-		'https://github.com/plungarini',
-		'https://buymeacoffee.com/wheresbebo',
-	],
+	/** Profiles beyond the social links, which come live from the content repository. */
+	sameAs: ['https://buymeacoffee.com/wheresbebo'],
 	githubUrl: 'https://github.com/plungarini',
 	supportUrl: 'https://buymeacoffee.com/wheresbebo',
 	sourceCode: {
