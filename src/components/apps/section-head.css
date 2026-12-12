@@ -1,0 +1,26 @@
+.section-head {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding-top: var(--sp-1);
+	animation: fadeUp 420ms cubic-bezier(0.22, 0.61, 0.36, 1) 60ms both;
+}
+
+.section-eyebrow {
+	font-family: var(--font-mono);
+	font-size: var(--fs-micro);
+	letter-spacing: var(--ls-eyebrow);
+	text-transform: uppercase;
+	color: var(--fg-3);
+}
+
+.section-head h2 {
+	font-size: var(--fs-h3);
+	color: var(--fg-1);
+}
+
+.section-desc {
+	font-size: var(--fs-small);
+	color: var(--fg-3);
+	line-height: var(--lh-body);
+}

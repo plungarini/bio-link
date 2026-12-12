@@ -1,0 +1,19 @@
+---
+import { homeLinkTracking, type HomeLink } from '../../core/content';
+import LinkEntry from './LinkEntry.astro';
+import './links.css';
+
+interface Props {
+	links: HomeLink[];
+}
+
+const { links } = Astro.props;
+---
+
+<nav class="links">
+	{
+		links.map((link, index) => (
+			<LinkEntry link={link} tracking={homeLinkTracking(link, index + 1, 'main_links')} />
+		))
+	}
+</nav>

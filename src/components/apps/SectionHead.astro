@@ -1,0 +1,15 @@
+---
+import './section-head.css';
+
+interface Props {
+	heading: string;
+	intro: string;
+}
+
+const { heading, intro } = Astro.props;
+---
+
+<div class="section-head">
+	<h2>{heading}</h2>
+	<p class="section-desc">{intro}</p>
+</div>

@@ -1,0 +1,43 @@
+---
+import Download from '@lucide/astro/icons/download';
+import Eye from '@lucide/astro/icons/eye';
+import Heart from '@lucide/astro/icons/heart';
+import Users from '@lucide/astro/icons/users';
+import { formatFull, totalStats, type AppListing } from '../../core/apps';
+import './stats-summary.css';
+
+interface Props {
+	apps: AppListing[];
+}
+
+const totals = totalStats(Astro.props.apps);
+
+const entries = [
+	{ Icon: Heart, label: 'Total likes', value: totals.likes },
+	{ Icon: Download, label: 'Total installs', value: totals.installs },
+	{ Icon: Eye, label: 'Total views', value: totals.views },
+	{ Icon: Users, label: 'Weekly users', value: totals.weeklyUsers },
+].flatMap(({ Icon, label, value }) => (value ? [{ Icon, label, value: formatFull(value) }] : []));
+---
+
+{
+	entries.length > 0 && (
+		<section class="stats-summary">
+			<p class="stats-summary-label">// they love my work</p>
+			<div class="stats-summary-card">
+				<div class="stats-summary-accent" />
+				<dl class="stats-summary-grid">
+					{entries.map(({ Icon, label, value }) => (
+						<div class="stats-summary-cell">
+							<dt>
+								<Icon />
+								{label}
+							</dt>
+							<dd>{value}</dd>
+						</div>
+					))}
+				</dl>
+			</div>
+		</section>
+	)
+}

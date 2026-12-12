@@ -1,0 +1,67 @@
+.app-stats {
+	flex-shrink: 0;
+	display: inline-flex;
+	align-items: center;
+	margin-left: auto;
+	background: var(--bg-sunken);
+	border: 1px solid var(--border-1);
+	border-radius: var(--r-sm);
+	font-family: var(--font-mono);
+	font-size: 11px;
+	font-variant-numeric: tabular-nums;
+	line-height: 16px;
+	white-space: nowrap;
+	color: var(--fg-3);
+}
+
+.app-stat {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	padding: 1px 5px;
+}
+
+.app-stat + .app-stat {
+	border-left: 1px solid var(--border-1);
+}
+
+.app-stat svg {
+	width: 10px;
+	height: 10px;
+	flex-shrink: 0;
+}
+
+/* Phones: same look as the GitHub card's footer. The negative margins undo the card's padding. */
+@media (max-width: 519px) {
+	.app-stats {
+		grid-area: 3 / 1 / auto / -1;
+		display: flex;
+		justify-content: space-between;
+		gap: var(--sp-4);
+		margin: calc(var(--sp-4) - 3px) calc(-1 * var(--sp-5)) calc(-1 * var(--sp-4));
+		padding: var(--sp-3) var(--sp-5);
+		border-width: 1px 0 0;
+		border-radius: 0;
+		font-family: var(--font-body);
+		font-size: var(--fs-small);
+		line-height: var(--lh-snug);
+	}
+
+	.app-stat {
+		gap: var(--sp-2);
+		padding: 0;
+	}
+
+	.app-stat + .app-stat {
+		border-left: 0;
+	}
+
+	.app-stat:only-child {
+		margin-inline: auto;
+	}
+
+	.app-stat svg {
+		width: 14px;
+		height: 14px;
+	}
+}

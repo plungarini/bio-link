@@ -1,0 +1,45 @@
+/* ── Buy Me a Coffee card ── */
+.bmc-card {
+	background: var(--pastel-butter) !important;
+	border-color: oklch(87% 0.072 90) !important;
+}
+
+.bmc-card:hover {
+	background: oklch(90% 0.072 92) !important;
+}
+
+/* Force dark text — butter bg is always light */
+.bmc-card .link-title {
+	color: oklch(26% 0.025 60) !important;
+}
+
+.bmc-card .link-desc {
+	color: oklch(45% 0.022 60) !important;
+}
+
+.bmc-card .link-arrow {
+	color: oklch(52% 0.018 60) !important;
+}
+
+.bmc-inner {
+	display: flex;
+	align-items: center;
+	gap: var(--sp-3);
+	flex: 1;
+	min-width: 0;
+}
+
+.bmc-icon {
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	color: oklch(50% 0.09 60);
+}
+
+.bmc-icon svg {
+	width: 20px;
+	height: 20px;
+}

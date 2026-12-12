@@ -1,0 +1,13 @@
+/* The two pages lay the bar out differently: home has no back button. */
+.top-bar {
+	display: flex;
+}
+
+.page-home .top-bar {
+	justify-content: flex-end;
+}
+
+.page-apps .top-bar {
+	align-items: center;
+	justify-content: space-between;
+}

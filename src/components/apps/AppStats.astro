@@ -1,0 +1,38 @@
+---
+import Download from '@lucide/astro/icons/download';
+import Heart from '@lucide/astro/icons/heart';
+import Users from '@lucide/astro/icons/users';
+import { formatCount } from '../../core/apps';
+import './app-stats.css';
+
+interface Props {
+	likes?: number;
+	installs?: number;
+	weeklyUsers?: number;
+}
+
+const { likes, installs, weeklyUsers } = Astro.props;
+
+const entries = [
+	{ Icon: Heart, value: likes, one: 'like', many: 'likes' },
+	{ Icon: Download, value: installs, one: 'install', many: 'installs' },
+	{ Icon: Users, value: weeklyUsers, one: 'weekly user', many: 'weekly users' },
+].flatMap(({ Icon, value, one, many }) => {
+	if (!value) return [];
+	const text = formatCount(value);
+	return [{ Icon, text, label: `${text} ${value === 1 ? one : many}` }];
+});
+---
+
+{
+	entries.length > 0 && (
+		<span class="app-stats">
+			{entries.map(({ Icon, text, label }) => (
+				<span class="app-stat" role="img" aria-label={label} title={label}>
+					<Icon />
+					{text}
+				</span>
+			))}
+		</span>
+	)
+}

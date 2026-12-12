@@ -1,0 +1,70 @@
+---
+import { SITE } from '../../config/site';
+import type { GithubProfile } from '../../core/github';
+import GithubIcon from '../icons/GithubIcon.astro';
+import GithubFooterDetails from './GithubFooterDetails.astro';
+import './gh-card.css';
+
+interface Props {
+	profile: GithubProfile;
+}
+
+const { login, name, bio, avatarUrl, repos, followers, following, stars } = Astro.props.profile;
+
+const counts = [
+	{ label: 'Repositories', value: repos },
+	{ label: 'Followers', value: followers },
+	{ label: 'Following', value: following },
+	{ label: 'Stars', value: stars },
+];
+---
+
+<section class="gh-section">
+	<p class="gh-label">// find me on github</p>
+	<a
+		href={`https://github.com/${login}`}
+		class="gh-card"
+		target="_blank"
+		rel="noopener"
+		data-umami-event="project_click"
+		data-umami-event-project="github-profile"
+		data-umami-event-position="1"
+		data-umami-event-location="profile_card"
+		data-umami-event-destination-type="repo"
+	>
+		<div class="gh-body">
+			<div class="gh-top">
+				<div class="gh-identity">
+					<div class="gh-username">{login}</div>
+					<div class="gh-handle">github.com/{login}</div>
+				</div>
+				{
+					avatarUrl && (
+						<img class="gh-avatar" src={avatarUrl} alt={login} width="64" height="64" loading="lazy" />
+					)
+				}
+			</div>
+			<div>
+				<div class="gh-name">{name}</div>
+				<p class="gh-bio">{bio}</p>
+			</div>
+			<div class="gh-stats">
+				{
+					counts.map(({ label, value }) => (
+						<div class="gh-stat">
+							<span class="gh-stat-val">{value ?? '—'}</span><span class="gh-stat-label">{label}</span>
+						</div>
+					))
+				}
+			</div>
+		</div>
+		<div class="gh-footer">
+			<GithubFooterDetails website={new URL(SITE.portfolioUrl).host} />
+			<div class="gh-footer-spacer"></div>
+			<span class="gh-mark">
+				<GithubIcon />
+			</span>
+		</div>
+		<div class="gh-accent"></div>
+	</a>
+</section>
