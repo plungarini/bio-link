@@ -1,0 +1,7 @@
+{
+	"apphosting": {
+		"backendId": "bio-link",
+		"rootDir": "/",
+		"ignore": ["node_modules", ".git", ".docs", ".claude", "dist", ".astro", "firebase-debug.log"]
+	}
+}
