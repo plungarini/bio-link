@@ -1,0 +1,69 @@
+---
+import type { GithubRepo } from '../../core/github';
+import GithubIcon from '../icons/GithubIcon.astro';
+import { LANGUAGE_COLORS } from './language-colors';
+import './repo-card.css';
+
+interface Props {
+	repo: GithubRepo;
+}
+
+const { owner, name, description, language, url, avatarUrl, stars, forks, issues } = Astro.props.repo;
+const color = LANGUAGE_COLORS[language];
+
+const counts = [
+	{ label: 'Stars', value: stars },
+	{ label: 'Forks', value: forks },
+	{ label: 'Issues', value: issues },
+];
+---
+
+<section class="repo-section">
+	<p class="repo-label">// the source is out there — go take a look</p>
+	<a
+		href={url}
+		class="repo-card"
+		target="_blank"
+		rel="noopener"
+		id="repoCard"
+		data-umami-event="project_click"
+		data-umami-event-project={name}
+		data-umami-event-position="1"
+		data-umami-event-location="repo_card"
+		data-umami-event-destination-type="repo"
+	>
+		<div class="repo-accent"></div>
+		<div class="repo-body">
+			<div class="repo-top">
+				<div class="repo-name">
+					<span>{owner}/</span>{name}
+				</div>
+				{
+					avatarUrl && (
+						<img class="repo-avatar" src={avatarUrl} alt={owner} width="56" height="56" loading="lazy" />
+					)
+				}
+			</div>
+			<p class="repo-desc">{description}</p>
+			<div class="repo-stats">
+				{
+					counts.map(({ label, value }) => (
+						<div class="repo-stat">
+							<span class="repo-stat-val">{value ?? '—'}</span>
+							<span class="repo-stat-label">{label}</span>
+						</div>
+					))
+				}
+			</div>
+		</div>
+		<div class="repo-footer">
+			<div class="repo-lang">
+				<span class="repo-lang-dot" style={color ? `background: ${color}` : undefined}></span>
+				<span>{language}</span>
+			</div>
+			<span class="repo-gh-icon">
+				<GithubIcon />
+			</span>
+		</div>
+	</a>
+</section>
