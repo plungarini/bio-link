@@ -31,6 +31,10 @@ Data files (default content, tokens, SVG paths) may exceed the cap if they hold 
 | Components | `src/components/` | Props in, HTML out. No data fetching | core (types, pure helpers), config |
 | Client | `src/client/` | The few browser scripts | nothing |
 | Layouts, pages | `src/layouts/`, `src/pages/` | Compose only | everything above |
+| Stats worker | `server/` | The Cloudflare Worker behind the stats API, deployed on its own. Same layering inside: one file per route or concern | nothing from `src/` |
+
+`server.mjs` is only the production entry: what it does lives in `src/server/node/`, in plain JavaScript
+because Node runs it unbuilt.
 
 Never the other way round. Outside a module, import from its `index.ts` barrel; barrels only re-export.
 
@@ -65,6 +69,6 @@ Never the other way round. Outside a module, import from its `index.ts` barrel; 
 - Folders and files are kebab-case, components PascalCase. No `utils.ts`, `helpers.ts`, `common.ts`.
 - Comments are rare and state a why. No em dash in user-facing copy.
 - `tests/` mirrors `src/`. Core and data are tested directly with fakes. A bug fix starts with a failing test.
-- Done means: `npm run typecheck`, `npm test`, `npm run build`, then a browser check of both pages in both
+- Done means: `npm run typecheck`, `npm test`, `npm run build`, then a browser check of each kind of page in both
   themes.
 - Plans, notes and scratch files go in the gitignored `.docs/`.
