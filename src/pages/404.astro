@@ -1,0 +1,22 @@
+---
+import SectionHead from '../components/apps/SectionHead.astro';
+import Footer from '../components/footer/Footer.astro';
+import LinkCard from '../components/links/LinkCard.astro';
+import TopBar from '../components/theme/TopBar.astro';
+import { SITE } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../components/links/links.css';
+---
+
+<BaseLayout
+	pageClass="page-apps page-404"
+	title={`Page not found · ${SITE.name}`}
+	description="This page does not exist."
+>
+	<TopBar back />
+	<SectionHead heading="Page not found" intro="There is nothing at this address." />
+	<nav class="links">
+		<LinkCard title="Back to the home page" description={SITE.host} url="/" tracking={{}} />
+	</nav>
+	<Footer />
+</BaseLayout>
