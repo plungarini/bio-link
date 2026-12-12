@@ -1,0 +1,25 @@
+---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import { linkAttributes } from '../../core/content';
+import type { LinkEntryProps } from './link-entry';
+import RefGlasses from './RefGlasses.astro';
+import './ref-card.css';
+
+type Props = LinkEntryProps;
+
+const { title, description, note, url, tracking } = Astro.props;
+---
+
+<a href={url} class="ref-card" {...linkAttributes(url, true)} {...tracking}>
+	<span class="ref-stage" aria-hidden="true">
+		<RefGlasses />
+	</span>
+	<span class="ref-body">
+		<span class="ref-info">
+			<span class="ref-title">{title}</span>
+			<span class="ref-desc">{description}</span>
+			{note && <span class="ref-note">{note}</span>}
+		</span>
+		<span class="ref-arrow"><ArrowRight /></span>
+	</span>
+</a>
