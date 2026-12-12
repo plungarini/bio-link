@@ -1,1 +1,10 @@
 .claude/
+.docs/
+node_modules/
+dist/
+.astro/
+.apphosting/
+.firebase/
+.env
+.env.*
+*.log
