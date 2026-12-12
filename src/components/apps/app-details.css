@@ -1,18 +1,13 @@
-/* Same build as the stats card: mono label, surface card, pastel accent line (here the app's own). */
-.app-about {
+/* The button, the description and the stats stack like the cards of the apps list. */
+.app-detail {
 	display: flex;
 	flex-direction: column;
 	gap: var(--sp-3);
-	animation: fadeUp var(--dur-slow) var(--ease-out) 120ms both;
 }
 
-.app-about-label {
-	font-family: var(--font-mono);
-	font-size: var(--fs-small);
-	font-weight: var(--fw-body);
-	line-height: inherit;
-	letter-spacing: inherit;
-	color: var(--fg-3);
+/* Same build as the stats card: surface card, pastel accent line (here the app's own). No label: the page already says whose app this is. */
+.app-about {
+	animation: fadeUp var(--dur-slow) var(--ease-out) 120ms both;
 }
 
 .app-about-card {
