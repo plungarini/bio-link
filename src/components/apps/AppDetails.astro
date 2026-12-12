@@ -25,10 +25,7 @@ const sections = body ? parseDescription(body) : [];
 </nav>
 {
 	sections.length > 0 && (
-		<section class="app-about" aria-labelledby="app-about-label">
-			<h2 class="app-about-label" id="app-about-label">
-				// about {app.name.toLowerCase()}
-			</h2>
+		<section class="app-about" aria-label={`About ${app.name}`}>
 			<div class="app-about-card">
 				<div class="app-about-accent" style={`background: var(--pastel-${app.color})`} />
 				<div class="app-about-body">
