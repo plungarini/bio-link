@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import config from '../../astro.config.mjs';
+import { SPECULATION_JSON } from '../../src/config/speculation-rules.mjs';
 import { THEME_SCRIPT, THEME_STORAGE_KEY } from '../../src/config/theme-script.mjs';
 
 const csp = config.security?.csp;
@@ -11,6 +12,11 @@ const directives = csp.directives ?? [];
 describe('content security policy', () => {
 	it('allows the theme script by the hash of the text the page renders', () => {
 		const hash = `sha256-${createHash('sha256').update(THEME_SCRIPT).digest('base64')}`;
+		expect(script.hashes).toContain(hash);
+	});
+
+	it('allows the prefetch rules by the hash of the text the page renders', () => {
+		const hash = `sha256-${createHash('sha256').update(SPECULATION_JSON).digest('base64')}`;
 		expect(script.hashes).toContain(hash);
 	});
 

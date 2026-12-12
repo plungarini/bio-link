@@ -1,9 +1,10 @@
 import node from '@astrojs/node';
 import { createHash } from 'node:crypto';
+import { SPECULATION_JSON } from './src/config/speculation-rules.mjs';
 import { THEME_SCRIPT } from './src/config/theme-script.mjs';
 import { defineConfig } from 'astro/config';
 
-const themeScriptHash = `sha256-${createHash('sha256').update(THEME_SCRIPT).digest('base64')}`;
+const hashOf = (text) => `sha256-${createHash('sha256').update(text).digest('base64')}`;
 
 export default defineConfig({
 	site: 'https://bio.pietro.lungarini.it',
@@ -11,12 +12,12 @@ export default defineConfig({
 	adapter: node({ mode: 'standalone' }),
 	trailingSlash: 'always',
 	security: {
-		// Astro hashes its own scripts and styles; the theme script and the analytics are named here.
+		// Astro hashes its own scripts and styles; the theme script, the prefetch rules and the analytics are named here.
 		csp: {
 			algorithm: 'SHA-256',
 			scriptDirective: {
 				resources: ["'self'", 'https://cloud.umami.is'],
-				hashes: [themeScriptHash],
+				hashes: [hashOf(THEME_SCRIPT), hashOf(SPECULATION_JSON)],
 			},
 			// Components set a few `style` attributes, such as each app's pastel colour.
 			styleDirective: { resources: ["'self'", { resource: "'unsafe-inline'", kind: 'attribute' }] },

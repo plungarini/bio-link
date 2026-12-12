@@ -13,6 +13,7 @@ import '../styles/motion.css';
 
 import FontPreloads from '../components/head/FontPreloads.astro';
 import SeoHead from '../components/head/SeoHead.astro';
+import Speculation from '../components/head/Speculation.astro';
 import ThemeScript from '../components/head/ThemeScript.astro';
 import { siteFacts } from '../server';
 
@@ -37,6 +38,7 @@ const { pageClass, ...head } = Astro.props;
 		<ThemeScript />
 		<FontPreloads />
 		<SeoHead {...head} siteUrl={siteFacts.url} />
+		<Speculation />
 	</head>
 	<body class={pageClass}>
 		<div class="grain"></div>
