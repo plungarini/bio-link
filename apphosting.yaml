@@ -6,8 +6,9 @@ runConfig:
   memoryMiB: 512
 
 scripts:
-  buildCommand: npm run build
-  runCommand: node dist/server/entry.mjs
+  # A failing type check or test stops the deploy.
+  buildCommand: npm run typecheck && npm test && npm run build
+  runCommand: node server.mjs
 
 env:
   - variable: HOST

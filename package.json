@@ -10,7 +10,7 @@
 	"scripts": {
 		"dev": "astro dev",
 		"build": "astro build",
-		"start": "node dist/server/entry.mjs",
+		"start": "node server.mjs",
 		"typecheck": "astro check",
 		"test": "vitest run",
 		"remote-config:template": "node scripts/build-remote-config-template.mjs",
