@@ -23,6 +23,7 @@ describe('parseSnapshot', () => {
 					name: 'One',
 					tagline: 'First',
 					category: ['Education'],
+					tags: [],
 					createdAt: '2026-04-23T15:33:26.398Z',
 					iconUrl: 'https://cdn.example.com/one.svg',
 					stats: { installs: 2578, likes: 177, views: 900, weeklyUsers: 53 },
@@ -45,6 +46,16 @@ describe('parseSnapshot', () => {
 		expect(plain).not.toHaveProperty('updatedAt');
 	});
 
+	it('reads the screenshots: https only, deduped, at most six, lenient', () => {
+		const url = (n: number) => `https://cdn.example.com/${n}.webp`;
+		const shotsOf = (foreground: unknown) =>
+			parseSnapshot({ apps: [{ ...app, assets: { icon: app.assets.icon, foreground } }] }).apps[0]?.screenshots;
+		const many = Array.from({ length: 9 }, (_, n) => url(n));
+		expect(shotsOf(many)).toEqual(many.slice(0, 6));
+		expect(shotsOf([url(1), url(1), 'http://cdn.example.com/x.webp', null, 4, url(2)])).toEqual([url(1), url(2)]);
+		for (const bad of [null, undefined, 'x', [], [null]]) expect(shotsOf(bad)).toBeUndefined();
+	});
+
 	it('tolerates nulls, missing fields, zeros and unsafe icons', () => {
 		const bare = { package_id: 'com.example.two', name: 'Two', tagline: null, stats: null };
 		const zero = {
@@ -53,9 +64,24 @@ describe('parseSnapshot', () => {
 			stats: { install_count: 0, like_count: null, page_view_count: 0 },
 		};
 		const [first, second] = parseSnapshot({ apps: [bare, zero] }).apps;
-		expect(first).toMatchObject({ tagline: '', category: [], createdAt: '', stats: {} });
+		expect(first).toMatchObject({ tagline: '', category: [], tags: [], createdAt: '', stats: {} });
 		expect(second?.iconUrl).toBeUndefined();
 		expect(second?.stats).toEqual({});
+	});
+
+	it('keeps clean tags: trimmed, deduped, capped, and ignores bad input', () => {
+		const many = Array.from({ length: 15 }, (_, index) => `t${index}`);
+		const tagsOf = (tags: unknown) => parseSnapshot({ apps: [{ ...app, tags }] }).apps[0]?.tags;
+		expect(tagsOf([' bird ', 'Bird', '', '  ', 'x'.repeat(41), 'x'.repeat(40), 'wildlife'])).toEqual([
+			'bird',
+			'x'.repeat(40),
+			'wildlife',
+		]);
+		expect(tagsOf(many)).toEqual(many.slice(0, 10));
+		expect(tagsOf('bird')).toEqual([]);
+		expect(tagsOf([1, 'ok'])).toEqual([]);
+		expect(tagsOf(null)).toEqual([]);
+		expect(tagsOf(undefined)).toEqual([]);
 	});
 
 	it('drops broken apps one by one', () => {

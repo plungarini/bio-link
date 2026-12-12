@@ -24,16 +24,14 @@ export function newestDate(now: Date, ...dates: (string | undefined)[]): string 
 	return new Date(Math.max(...times)).toISOString().replace(/\.\d{3}Z$/, 'Z');
 }
 
+/** The home page changes with the site's own content (committed pages, Remote Config), never with app numbers. */
 export const homeModified = (site: SiteFreshness, now: Date): string | undefined =>
 	newestDate(now, site.committed, site.remote);
 
-export const appModified = (site: SiteFreshness, app: Dated, now: Date): string | undefined =>
-	newestDate(now, site.committed, site.remote, app.createdAt, app.updatedAt);
+/** An app page changes when its listing does: its own update date, else the day it was published. */
+export const appModified = (app: Dated, now: Date): string | undefined =>
+	newestDate(now, app.updatedAt || app.createdAt);
 
-export const appsModified = (site: SiteFreshness, apps: Dated[], now: Date): string | undefined =>
-	newestDate(
-		now,
-		site.committed,
-		site.remote,
-		...apps.flatMap((app) => [app.createdAt, app.updatedAt]),
-	);
+/** The apps list changes when its newest app does. */
+export const appsModified = (apps: Dated[], now: Date): string | undefined =>
+	newestDate(now, ...apps.map((app) => app.updatedAt || app.createdAt));

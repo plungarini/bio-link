@@ -18,10 +18,10 @@ export function pageDates(
 	const fresh = { committed: contentVersion.date, remote: site.updatedAt };
 	return {
 		home: homeModified(fresh, now),
-		apps: appsModified(fresh, apps, now),
+		apps: appsModified(apps, now),
 		app: (slug) => {
 			const app = apps.find((entry) => entry.slug === slug);
-			return app && appModified(fresh, app, now);
+			return app && appModified(app, now);
 		},
 	};
 }

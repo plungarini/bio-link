@@ -48,7 +48,7 @@ export function websiteNode(facts: SiteFacts) {
 		name: facts.person.name,
 		alternateName: `${facts.person.name}, Bio and Links`,
 		description: facts.description,
-		inLanguage: 'en',
+		inLanguage: facts.language,
 		publisher: personRef(facts),
 		about: personRef(facts),
 	};
