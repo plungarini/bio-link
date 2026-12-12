@@ -1,0 +1,32 @@
+# Tells Bing, Yandex, Naver and Seznam about a release (Google reads the sitemap instead).
+# It runs only when a merge to master changes the content version, that is, when the pages changed.
+name: IndexNow
+
+on:
+  push:
+    branches: [master]
+    paths: [src/config/content-version.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Read the release version
+        id: version
+        run: echo "short=$(node -p "require('./src/config/content-version.json').hash.slice(0, 12)")" >> "$GITHUB_OUTPUT"
+      # App Hosting deploys master on its own; wait until the site serves this release.
+      - name: Send the changed pages
+        run: node scripts/indexnow.mjs --wait-for-version "${{ steps.version.outputs.short }}" --send
