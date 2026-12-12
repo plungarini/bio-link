@@ -1,0 +1,42 @@
+[
+	{
+		"packageId": "com.plungarini.redditfeed",
+		"color": "peach",
+		"about": "Browse your Reddit straight from your glasses. A full-featured Reddit feed for Even Realities smart glasses. Browse feeds and read posts, with or without a Reddit login."
+	},
+	{
+		"packageId": "com.plungarini.birdie",
+		"color": "sage",
+		"about": "Real-time bird ID from your glasses' mic. Real-time bird identification. Listens through the microphone, sends audio to BirdNET, and shows detected species on the HUD."
+	},
+	{
+		"packageId": "com.plungarini.blackjack",
+		"color": "lilac",
+		"about": "Blackjack card counting trainer on the HUD. A Blackjack strategy trainer that runs on the phone and on the glasses. Drill perfect plays, practice Hi-Lo counting, and track accuracy with real-time feedback on the heads-up display."
+	},
+	{
+		"packageId": "com.plungarini.smokeless",
+		"color": "clay",
+		"about": "Logs every cigarette so the frequency speaks for itself. Track cigarettes and log progress from the glasses."
+	},
+	{
+		"packageId": "com.plungarini.thisday",
+		"color": "sky",
+		"about": "A daily on-this-day history fact, served every morning. A daily history ritual generated from live sources, adapted for both the phone WebView and the HUD."
+	},
+	{
+		"packageId": "com.plungarini.phase",
+		"color": "mint",
+		"about": "Biorhythm reader that tracks your daily cycles. An arcane biorhythm reader that tracks your daily cycles."
+	},
+	{
+		"packageId": "com.plungarini.thevoid",
+		"color": "rose",
+		"about": "Tracks the world's death rate in real time. A memento mori counter: every second, the world loses souls. Tap to reset and watch the void fill again."
+	},
+	{
+		"packageId": "com.plungarini.quietminutes",
+		"color": "butter",
+		"about": "One calm minute, taken together. A one-minute reset on the hour, taken together. Short mindfulness games rotate so every minute feels different, with a focus mode, streaks, a Dashboard widget and gentle reminders."
+	}
+]
