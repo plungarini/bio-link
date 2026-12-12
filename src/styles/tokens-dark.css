@@ -1,0 +1,42 @@
+/* Dark theme overrides. */
+:root[data-theme='dark'],
+.theme-dark {
+	--bg-page: oklch(0.2 0.008 245);
+	--bg-surface: oklch(30% 0.01 245);
+	--bg-sunken: oklch(22% 0.006 245);
+	--bg-inverse: oklch(96% 0.018 82);
+	--fg-1: oklch(94% 0.015 90);
+	--fg-2: oklch(78% 0.018 90);
+	--fg-3: oklch(62% 0.02 90);
+	--fg-on-accent: oklch(22% 0.02 60);
+	--fg-inverse: oklch(26% 0.025 60);
+	--border-1: oklch(38% 0.01 245);
+	--border-2: oklch(48% 0.014 245);
+	--border-focus: oklch(78% 0.08 230);
+	--pastel-rose: oklch(78% 0.06 20);
+	--pastel-peach: oklch(80% 0.065 55);
+	--pastel-butter: oklch(86% 0.08 95);
+	--pastel-sage: oklch(80% 0.055 150);
+	--pastel-mint: oklch(82% 0.05 175);
+	--pastel-sky: oklch(80% 0.06 230);
+	--pastel-lilac: oklch(80% 0.055 290);
+	--pastel-clay: oklch(74% 0.055 40);
+	--accent: var(--pastel-sky);
+	--accent-strong: oklch(78% 0.09 230);
+	--syn-text: var(--fg-1);
+	--syn-comment: oklch(60% 0.02 245);
+	--syn-keyword: oklch(78% 0.1 290);
+	--syn-string: oklch(78% 0.1 35);
+	--syn-number: oklch(80% 0.09 145);
+	--syn-function: oklch(80% 0.1 230);
+	--syn-type: oklch(80% 0.09 170);
+	--syn-punct: oklch(72% 0.02 90);
+	--syn-tag: oklch(78% 0.1 20);
+	--shadow-xs: 0 1px 1px oklch(0% 0 0 / 0.25);
+	--shadow-sm: 0 2px 4px oklch(0% 0 0 / 0.35), 0 1px 2px oklch(0% 0 0 / 0.25);
+	--shadow-md: 0 6px 14px oklch(0% 0 0 / 0.4), 0 2px 4px oklch(0% 0 0 / 0.25);
+	--shadow-lg: 0 14px 32px oklch(0% 0 0 / 0.5), 0 4px 8px oklch(0% 0 0 / 0.3);
+	--shadow-inset: inset 0 1px 0 oklch(100% 0 0 / 0.06);
+	--glass-bg: oklch(30% 0.028 245 / 0.55);
+	--glass-border: oklch(100% 0 0 / 0.1);
+}

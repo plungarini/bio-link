@@ -1,0 +1,40 @@
+/* Spans the whole document (body is positioned), not just the screen, so full-page captures and
+   browsers whose toolbars resize the screen never show a bare strip. */
+.grain {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
+	z-index: 10;
+	filter: brightness(120%) sepia(40%);
+}
+.grain::before {
+	content: '';
+	position: absolute;
+	inset: -10rem;
+	width: calc(100% + 20rem);
+	height: calc(100% + 20rem);
+	background-image: url('../assets/noise.webp');
+	opacity: 0.15;
+	pointer-events: none;
+	animation: noise 1s steps(2) infinite;
+}
+@keyframes noise {
+	0% {
+		transform: translate(0, 0);
+	}
+	50% {
+		transform: translate(-2.5rem, 1.25rem);
+	}
+	100% {
+		transform: translate(0, 0);
+	}
+}
+:root[data-theme='light'] .grain::before,
+.theme-light .grain::before {
+	opacity: 0.12 !important;
+}
+:root[data-theme='dark'] .grain::before,
+.theme-dark .grain::before {
+	opacity: 0.05 !important;
+}
