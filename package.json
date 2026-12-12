@@ -14,7 +14,8 @@
 		"typecheck": "astro check",
 		"test": "vitest run",
 		"remote-config:template": "node scripts/build-remote-config-template.mjs",
-		"content:stamp": "node scripts/stamp-content-version.mjs"
+		"content:stamp": "node scripts/stamp-content-version.mjs",
+		"indexnow": "node scripts/indexnow.mjs"
 	},
 	"repository": {
 		"type": "git",
