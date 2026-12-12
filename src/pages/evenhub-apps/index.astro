@@ -1,0 +1,44 @@
+---
+import AppList from '../../components/apps/AppList.astro';
+import ReadMore from '../../components/apps/ReadMore.astro';
+import SectionHead from '../../components/apps/SectionHead.astro';
+import StatsSummary from '../../components/apps/StatsSummary.astro';
+import Footer from '../../components/footer/Footer.astro';
+import RepoCard from '../../components/github/RepoCard.astro';
+import PitchForm from '../../components/pitch/PitchForm.astro';
+import Profile from '../../components/profile/Profile.astro';
+import TopBar from '../../components/theme/TopBar.astro';
+import { APPS_PAGE, SITE } from '../../config/site';
+import { buildAppsJsonLd, serializeJsonLd } from '../../core/seo';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { loadAppsPage, setPageCache, siteFacts } from '../../server';
+
+const { socialLinks, referrals, highlights, catalog, repo, degraded, modified } = await loadAppsPage();
+setPageCache(Astro.response.headers, degraded);
+
+const { path, title, description, heading, intro } = APPS_PAGE;
+const { ogImage } = APPS_PAGE;
+const image = { url: new URL(ogImage.path, SITE.url).href, width: ogImage.width, height: ogImage.height };
+const jsonLd = serializeJsonLd(
+	buildAppsJsonLd(siteFacts, { path, title, description, image, modified }, catalog),
+);
+---
+
+<BaseLayout
+	pageClass="page-apps"
+	title={title}
+	description={description}
+	path={path}
+	image={ogImage}
+	jsonLd={jsonLd}
+>
+	<TopBar back />
+	<Profile name={SITE.name} role={SITE.role} location={SITE.location} socialLinks={socialLinks} heading={false} />
+	<SectionHead heading={heading} intro={intro} />
+	<AppList referrals={referrals} catalog={catalog} highlights={highlights} />
+	<StatsSummary apps={catalog.apps} />
+	<RepoCard repo={repo} />
+	<PitchForm />
+	<ReadMore apps={catalog.apps} />
+	<Footer />
+</BaseLayout>

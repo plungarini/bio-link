@@ -1,0 +1,6 @@
+---
+import { SPECULATION_JSON } from '../../config/speculation-rules.mjs';
+---
+
+<!-- JSON the browser reads, not a script. The CSP allows exactly this text by hash (astro.config.mjs). -->
+<script type="speculationrules" is:inline set:html={SPECULATION_JSON}></script>

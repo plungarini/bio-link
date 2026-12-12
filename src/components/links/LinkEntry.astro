@@ -1,0 +1,21 @@
+---
+import type { HomeLink } from '../../core/content';
+import { LINK_KIND_COMPONENTS } from './link-kinds';
+
+interface Props {
+	link: HomeLink;
+	tracking: Record<string, string>;
+}
+
+const { link, tracking } = Astro.props;
+const { kind, title, description, note, url } = link;
+const Entry = LINK_KIND_COMPONENTS[kind];
+---
+
+<Entry
+	title={title}
+	description={description}
+	note={note}
+	url={url}
+	tracking={tracking}
+/>

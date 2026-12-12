@@ -1,0 +1,23 @@
+---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Coffee from '@lucide/astro/icons/coffee';
+import { linkAttributes } from '../../core/content';
+import type { LinkEntryProps } from './link-entry';
+import './link-card.css';
+import './bmc-card.css';
+
+type Props = LinkEntryProps;
+
+const { title, description, url, tracking } = Astro.props;
+---
+
+<a href={url} class="link-card bmc-card" {...linkAttributes(url)} {...tracking}>
+	<div class="bmc-inner">
+		<span class="bmc-icon"><Coffee /></span>
+		<div class="link-info">
+			<span class="link-title">{title}</span>
+			<span class="link-desc">{description}</span>
+		</div>
+	</div>
+	<span class="link-arrow"><ArrowRight /></span>
+</a>

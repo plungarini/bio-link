@@ -1,0 +1,34 @@
+[
+	{
+		"packageId": "com.plungarini.redditfeed",
+		"color": "peach"
+	},
+	{
+		"packageId": "com.plungarini.birdie",
+		"color": "sage"
+	},
+	{
+		"packageId": "com.plungarini.blackjack",
+		"color": "lilac"
+	},
+	{
+		"packageId": "com.plungarini.smokeless",
+		"color": "clay"
+	},
+	{
+		"packageId": "com.plungarini.thisday",
+		"color": "sky"
+	},
+	{
+		"packageId": "com.plungarini.phase",
+		"color": "mint"
+	},
+	{
+		"packageId": "com.plungarini.thevoid",
+		"color": "rose"
+	},
+	{
+		"packageId": "com.plungarini.quietminutes",
+		"color": "butter"
+	}
+]

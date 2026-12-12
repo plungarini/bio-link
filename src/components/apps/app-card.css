@@ -1,0 +1,115 @@
+.app-card {
+	display: flex;
+	align-items: center;
+	gap: var(--sp-4);
+	padding: var(--sp-4) var(--sp-5);
+	background: var(--bg-surface);
+	border: 1px solid var(--border-1);
+	border-radius: var(--r-lg);
+	box-shadow: var(--shadow-sm);
+	text-decoration: none;
+	transition:
+		background var(--dur-base) var(--ease-out),
+		border-color var(--dur-base) var(--ease-out),
+		box-shadow var(--dur-base) var(--ease-out),
+		transform var(--dur-fast) var(--ease-out);
+}
+
+.app-card:hover {
+	background: var(--bg-sunken);
+	border-color: var(--border-2);
+	box-shadow: var(--shadow-md);
+}
+
+.app-card:active {
+	transform: translateY(1px);
+	box-shadow: var(--shadow-xs);
+}
+
+.app-icon {
+	flex-shrink: 0;
+	width: 44px;
+	height: 44px;
+	border-radius: var(--r-md);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid var(--border-1);
+}
+
+.app-icon svg {
+	width: 26px;
+	height: 26px;
+	color: var(--fg-on-accent);
+}
+
+.app-icon-img {
+	width: 26px;
+	height: 26px;
+	display: block;
+	filter: brightness(0) opacity(0.7);
+}
+
+.app-info {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	flex: 1;
+	min-width: 0;
+}
+
+/* Name on the left, stats on the right. Neither shrinks: if both cannot fit, the stats wrap under. */
+.app-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--sp-1) var(--sp-2);
+}
+
+.app-name {
+	flex-shrink: 0;
+	font-family: var(--font-body);
+	font-size: var(--fs-body);
+	font-weight: var(--fw-medium);
+	color: var(--fg-1);
+	line-height: var(--lh-snug);
+	/* The name is an h3 that must not take the heading tracking. */
+	letter-spacing: inherit;
+}
+
+.app-desc {
+	font-family: var(--font-body);
+	font-size: var(--fs-small);
+	color: var(--fg-3);
+	line-height: var(--lh-snug);
+	text-wrap: pretty;
+}
+
+/* Phones: the stats become a footer across the card, so the wrappers step aside for a grid. */
+@media (max-width: 519px) {
+	.app-card:has(.app-stats) {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		row-gap: 3px;
+		overflow: hidden;
+	}
+
+	.app-card:has(.app-stats) :is(.app-info, .app-head) {
+		display: contents;
+	}
+
+	.app-card:has(.app-stats) .app-icon {
+		grid-area: 1 / 1 / span 2;
+	}
+
+	.app-card:has(.app-stats) .app-name {
+		grid-area: 1 / 2;
+		align-self: end;
+	}
+
+	.app-card:has(.app-stats) .app-desc {
+		grid-area: 2 / 2;
+		align-self: start;
+	}
+}

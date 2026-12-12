@@ -1,0 +1,32 @@
+---
+import type { AppCatalog } from '../../core/apps';
+import { homeLinkTracking, type HomeLink } from '../../core/content';
+import LinkEntry from '../links/LinkEntry.astro';
+import AppCard from './AppCard.astro';
+import AppsEmpty from './AppsEmpty.astro';
+import './apps.css';
+
+interface Props {
+	referrals: HomeLink[];
+	catalog: AppCatalog;
+	highlights: HomeLink[];
+}
+
+const { referrals, catalog, highlights } = Astro.props;
+const { apps } = catalog;
+---
+
+<nav class="apps">
+	{
+		referrals.map((link, index) => (
+			<LinkEntry link={link} tracking={homeLinkTracking(link, index + 1, 'evenhub_referral')} />
+		))
+	}
+	{apps.map((app, index) => <AppCard app={app} position={index + 1} />)}
+	{apps.length === 0 && <AppsEmpty />}
+	{
+		highlights.map((link, index) => (
+			<LinkEntry link={link} tracking={homeLinkTracking(link, apps.length + index + 1, 'apps_grid')} />
+		))
+	}
+</nav>

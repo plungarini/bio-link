@@ -1,0 +1,29 @@
+.back-btn {
+	display: flex;
+	align-items: center;
+	gap: var(--sp-2);
+	font-family: var(--font-mono);
+	font-size: var(--fs-small);
+	color: var(--fg-3);
+	text-decoration: none;
+	padding: 8px 12px 8px 10px;
+	border-radius: var(--r-md);
+	border: 1px solid var(--border-1);
+	background: var(--bg-surface);
+	box-shadow: var(--shadow-xs);
+	transition:
+		color var(--dur-fast) var(--ease-out),
+		border-color var(--dur-fast) var(--ease-out),
+		background var(--dur-fast) var(--ease-out);
+}
+
+.back-btn:hover {
+	color: var(--fg-1);
+	border-color: var(--border-2);
+	background: var(--bg-sunken);
+}
+
+.back-btn svg {
+	width: 14px;
+	height: 14px;
+}

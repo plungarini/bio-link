@@ -1,0 +1,33 @@
+/* Surface utilities and tag. */
+.surface {
+	background: var(--bg-surface);
+	border: 1px solid var(--border-1);
+	border-radius: var(--r-lg);
+	box-shadow: var(--shadow-sm);
+}
+.sunken {
+	background: var(--bg-sunken);
+	border: 1px solid var(--border-1);
+	border-radius: var(--r-md);
+}
+.glass {
+	background: var(--glass-bg);
+	backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+	border: 1px solid var(--glass-border);
+	border-radius: var(--r-lg);
+	box-shadow: var(--shadow-md), var(--shadow-inset);
+}
+.tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 10px;
+	border-radius: var(--r-pill);
+	font-size: var(--fs-micro);
+	font-weight: var(--fw-medium);
+	letter-spacing: 0.02em;
+	background: var(--bg-sunken);
+	color: var(--fg-2);
+	border: 1px solid var(--border-1);
+}

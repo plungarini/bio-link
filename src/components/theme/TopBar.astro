@@ -1,0 +1,17 @@
+---
+import BackButton from './BackButton.astro';
+import ThemeButton from './ThemeButton.astro';
+import './top-bar.css';
+
+interface Props {
+	/** True goes back home; an object goes elsewhere. */
+	back?: boolean | { href: string; label: string; linkId: string };
+}
+
+const { back = false } = Astro.props;
+---
+
+<div class="top-bar">
+	{back && <BackButton {...typeof back === 'object' ? back : {}} />}
+	<ThemeButton />
+</div>

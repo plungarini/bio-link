@@ -1,21 +1,41 @@
 {
 	"name": "bio-link",
-	"version": "0.9.0",
-	"description": "A lightweight personal link-in-bio page for Pietro Lungarini.",
-	"main": "index.js",
+	"version": "1.0.0",
+	"description": "Pietro Lungarini's link-in-bio site: server-rendered Astro on Firebase App Hosting.",
+	"private": true,
+	"type": "module",
+	"engines": {
+		"node": "24.x"
+	},
 	"scripts": {
-		"test": "echo \"Error: no test specified\" && exit 1"
+		"dev": "astro dev",
+		"build": "astro build",
+		"start": "node server.mjs",
+		"typecheck": "astro check",
+		"test": "vitest run",
+		"remote-config:template": "node scripts/build-remote-config-template.mjs",
+		"content:stamp": "node scripts/stamp-content-version.mjs",
+		"indexnow": "node scripts/indexnow.mjs"
 	},
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/plungarini/bio-link.git"
 	},
-	"keywords": [],
-	"author": "",
-	"license": "ISC",
-	"type": "commonjs",
-	"bugs": {
-		"url": "https://github.com/plungarini/bio-link/issues"
+	"homepage": "https://bio.pietro.lungarini.it",
+	"dependencies": {
+		"@astrojs/node": "^11.2.0",
+		"@fontsource-variable/instrument-sans": "^5.3.1",
+		"@fontsource-variable/jetbrains-mono": "^5.3.1",
+		"@fontsource-variable/playfair-display": "^5.3.1",
+		"@lucide/astro": "^1.91.0",
+		"astro": "^7.5.1",
+		"firebase-admin": "^14.6.0",
+		"zod": "^4.6.7"
 	},
-	"homepage": "https://github.com/plungarini/bio-link#readme"
+	"devDependencies": {
+		"@astrojs/check": "^0.9.12",
+		"@types/node": "^24.19.5",
+		"typescript": "^6.0.3",
+		"vitest": "^5.1.2"
+	}
 }

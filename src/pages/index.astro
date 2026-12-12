@@ -1,0 +1,28 @@
+---
+import Footer from '../components/footer/Footer.astro';
+import GithubProfileCard from '../components/github/GithubProfileCard.astro';
+import LinkList from '../components/links/LinkList.astro';
+import Profile from '../components/profile/Profile.astro';
+import TopBar from '../components/theme/TopBar.astro';
+import { SITE } from '../config/site';
+import { buildHomeJsonLd, serializeJsonLd } from '../core/seo';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { loadHomePage, setPageCache, siteFacts } from '../server';
+
+const { homeLinks, socialLinks, profile, degraded, modified } = await loadHomePage();
+setPageCache(Astro.response.headers, degraded);
+---
+
+<BaseLayout
+	pageClass="page-home"
+	title={SITE.title}
+	description={SITE.description}
+	path="/"
+	jsonLd={serializeJsonLd(buildHomeJsonLd(siteFacts, modified))}
+>
+	<TopBar />
+	<Profile name={SITE.name} role={SITE.role} location={SITE.location} socialLinks={socialLinks} />
+	<LinkList links={homeLinks} />
+	<GithubProfileCard profile={profile} />
+	<Footer />
+</BaseLayout>

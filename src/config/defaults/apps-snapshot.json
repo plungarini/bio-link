@@ -1,0 +1,117 @@
+{
+	"taken_at": "2026-12-12T05:17:52Z",
+	"apps": [
+		{
+			"package_id": "com.plungarini.birdie",
+			"name": "Birdie",
+			"tagline": "Hear a bird? Know it instantly.",
+			"description": "Hear a bird? Birdie listens through your G2 and tells you what it heard, right on the glasses.\n\n» Bird recognition, built for the moment.\nStart a listening pass, hold still for a few seconds, and Birdie analyzes nearby birdsong with BirdNET. When there’s a confident match, the species appears on your HUD with its common name, scientific name, confidence, and a tiny field-guide image.\n\n» A field guide without pulling out your phone.\nNo frantic app switching while the bird is still singing. Birdie keeps the important result in your line of sight, then updates only when the next listening pass finds something new.\n\n» Simple, quiet, and actually useful outside.\nTune sensitivity, confidence threshold, language, location, and microphone behavior from the webview. Keep a lightweight history of birds heard nearby, copy an eBird species link when you want to learn more, and let the glasses handle the quick “what was that?” moment.",
+			"category": [
+				"Education"
+			],
+			"created_at": "2026-04-23T15:33:26.398Z",
+			"updated_at": "2026-12-12T04:58:21.259Z",
+			"assets": {
+				"icon": "https://cdn-pub.evenhub.evenrealities.com/prod/com.plungarini.birdie/icons/d6/934a13e39c3dfe00380bbc0eaca24d.svg"
+			}
+		},
+		{
+			"package_id": "com.plungarini.blackjack",
+			"name": "Blackjack",
+			"tagline": "See the count. Know the play. Own the table.",
+			"description": "Train perfect blackjack strategy without ever looking down at your phone.\n\n» Strategy drills, on your glasses.\nStart a training hand and play it exactly as the chart says. Hit, Stand, Double, or Split. Each move is scored against basic strategy. When you're right, the HUD confirms it. When you're wrong, it tells you the correct play before you even reach for your cards.\n\n» Card counting, always in your line of sight.\nTrack the Hi-Lo running count and true count from the glasses. The HUD updates as you log cards, showing decks remaining and a suggested betting unit.\n\n» A trainer, not a toy.\nPractice weak hand combinations deliberately in Training Mode, review strategy tables by hand type, and track accuracy stats to find exactly where your game breaks down. The glasses surface the answer; your brain learns the pattern.\n\n» Phone controls when you want them.\nPick deck count, toggle H17 rules, adjust training thresholds, and reset counts from the webview. Then put the phone away and let the glasses handle the split-second decisions.",
+			"category": [
+				"Entertainment"
+			],
+			"created_at": "2026-04-28T20:48:26.006Z",
+			"updated_at": "2026-12-12T01:15:28.633Z",
+			"assets": {
+				"icon": "https://cdn-pub.evenhub.evenrealities.com/prod/com.plungarini.blackjack/icons/40/79d94a8f81e8d6191fe6b825720e0f.svg"
+			}
+		},
+		{
+			"package_id": "com.plungarini.phase",
+			"name": "Phase",
+			"tagline": "Read the hidden rhythm of your days.",
+			"description": "Phase is an arcane biorhythm reader for Even Realities.\n\n» It turns your birth date into three hidden currents: physical, emotional, and intellectual. Their values rise, fall, cross, and return in luminous cycles, casting each day in a different tone.\n\n» It does not predict the future. It does not heal. It whispers. It offers an older, stranger language for reading the mood of a day through the forgotten symbols of biorhythm lore.\n\n» Open Phase. Enter your date. Watch the curves move. Read what the day is becoming.",
+			"category": [
+				"Lifestyle"
+			],
+			"created_at": "2026-04-21T20:16:13.837Z",
+			"updated_at": "2026-12-11T21:22:16.575Z",
+			"assets": {
+				"icon": "https://cdn-pub.evenhub.evenrealities.com/prod/com.plungarini.phase/icons/db/b154ddc3243510041192e805a04139.svg"
+			}
+		},
+		{
+			"package_id": "com.plungarini.quietminutes",
+			"name": "Quiet Minutes",
+			"tagline": "One calm minute, taken together.",
+			"description": "Quiet Minutes puts a one-minute pause on your Even Realities glasses, every hour, taken together.\n\n» One minute, together\nOn the hour, a heads-up tells you the shared minute is about to start. Join it and see how many others are taking it with you, or start one alone whenever you like.\n\n» Never the same minute twice in a row\nSmall exercises take turns: Breathe, Far gaze, Stretch, Five senses, Stillness and Time sense (more coming soon). Swipe to change before you begin.\n\n» Focus first, pause after\nSet a 25 or 50 minute focus block. Shared minutes stay quiet until you finish, then yours is waiting.\n\n» A streak that forgives\nWatch your streak grow, with room for one missed day in seven. The Dashboard widget shows the next minute and your progress, and optional reminders nudge you at the hours you choose.\n\n» Simple and quiet\nNo account. Minutes, focus and streaks work offline; the live count, widget and reminders need a connection. A short pause, not medical advice.",
+			"category": [
+				"Productivity"
+			],
+			"created_at": "2026-12-10T13:18:17.763Z",
+			"updated_at": "2026-12-10T17:14:45.329Z",
+			"assets": {
+				"icon": "https://cdn-pub.evenhub.evenrealities.com/prod/com.plungarini.quietminutes/icons/96/2685e09d3708eb594d2a007d86637e.svg"
+			}
+		},
+		{
+			"package_id": "com.plungarini.redditfeed",
+			"name": "Reddit Feed",
+			"tagline": "Reddit. Now literally in front of you.",
+			"description": "Reddit Feed brings your favorite subreddits and feeds straight to your Even Realities glasses, no phone needed. Browse posts, read comments, and stay in the loop, all from your glasses.\r\n\r\n» Browse your feed your way\r\nSwitch between Reddit's endpoints on the fly — Hot, Best, New, Rising, and more — right from the in-app menu. Each post shows subreddit, upvotes, comment count, and a quick preview so you can decide what's worth your attention.\r\n\r\n» Actually read things\r\nTap into any post for the full content, smart link previews, author, and timestamp. Then jump into comments to catch the top replies, with pagination so you're never overwhelmed.\r\n\r\n» Personalized or public\r\nSign in with your Reddit account for a feed tailored to your subscriptions. No account? No problem. Public feeds work out of the box.\r\n\r\n» Built for glasses, not phones\r\nEvery view is designed for the G2 display: minimal, readable, and easy to navigate at a glance. No bloat, no distractions.",
+			"category": [
+				"Entertainment"
+			],
+			"created_at": "2026-03-30T06:04:02.918Z",
+			"updated_at": "2026-12-12T04:38:59.131Z",
+			"assets": {
+				"icon": "https://cdn-pub.evenhub.evenrealities.com/prod/com.plungarini.redditfeed/icons/f5/3e9e1d772b4364beb4de0947f039ed.svg"
+			}
+		},
+		{
+			"package_id": "com.plungarini.smokeless",
+			"name": "Smokeless",
+			"tagline": "See it clearly. Change it slowly.",
+			"description": "Smokeless turns your Even Realities glasses into a quiet smoking tracker you'll actually use. Log a smoke, check your streak, and stay aware of your habits. All without touching your phone.\n\n» Log in one tap\nA single tap on your glasses records a smoke instantly. No app to open, no screen to unlock. Your count and time since last smoke update in real time, right on the display.\n\n» Know your patterns\nThe Stats view breaks down your daily, weekly, monthly, and yearly averages at a glance. Weighted intervals and sparklines show whether your habits are trending up or down.\n\n» Browse your history\nScroll through past days to see exactly when and how often you smoked. Each day shows total count and average interval between smokes, so you can spot the days that went sideways.\n\n» Your data, synced and safe\nSign in with Google to keep your logs backed up and available across sessions and (in the future) across multiple devices. Export your full history anytime as a JSON for your own records.\n\n» Built for glasses, not phones\nEvery screen is designed for the G2 display: clean layout, minimal text, easy to read at a glance. One tap to log, one double-tap to navigate.",
+			"category": [
+				"Health"
+			],
+			"created_at": "2026-04-16T22:47:33.54Z",
+			"updated_at": "2026-12-12T03:25:44.656Z",
+			"assets": {
+				"icon": "https://cdn-pub.evenhub.evenrealities.com/prod/com.plungarini.smokeless/icons/19/0497cc44f8f6249456b2a3fe1d100c.svg"
+			}
+		},
+		{
+			"package_id": "com.plungarini.thevoid",
+			"name": "The Void",
+			"tagline": "Watch absence accumulate.",
+			"description": "The Void is a memento mori for Even Realities.\n\n» It shows how many people have died since your last tap. A single number, quietly rising in front of your eyes, turning passing time into something you can actually feel.\n\n» It is not there to be dramatic. It is there to interrupt numbness. To make the present heavier, sharper, more real. To remind you that being alive is still happening, right now.\n\nTap to reset. Watch the void fill again.",
+			"category": [
+				"Productivity"
+			],
+			"created_at": "2026-04-21T01:07:47.931Z",
+			"updated_at": "2026-12-12T03:36:00.728Z",
+			"assets": {
+				"icon": "https://cdn-pub.evenhub.evenrealities.com/prod/com.plungarini.thevoid/icons/b3/2f48b1ad842582f6f7b0507a3f090c.svg"
+			}
+		},
+		{
+			"package_id": "com.plungarini.thisday",
+			"name": "This Day",
+			"tagline": "One addictive historical moment every day.",
+			"description": "One handpicked historical moment on your G2, every day. Not the famous anniversaries. The weird stuff history quietly buried.\n\n» One moment. Every day.\nA date, a place, something that actually happened and somehow never made it into any textbook. A forgotten empire's last day. A scientific accident that changed everything. A word you use every week, recorded for the first time. Curated for maximum \"wait, really?\"\n\n» Built for a glance, designed to stick\nRead it in 10 seconds. Think about it for the rest of the day. Tell someone about it at dinner like you knew all along.\n\n» No feed. No noise. Just history being weird.\nNo algorithm, no scroll, no notifications demanding your attention. One thing a day, on your terms. The kind of app you actually look forward to opening.",
+			"category": [
+				"Entertainment"
+			],
+			"created_at": "2026-04-22T12:45:34.297Z",
+			"updated_at": "2026-12-12T04:19:29.481Z",
+			"assets": {
+				"icon": "https://cdn-pub.evenhub.evenrealities.com/prod/com.plungarini.thisday/icons/2b/75fbc7edc91b5694b75f454a5010e8.svg"
+			}
+		}
+	]
+}

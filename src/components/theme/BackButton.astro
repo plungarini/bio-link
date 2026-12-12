@@ -1,0 +1,25 @@
+---
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import './back-button.css';
+
+interface Props {
+	href?: string;
+	label?: string;
+	/** Analytics id of the destination. */
+	linkId?: string;
+}
+
+const { href = '/', label = 'all links', linkId = 'home' } = Astro.props;
+---
+
+<a
+	href={href}
+	class="back-btn"
+	data-umami-event="link_click"
+	data-umami-event-link={linkId}
+	data-umami-event-category="internal"
+	data-umami-event-location="top_bar"
+>
+	<ArrowLeft />
+	{label}
+</a>

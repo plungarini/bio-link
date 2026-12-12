@@ -1,0 +1,33 @@
+{
+	"conditions": [],
+	"parameters": {
+		"home_links": {
+			"defaultValue": {
+				"value": "[{\"id\":\"github\",\"kind\":\"card\",\"title\":\"GitHub\",\"description\":\"All my public repos\",\"url\":\"https://github.com/plungarini\",\"enabled\":true,\"tracking\":{\"event\":\"link_click\",\"category\":\"code\"}},{\"id\":\"portfolio\",\"kind\":\"card\",\"title\":\"Web Dev Portfolio\",\"description\":\"Get to know my work\",\"url\":\"https://pietro.lungarini.it\",\"enabled\":true,\"tracking\":{\"event\":\"project_click\",\"destinationType\":\"demo\"}},{\"id\":\"even-hub-apps\",\"kind\":\"card\",\"title\":\"Even Hub - Apps\",\"description\":\"Developed for EvenRealities's smart glasses\",\"url\":\"/evenhub-apps/\",\"enabled\":true,\"tracking\":{\"event\":\"project_click\"}},{\"id\":\"even-referral\",\"kind\":\"referral\",\"title\":\"Get Even Realities glasses\",\"description\":\"The smart glasses I build apps for\",\"note\":\"referral link · support my work\",\"url\":\"https://www.kqzyfj.com/click-101948481-17335641\",\"enabled\":true,\"tracking\":{\"event\":\"link_click\",\"category\":\"referral\"}},{\"id\":\"buymeacoffee\",\"kind\":\"highlight\",\"title\":\"Buy me a coffee\",\"description\":\"@wheresbebo\",\"url\":\"https://buymeacoffee.com/wheresbebo\",\"enabled\":true,\"tracking\":{\"event\":\"link_click\",\"category\":\"support\"}}]"
+			},
+			"description": "List: id, kind card|referral|highlight, title, description, note, url, enabled, tracking",
+			"valueType": "JSON"
+		},
+		"social_links": {
+			"defaultValue": {
+				"value": "[{\"id\":\"twitter\",\"icon\":\"x\",\"label\":\"X / Twitter\",\"url\":\"https://x.com/wheresbebo\",\"enabled\":true},{\"id\":\"email\",\"icon\":\"mail\",\"label\":\"Email\",\"url\":\"mailto:pietro@lungarini.it\",\"enabled\":true},{\"id\":\"instagram\",\"icon\":\"instagram\",\"label\":\"Instagram\",\"url\":\"https://instagram.com/wheresbebo\",\"enabled\":true},{\"id\":\"github\",\"icon\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/plungarini\",\"enabled\":true}]"
+			},
+			"description": "Ordered list: id, icon x|mail|instagram|github|link, label, url, enabled",
+			"valueType": "JSON"
+		},
+		"app_overrides": {
+			"defaultValue": {
+				"value": "[{\"packageId\":\"com.plungarini.redditfeed\",\"color\":\"peach\"},{\"packageId\":\"com.plungarini.birdie\",\"color\":\"sage\"},{\"packageId\":\"com.plungarini.blackjack\",\"color\":\"lilac\"},{\"packageId\":\"com.plungarini.smokeless\",\"color\":\"clay\"},{\"packageId\":\"com.plungarini.thisday\",\"color\":\"sky\"},{\"packageId\":\"com.plungarini.phase\",\"color\":\"mint\"},{\"packageId\":\"com.plungarini.thevoid\",\"color\":\"rose\"},{\"packageId\":\"com.plungarini.quietminutes\",\"color\":\"butter\"}]"
+			},
+			"description": "Order = card order. packageId, color, name, tagline, about, url, hidden (optional)",
+			"valueType": "JSON"
+		},
+		"content_updated": {
+			"defaultValue": {
+				"value": "2026-12-12T00:00:00Z"
+			},
+			"description": "Set to the current UTC time whenever you change a value here (dates the pages)",
+			"valueType": "STRING"
+		}
+	}
+}

@@ -1,0 +1,49 @@
+---
+import '@fontsource-variable/playfair-display/wght.css';
+import '@fontsource-variable/instrument-sans/wght.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+// Order matters: tokens, then element styles, then page layout; components follow.
+import '../styles/tokens.css';
+import '../styles/tokens-dark.css';
+import '../styles/typography.css';
+import '../styles/surfaces.css';
+import '../styles/grain.css';
+import '../styles/base.css';
+import '../styles/motion.css';
+
+import FontPreloads from '../components/head/FontPreloads.astro';
+import SeoHead from '../components/head/SeoHead.astro';
+import Speculation from '../components/head/Speculation.astro';
+import ThemeScript from '../components/head/ThemeScript.astro';
+import { siteFacts } from '../server';
+
+interface Props {
+	/** Selects the per-page variations of the shared styles. */
+	pageClass: string;
+	title: string;
+	description: string;
+	path?: string;
+	image?: { path: string; width: number; height: number; alt: string };
+	jsonLd?: string;
+}
+
+const { pageClass, ...head } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<ThemeScript />
+		<FontPreloads />
+		<SeoHead {...head} siteUrl={siteFacts.url} />
+		<Speculation />
+	</head>
+	<body class={pageClass}>
+		<div class="grain"></div>
+		<main class="page">
+			<slot />
+		</main>
+	</body>
+</html>

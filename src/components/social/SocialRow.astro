@@ -1,0 +1,30 @@
+---
+import { linkAttributes, socialTracking, type SocialLink } from '../../core/content';
+import { SOCIAL_ICON_COMPONENTS } from './social-icons';
+import './social-row.css';
+
+interface Props {
+	links: SocialLink[];
+}
+
+const { links } = Astro.props;
+---
+
+<div class="social-row">
+	{
+		links.map((link, index) => {
+			const Icon = SOCIAL_ICON_COMPONENTS[link.icon];
+			return (
+				<a
+					href={link.url}
+					class="social-btn"
+					{...linkAttributes(link.url, false, true)}
+					aria-label={link.label}
+					{...socialTracking(link, index + 1)}
+				>
+					<Icon />
+				</a>
+			);
+		})
+	}
+</div>

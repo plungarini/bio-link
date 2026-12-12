@@ -1,0 +1,31 @@
+---
+import type { AppListing } from '../../core/apps';
+import { appTracking, linkAttributes } from '../../core/content';
+import AppStats from './AppStats.astro';
+import './app-card.css';
+
+interface Props {
+	app: AppListing;
+	position: number;
+}
+
+const { app, position } = Astro.props;
+const { name, tagline, url, color, iconUrl, stats } = app;
+---
+
+<a href={url} class="app-card" {...linkAttributes(url)} {...appTracking(app, position)}>
+	<div class="app-icon" style={`background: var(--pastel-${color})`}>
+		{
+			iconUrl && (
+				<img src={iconUrl} width="20" height="20" alt="" class="app-icon-img" loading="lazy" />
+			)
+		}
+	</div>
+	<div class="app-info">
+		<div class="app-head">
+			<h3 class="app-name">{name}</h3>
+			<AppStats {...stats} />
+		</div>
+		<span class="app-desc">{tagline}</span>
+	</div>
+</a>

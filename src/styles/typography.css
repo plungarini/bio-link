@@ -1,0 +1,71 @@
+/* Element defaults and type utilities. */
+h1,
+.h1 {
+	font-family: var(--font-display);
+	font-weight: var(--fw-display);
+	font-size: var(--fs-h1);
+	line-height: var(--lh-tight);
+	letter-spacing: var(--ls-display);
+	text-wrap: balance;
+}
+h2,
+.h2 {
+	font-family: var(--font-display);
+	font-weight: 800;
+	font-size: var(--fs-h2);
+	line-height: var(--lh-snug);
+	letter-spacing: var(--ls-heading);
+	text-wrap: balance;
+}
+h3,
+.h3 {
+	font-family: var(--font-display);
+	font-weight: 700;
+	font-size: var(--fs-h3);
+	line-height: var(--lh-snug);
+	letter-spacing: var(--ls-heading);
+}
+.display-xl {
+	font-family: var(--font-display);
+	font-weight: var(--fw-display);
+	font-size: var(--fs-display-xl);
+	line-height: 0.95;
+	letter-spacing: -0.03em;
+}
+.display-l {
+	font-family: var(--font-display);
+	font-weight: 800;
+	font-size: var(--fs-display-l);
+	line-height: 1;
+	letter-spacing: var(--ls-display);
+}
+.eyebrow {
+	font-family: var(--font-body);
+	font-weight: var(--fw-strong);
+	font-size: var(--fs-micro);
+	letter-spacing: var(--ls-eyebrow);
+	text-transform: uppercase;
+	color: var(--fg-3);
+}
+p,
+.body {
+	font-family: var(--font-body);
+	font-size: var(--fs-body);
+	line-height: var(--lh-body);
+	color: var(--fg-2);
+	text-wrap: pretty;
+}
+small,
+.small {
+	font-size: var(--fs-small);
+	color: var(--fg-3);
+}
+code,
+kbd,
+samp,
+pre,
+.mono {
+	font-family: var(--font-mono);
+	font-size: var(--fs-code);
+	font-feature-settings: 'calt', 'ss01';
+}

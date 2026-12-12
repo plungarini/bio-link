@@ -1,0 +1,27 @@
+# Checks only. Deployment is not done in Actions: Firebase App Hosting deploys `master`
+# through its own GitHub integration.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [develop, master]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Remote Config template is up to date
+        run: npm run remote-config:template && git diff --exit-code remote-config

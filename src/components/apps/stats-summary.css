@@ -1,0 +1,84 @@
+/* Built like the GitHub cards below it: mono label, surface card, pastel accent line. */
+.stats-summary {
+	display: flex;
+	flex-direction: column;
+	gap: var(--sp-3);
+}
+
+.stats-summary-label {
+	font-family: var(--font-mono);
+	font-size: var(--fs-small);
+	color: var(--fg-3);
+}
+
+.stats-summary-card {
+	background: var(--bg-surface);
+	border: 1px solid var(--border-1);
+	border-radius: var(--r-lg);
+	box-shadow: var(--shadow-sm);
+	overflow: hidden;
+}
+
+.stats-summary-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+}
+
+/* The number reads first; the term stays first in the markup. */
+.stats-summary-cell {
+	display: flex;
+	flex-direction: column-reverse;
+	/* Reversed column, so this packs to the top and numbers in a row stay level. */
+	justify-content: flex-end;
+	gap: var(--sp-1);
+	padding: var(--sp-4) var(--sp-5);
+}
+
+.stats-summary-cell:nth-child(even) {
+	border-left: 1px solid var(--border-1);
+}
+
+.stats-summary-cell:nth-child(n + 3) {
+	border-top: 1px solid var(--border-1);
+}
+
+/* An odd one out takes the whole row. */
+.stats-summary-cell:last-child:nth-child(odd) {
+	grid-column: 1 / -1;
+}
+
+.stats-summary-cell dd {
+	font-family: var(--font-mono);
+	font-size: var(--fs-h3);
+	font-weight: var(--fw-strong);
+	font-variant-numeric: tabular-nums;
+	line-height: var(--lh-snug);
+	color: var(--fg-1);
+}
+
+.stats-summary-cell dt {
+	display: flex;
+	align-items: center;
+	gap: var(--sp-2);
+	font-size: var(--fs-micro);
+	letter-spacing: 0.02em;
+	white-space: nowrap;
+	color: var(--fg-3);
+}
+
+.stats-summary-cell dt svg {
+	width: 14px;
+	height: 14px;
+	flex-shrink: 0;
+}
+
+.stats-summary-accent {
+	height: 3px;
+	background: var(--pastel-rose);
+}
+
+@media (max-width: 359px) {
+	.stats-summary-cell {
+		padding-inline: var(--sp-4);
+	}
+}

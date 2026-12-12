@@ -1,0 +1,10 @@
+---
+import { THEME_SCRIPT } from '../../config/theme-script.mjs';
+
+/** Page background of each theme, as sRGB for the browser chrome. */
+const colors = { light: '#faf3e6', dark: '#131619' };
+---
+
+<meta name="theme-color" content={colors.light} data-light={colors.light} data-dark={colors.dark} />
+<!-- The CSP allows exactly this text by hash (see astro.config.mjs), so it must stay a constant. -->
+<script is:inline set:html={THEME_SCRIPT}></script>

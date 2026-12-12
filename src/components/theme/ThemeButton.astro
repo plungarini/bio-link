@@ -1,0 +1,21 @@
+---
+import Moon from '@lucide/astro/icons/moon';
+import Sun from '@lucide/astro/icons/sun';
+import { SITE } from '../../config/site';
+import './theme-button.css';
+---
+
+<button
+	class="theme-btn"
+	id="themeToggle"
+	aria-label="Toggle theme"
+	data-theme-toggle
+	data-storage-key={SITE.themeStorageKey}
+>
+	<Sun id="themeIconSun" />
+	<Moon id="themeIconMoon" />
+</button>
+
+<script>
+	import '../../client/theme';
+</script>

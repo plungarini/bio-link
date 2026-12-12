@@ -1,43 +1,23 @@
 # bio-link
 
-A lightweight personal link-in-bio page for Pietro Lungarini.
+Pietro Lungarini's link-in-bio site: https://bio.pietro.lungarini.it
 
-Built as a static GitHub Pages site with a clean mobile-first layout, theme switching, social links, a GitHub profile preview, and support for multiple pages as the site grows.
+Server-rendered with Astro on Firebase App Hosting. Pages: links and profiles (`/`), Even Realities G2 apps
+(`/evenhub-apps/`) with one page per app. The app list comes from a stats API, so new apps appear on their own.
 
-## Live site
-
-https://bio.pietro.lungarini.it
-
-## Pages
-
-- `/` — main bio link page
-- `/evenhub-apps/` — Even Realities smart glasses apps
-
-## Stack
-
-- HTML
-- CSS
-- Vanilla JavaScript
-- GitHub Pages
-
-## Development
-
-This repo uses a simple static setup. No build step and no dependencies.
-
-Open locally with any static server:
+## Run
 
 ```bash
-npx serve .
+npm ci
+npm run dev        # local server
+npm test           # tests
+npm run typecheck  # type check
+npm run build && npm start
 ```
 
-You can also open `index.html` directly in the browser for quick checks.
+Requires Node 24.
 
-## Deployment
+## More
 
-The site is deployed through GitHub Pages from the `master` branch.
-
-Custom domain:
-
-```txt
-bio.pietro.lungarini.it
-```
+- [Operations](docs/operations.md): editing content, environment variables, deploy, stats worker.
+- [Architecture](ARCHITECTURE.md): code rules.
