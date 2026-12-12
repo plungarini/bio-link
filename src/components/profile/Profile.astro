@@ -13,9 +13,12 @@ interface Props {
 	role: string;
 	location: string;
 	socialLinks: SocialLink[];
+	/** False on pages whose h1 is something else: the name then looks the same without being one. */
+	heading?: boolean;
 }
 
-const { name, role, location, socialLinks } = Astro.props;
+const { name, role, location, socialLinks, heading = true } = Astro.props;
+const Name = heading ? 'h1' : 'div';
 ---
 
 <header class="profile">
@@ -24,9 +27,9 @@ const { name, role, location, socialLinks } = Astro.props;
 			<img src={avatar} alt={name} />
 		</div>
 		<div class="profile-meta">
-			<h1>
-				{name}<img class="verified-badge dark" src={badgeDark} alt="Verified" /><img class="verified-badge light" src={badgeLight} alt="Verified" />
-			</h1>
+			<Name class="profile-name h1">
+				{name}<img class="verified-badge dark" src={badgeDark} alt="" /><img class="verified-badge light" src={badgeLight} alt="" />
+			</Name>
 			<p class="bio-tag">{role}</p>
 			<span class="location">
 				<MapPin />

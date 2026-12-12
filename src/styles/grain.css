@@ -19,6 +19,11 @@
 	pointer-events: none;
 	animation: noise 1s steps(2) infinite;
 }
+@media (prefers-reduced-motion: reduce) {
+	.grain::before {
+		animation: none;
+	}
+}
 @keyframes noise {
 	0% {
 		transform: translate(0, 0);
