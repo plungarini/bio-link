@@ -18,4 +18,6 @@ export interface SiteContent {
 	homeLinks: HomeLink[];
 	socialLinks: SocialLink[];
 	appOverrides: AppOverride[];
+	/** When the published content last changed; the committed defaults have no such date. */
+	updatedAt?: string;
 }

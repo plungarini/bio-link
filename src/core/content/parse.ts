@@ -18,11 +18,20 @@ export function parseSiteContent(
 		onInvalid?.(key, result.reason);
 		return otherwise;
 	};
+	const updatedAt = readDate(raw.updatedAt, onInvalid);
 	return {
 		homeLinks: read('homeLinks', homeLinkSchema, fallback.homeLinks),
 		socialLinks: read('socialLinks', socialLinkSchema, fallback.socialLinks),
 		appOverrides: read('appOverrides', appOverrideSchema, fallback.appOverrides),
+		...(updatedAt && { updatedAt }),
 	};
+}
+
+function readDate(value: string | undefined, onInvalid?: OnInvalid): string | undefined {
+	if (value === undefined) return undefined;
+	if (!Number.isNaN(Date.parse(value))) return value;
+	onInvalid?.('updatedAt', 'not a date');
+	return undefined;
 }
 
 function parseList<T>(
