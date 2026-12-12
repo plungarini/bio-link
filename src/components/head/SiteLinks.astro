@@ -1,0 +1,16 @@
+---
+// Icons, manifest and machine-readable alternates: identical on every page.
+const iconSizes = ['48', '96', '192'];
+---
+
+<link rel="icon" href="/favicon.ico" sizes="any" />
+{
+	iconSizes.map((size) => (
+		<link rel="icon" type="image/png" sizes={`${size}x${size}`} href={`/assets/favicon-${size}.png`} />
+	))
+}
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly summary" />
+<link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLM-friendly full profile" />

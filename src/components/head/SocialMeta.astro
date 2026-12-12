@@ -1,0 +1,33 @@
+---
+import { SITE } from '../../config/site';
+
+interface Props {
+	title: string;
+	description: string;
+	url?: string;
+	imageUrl: string;
+}
+
+const { title, description, url, imageUrl } = Astro.props;
+const { width, height } = SITE.ogImage;
+const imageAlt = `${SITE.name}, full stack web developer`;
+---
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content="en_US" />
+<meta property="og:description" content={description} />
+{url && <meta property="og:url" content={url} />}
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content={String(width)} />
+<meta property="og:image:height" content={String(height)} />
+<meta property="og:image:alt" content={imageAlt} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content={SITE.twitterHandle} />
+<meta name="twitter:creator" content={SITE.twitterHandle} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={imageAlt} />
