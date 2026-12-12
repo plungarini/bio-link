@@ -25,13 +25,14 @@ function collectionPageNode(facts: SiteFacts, page: PageFacts, pageUrl: string) 
 		url: pageUrl,
 		name: page.title,
 		description: page.description,
+		...(page.modified && { dateModified: page.modified }),
 		inLanguage: 'en',
 		isPartOf: websiteRef(facts),
 		about: personRef(facts),
 		creator: personRef(facts),
 		mainEntity: { '@id': `${pageUrl}#applist` },
 		breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
-		primaryImageOfPage: ogImage(facts),
+		primaryImageOfPage: ogImage(facts, page.image),
 	};
 }
 
@@ -52,7 +53,7 @@ function appListNode(facts: SiteFacts, pageUrl: string, catalog: AppCatalog) {
 		'@id': `${pageUrl}#applist`,
 		name: 'Even Realities G2 Apps',
 		numberOfItems: catalog.apps.length,
-		itemListOrder: 'https://schema.org/ItemListOrderAscending',
+		itemListOrder: 'https://schema.org/ItemListOrderDescending',
 		itemListElement: catalog.apps.map((app, index) => ({
 			'@type': 'ListItem',
 			position: index + 1,

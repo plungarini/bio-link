@@ -22,6 +22,7 @@ interface Props {
 	title: string;
 	description: string;
 	path?: string;
+	image?: { path: string; width: number; height: number; alt: string };
 	jsonLd?: string;
 }
 
@@ -35,12 +36,12 @@ const { pageClass, ...head } = Astro.props;
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<ThemeScript />
 		<FontPreloads />
-		<SeoHead {...head} siteUrl={siteFacts.url} ogImageUrl={siteFacts.ogImageUrl} />
+		<SeoHead {...head} siteUrl={siteFacts.url} />
 	</head>
 	<body class={pageClass}>
 		<div class="grain"></div>
-		<div class="page">
+		<main class="page">
 			<slot />
-		</div>
+		</main>
 	</body>
 </html>

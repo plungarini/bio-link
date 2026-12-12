@@ -1,13 +1,12 @@
-import type { SiteFacts } from './types';
+import type { ImageFacts, SiteFacts } from './types';
 
 export const personRef = (facts: SiteFacts) => ({ '@id': `${facts.portfolioUrl}/#person` });
 
 export const websiteRef = (facts: SiteFacts) => ({ '@id': `${facts.url}/#website` });
 
-export const ogImage = (facts: SiteFacts) => ({
+export const ogImage = (facts: SiteFacts, image?: ImageFacts) => ({
 	'@type': 'ImageObject',
-	url: facts.ogImageUrl,
-	...facts.ogImageSize,
+	...(image ?? { url: facts.ogImageUrl, ...facts.ogImageSize }),
 });
 
 export function personNode(facts: SiteFacts) {
@@ -23,7 +22,7 @@ export function personNode(facts: SiteFacts) {
 		image: facts.avatarUrl,
 		jobTitle: person.jobTitle,
 		description: person.description,
-		nationality: person.nationality,
+		nationality: { '@type': 'Country', name: person.nationality },
 		email: `mailto:${facts.email}`,
 		address: {
 			'@type': 'PostalAddress',
@@ -46,7 +45,8 @@ export function websiteNode(facts: SiteFacts) {
 		'@type': 'WebSite',
 		...websiteRef(facts),
 		url: `${facts.url}/`,
-		name: `${facts.person.name}, Bio and Links`,
+		name: facts.person.name,
+		alternateName: `${facts.person.name}, Bio and Links`,
 		description: facts.description,
 		inLanguage: 'en',
 		publisher: personRef(facts),
