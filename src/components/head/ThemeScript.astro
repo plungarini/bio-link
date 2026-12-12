@@ -1,20 +1,10 @@
 ---
-import { SITE } from '../../config/site';
+import { THEME_SCRIPT } from '../../config/theme-script.mjs';
 
 /** Page background of each theme, as sRGB for the browser chrome. */
 const colors = { light: '#faf3e6', dark: '#131619' };
 ---
 
 <meta name="theme-color" content={colors.light} data-light={colors.light} data-dark={colors.dark} />
-<script is:inline define:vars={{ storageKey: SITE.themeStorageKey }}>
-	// Runs before first paint so the page never flashes the wrong theme.
-	let stored = null;
-	try {
-		stored = localStorage.getItem(storageKey);
-	} catch {}
-	const system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-	const theme = stored === 'light' || stored === 'dark' ? stored : system;
-	document.documentElement.setAttribute('data-theme', theme);
-	const meta = document.querySelector('meta[name="theme-color"]');
-	meta.content = meta.dataset[theme];
-</script>
+<!-- The CSP allows exactly this text by hash (see astro.config.mjs), so it must stay a constant. -->
+<script is:inline set:html={THEME_SCRIPT}></script>
