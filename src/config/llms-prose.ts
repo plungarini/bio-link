@@ -1,16 +1,23 @@
+import { SOCIAL_SLOT } from '../core/site-files';
 import { PERSON } from './person';
 import { APPS_PAGE, SITE } from './site';
 
-/** Prose of llms.txt and llms-full.txt. Only the app list between "before" and "after" is generated. */
+/** Prose of llms.txt and llms-full.txt. The app list and the social profiles are generated from live data. */
 const home = `${SITE.url}/`;
 const apps = new URL(APPS_PAGE.path, SITE.url).href;
 const source = PERSON.sourceCode.url;
+
+/** One summary for every text file and Markdown page, so they never disagree. */
+export const SUMMARY = `Creative technologist and senior full-stack developer based in ${SITE.location}. Builds consumer apps, AI-native products, and utility tools, plus apps for Even Realities G2 smart glasses. Open to consulting, co-founder roles, and early-stage opportunities.`;
+
+const contacts = `- [Email](mailto:${SITE.email}): Preferred first contact.
+${SOCIAL_SLOT}`;
 
 export const LLMS_SUMMARY = {
 	appsUrl: apps,
 	before: `# Pietro Lungarini
 
-> Creative technologist and senior full-stack developer based in Cesena, Italy. Builds consumer apps, AI-native products, and utility tools, plus apps for Even Realities G2 smart glasses. Open to consulting, co-founder roles, and early-stage opportunities.
+> ${SUMMARY}
 
 Pietro is a senior developer with 5 to 10 years of experience shipping products end to end, from Firebase and Google Cloud backends to frontend. Primary stack: Angular, React, TypeScript/Node.js. Remote, EU timezones preferred. Preferred first contact is email.
 
@@ -29,9 +36,7 @@ Pietro is a senior developer with 5 to 10 years of experience shipping products 
 
 ## Contact
 
-- Email: ${SITE.email}
-- X/Twitter: ${SITE.social.x}
-- Instagram: ${SITE.social.instagram}
+${contacts}
 
 ## Optional
 
@@ -45,7 +50,7 @@ export const LLMS_FULL = {
 	appsUrl: apps,
 	before: `# Pietro Lungarini
 
-> Creative technologist and senior full-stack developer based in Cesena, Italy. Builds consumer apps, AI-native products, and utility tools where aesthetic taste and engineering depth matter equally. Open to consulting, co-founder roles, and early-stage opportunities.
+> ${SUMMARY}
 
 This is the full version of ${home}llms.txt, with everything in one document.
 
@@ -108,25 +113,20 @@ Verticals other developers tend to filter out. Actively interested in:
 
 ## Even Hub apps
 
-Pietro publishes apps for Even Realities G2 smart glasses on the Even Hub. All of them are listed at ${apps} and their source lives in the monorepo ${source}.
+Pietro publishes apps for Even Realities G2 smart glasses on the Even Hub. All of them are listed at [${apps}](${apps}) and their source lives in the monorepo [${source}](${source}).
 `,
 	after: `## Pages and links
 
-- Bio and link hub: ${home}
-- Even Hub apps: ${apps}
-- Portfolio and case studies: ${SITE.portfolioUrl}
-- GitHub profile: ${PERSON.githubUrl}
-- Apps source (even-apps): ${source}
+- [Bio and link hub](${home})
+- [Even Hub apps](${apps})
+- [Portfolio and case studies](${SITE.portfolioUrl})
+- [GitHub profile](${PERSON.githubUrl})
+- [Apps source (even-apps)](${source})
 
 ## Contact
 
-Preferred first contact: email.
-
-- Email: ${SITE.email}
-- X/Twitter: ${SITE.social.x}
-- Instagram: ${SITE.social.instagram}
-- GitHub: ${PERSON.githubUrl}
+${contacts}
 `,
 	noApps:
-		`- The current list of published apps: ${apps}`,
+		`- [Even Hub apps](${apps}): The current list of published apps.`,
 };
