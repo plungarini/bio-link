@@ -1,0 +1,16 @@
+{
+	"name": "evenhub-stats",
+	"main": "src/index.ts",
+	"workers_dev": true,
+	"preview_urls": false,
+	"compatibility_date": "2026-12-11",
+	"observability": {
+		"enabled": true,
+		"head_sampling_rate": 1,
+		"redact_query_string": false,
+		"logs": { "enabled": true, "head_sampling_rate": 1, "persist": true, "invocation_logs": true },
+		"traces": { "enabled": false, "persist": true, "head_sampling_rate": 1 }
+	},
+	"triggers": { "crons": ["0 */6 * * *"] },
+	"d1_databases": [{ "binding": "DB", "database_name": "evenhub-stats", "database_id": "eef52a53-8c92-42c9-8ad1-a84d002320f1" }]
+}

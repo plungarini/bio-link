@@ -1,0 +1,37 @@
+# Deploys the stats worker (`server/`) to Cloudflare when a merge to master changes it.
+# The secrets API_TOKEN and NTFY_TOPIC live on the worker in Cloudflare and are not touched by a deploy.
+name: Deploy stats worker
+
+on:
+  push:
+    branches: [master]
+    paths: ['server/**', 'tests/worker/**', '.github/workflows/deploy-worker.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx vitest run tests/worker
+      - name: Deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: server
+          wranglerVersion: '4.173.1'
+          command: deploy
