@@ -1,5 +1,10 @@
 export { appPageFacts, buildAppJsonLd } from './app-page';
+export { appImagePath } from './image-paths';
+export { appKeywords } from './keywords';
+export { ogImageTags } from './image-tags';
 export { buildAppsJsonLd } from './apps-page';
 export { buildHomeJsonLd } from './home-page';
+export { withSocialProfiles } from './social';
 export { serializeJsonLd } from './serialize';
+export type { ShareImage } from './image-tags';
 export type * from './types';

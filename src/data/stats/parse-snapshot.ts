@@ -16,27 +16,60 @@ const appSchema = z.object({
 	tagline: text,
 	description: text,
 	category: z.array(z.string()).nullish().catch(undefined),
+	tags: z.array(z.string()).nullish().catch(undefined),
 	created_at: text,
 	updated_at: date,
-	assets: z.object({ icon: text }).nullish().catch(undefined),
+	assets: z
+		.object({ icon: text, foreground: z.array(z.unknown()).nullish().catch(undefined) })
+		.nullish()
+		.catch(undefined),
 	stats: z
 		.object({ install_count: count, like_count: count, page_view_count: count, wau: count })
 		.nullish()
 		.catch(undefined),
 });
 
+const TAGS_MAX = 10;
+const TAG_LENGTH_MAX = 40;
+
+/** Trimmed, no empties, no case-insensitive repeats, no overlong tag, at most TAGS_MAX. */
+function cleanTags(tags: string[] | null | undefined): string[] {
+	const seen = new Set<string>();
+	const kept: string[] = [];
+	for (const raw of tags ?? []) {
+		const tag = raw.trim();
+		const key = tag.toLowerCase();
+		if (!tag || tag.length > TAG_LENGTH_MAX || seen.has(key)) continue;
+		seen.add(key);
+		kept.push(tag);
+		if (kept.length === TAGS_MAX) break;
+	}
+	return kept;
+}
+
+const SCREENSHOTS_MAX = 6;
+
+/** The store screenshots: https URLs only, no repeats, at most SCREENSHOTS_MAX. */
+function cleanScreenshots(urls: unknown[] | null | undefined): string[] {
+	const https = (urls ?? []).filter((url): url is string => typeof url === 'string' && url.startsWith('https://'));
+	return [...new Set(https)].slice(0, SCREENSHOTS_MAX);
+}
+
 const snapshotSchema = z.object({ taken_at: text, apps: z.array(z.unknown()) });
 
 function toStatsApp(app: z.output<typeof appSchema>): StatsApp {
 	const icon = app.assets?.icon;
+	const screenshots = cleanScreenshots(app.assets?.foreground);
 	const description = app.description?.replace(/\r\n?/g, '\n').trim();
 	return {
 		packageId: app.package_id,
 		name: app.name,
 		tagline: app.tagline ?? '',
 		category: app.category ?? [],
+		tags: cleanTags(app.tags),
 		createdAt: app.created_at ?? '',
 		...(icon?.startsWith('https://') && { iconUrl: icon }),
+		...(screenshots.length > 0 && { screenshots }),
 		...(description && { description }),
 		...(app.updated_at && { updatedAt: app.updated_at }),
 		stats: {

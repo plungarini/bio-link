@@ -6,7 +6,7 @@ import Footer from '../../components/footer/Footer.astro';
 import Profile from '../../components/profile/Profile.astro';
 import TopBar from '../../components/theme/TopBar.astro';
 import { APPS_PAGE, SITE } from '../../config/site';
-import { appPageFacts, buildAppJsonLd, serializeJsonLd } from '../../core/seo';
+import { appImagePath, appKeywords, appPageFacts, buildAppJsonLd, serializeJsonLd, withSocialProfiles } from '../../core/seo';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { loadAppPage, setPageCache, siteFacts } from '../../server';
 
@@ -14,7 +14,10 @@ const { app, socialLinks, degraded, modified } = await loadAppPage(Astro.params.
 if (!app) Astro.response.status = degraded ? 503 : 404;
 if (app || degraded) setPageCache(Astro.response.headers, degraded);
 
-const { ogImage } = APPS_PAGE;
+// Each app has its own share card (see og.jpg.ts); the page falls back to the apps list's when there is no app.
+const ogImage = app
+	? { ...APPS_PAGE.ogImage, path: appImagePath(APPS_PAGE.path, app.slug, APPS_PAGE.ogImage.path), alt: `${app.name} for Even Realities G2` }
+	: APPS_PAGE.ogImage;
 const image = { url: new URL(ogImage.path, SITE.url).href, width: ogImage.width, height: ogImage.height };
 const facts = app && { ...appPageFacts(siteFacts, app), image, modified };
 // Without an app there is no path, so the page is not indexed.
@@ -25,7 +28,8 @@ const head =
 				description: facts.description,
 				path: facts.path,
 				image: ogImage,
-				jsonLd: serializeJsonLd(buildAppJsonLd(siteFacts, facts, app)),
+				keywords: appKeywords(app),
+				jsonLd: serializeJsonLd(buildAppJsonLd(withSocialProfiles(siteFacts, socialLinks), facts, app)),
 			}
 		: {
 				title: `${degraded ? 'Temporarily unavailable' : 'App not found'} · ${SITE.name}`,

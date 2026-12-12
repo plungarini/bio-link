@@ -1,4 +1,4 @@
-import type { AppCatalog } from '../apps';
+import { appPagePath, type AppCatalog, type AppListing } from '../apps';
 import { appNode } from './app-node';
 import { ogImage, personNode, personRef, websiteNode, websiteRef } from './shared-nodes';
 import type { PageFacts, SiteFacts } from './types';
@@ -26,7 +26,7 @@ function collectionPageNode(facts: SiteFacts, page: PageFacts, pageUrl: string) 
 		name: page.title,
 		description: page.description,
 		...(page.modified && { dateModified: page.modified }),
-		inLanguage: 'en',
+		inLanguage: facts.language,
 		isPartOf: websiteRef(facts),
 		about: personRef(facts),
 		creator: personRef(facts),
@@ -53,14 +53,22 @@ function appListNode(facts: SiteFacts, pageUrl: string, catalog: AppCatalog) {
 		'@id': `${pageUrl}#applist`,
 		name: 'Even Realities G2 Apps',
 		numberOfItems: catalog.apps.length,
-		itemListOrder: 'https://schema.org/ItemListOrderDescending',
 		itemListElement: catalog.apps.map((app, index) => ({
 			'@type': 'ListItem',
 			position: index + 1,
-			item: appNode(app, personRef(facts)),
+			url: appUrl(facts, app),
+			item: {
+				...appNode(app, personRef(facts), facts.language),
+				// The long description lives on the app's own page, which this id points to.
+				'@id': `${appUrl(facts, app)}#app`,
+				description: app.tagline,
+			},
 		})),
 	};
 }
+
+const appUrl = (facts: SiteFacts, app: AppListing) =>
+	`${facts.url}${appPagePath(facts.appsPath, app.slug)}`;
 
 function sourceCodeNode(facts: SiteFacts) {
 	const { name, description, url, programmingLanguage } = facts.person.sourceCode;

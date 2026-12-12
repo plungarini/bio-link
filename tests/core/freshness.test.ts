@@ -28,17 +28,19 @@ describe('page dates', () => {
 		expect(homeModified({ committed: '2026-12-01' }, NOW)).toBe('2026-12-01T00:00:00Z');
 	});
 
-	it('dates an app page by the newest of the site, the app and its publication', () => {
-		expect(appModified(site, app('2026-04-01T00:00:00Z'), NOW)).toBe('2026-12-05T08:30:00Z');
-		expect(appModified(site, app('2026-04-01T00:00:00Z', '2026-12-09T10:00:00Z'), NOW)).toBe(
-			'2026-12-09T10:00:00Z',
-		);
-		expect(appModified(site, app('2026-12-10T10:00:00Z'), NOW)).toBe('2026-12-10T10:00:00Z');
+	it('dates an app page by its own update, else its publication, not by the site', () => {
+		expect(appModified(app('2026-04-01T00:00:00Z'), NOW)).toBe('2026-04-01T00:00:00Z');
+		expect(appModified(app('2026-04-01T00:00:00Z', '2026-12-09T10:00:00Z'), NOW)).toBe('2026-12-09T10:00:00Z');
+		expect(appModified(app('', ''), NOW)).toBeUndefined();
+	});
+
+	it('never dates an app in the future', () => {
+		expect(appModified(app('2026-04-01T00:00:00Z', '2027-01-01T00:00:00Z'), NOW)).toBe('2026-12-12T12:00:00Z');
 	});
 
 	it('dates the apps page by its newest app', () => {
 		const apps = [app('2026-04-01T00:00:00Z', '2026-12-02T00:00:00Z'), app('2026-12-11T09:00:00Z')];
-		expect(appsModified(site, apps, NOW)).toBe('2026-12-11T09:00:00Z');
-		expect(appsModified(site, [], NOW)).toBe('2026-12-05T08:30:00Z');
+		expect(appsModified(apps, NOW)).toBe('2026-12-11T09:00:00Z');
+		expect(appsModified([], NOW)).toBeUndefined();
 	});
 });

@@ -20,7 +20,7 @@ describe('pageDates', () => {
 		expect(dates.home).toBe('2098-01-01T00:00:00Z');
 		expect(dates.apps).toBe('2098-06-01T10:00:00Z');
 		expect(dates.app?.('ay')).toBe('2098-06-01T10:00:00Z');
-		expect(dates.app?.('bee')).toBe('2098-01-01T00:00:00Z');
+		expect(dates.app?.('bee')).toBe('2026-01-01T00:00:00Z');
 		expect(dates.app?.('nope')).toBeUndefined();
 	});
 
