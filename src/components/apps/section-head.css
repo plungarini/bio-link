@@ -10,7 +10,6 @@
 	font-family: var(--font-mono);
 	font-size: var(--fs-micro);
 	letter-spacing: var(--ls-eyebrow);
-	text-transform: uppercase;
 	color: var(--fg-3);
 }
 
