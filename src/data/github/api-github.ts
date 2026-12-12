@@ -36,19 +36,25 @@ export function createApiGithubRepository(options: ApiGithubOptions): GithubRepo
 			...(now && { now }),
 		});
 
+	const defaultProfile = fallbackProfile(user);
+	const defaultRepo = fallbackRepo(user, repo);
+	// Only feeds the star sum, so its failure must not cost the profile.
+	const listRepos = warnOnFailure('github', () =>
+		get(`users/${user}/repos?per_page=100&type=owner`),
+	);
 	const profile = cached(async () => {
-		const [data, repos] = await Promise.all([
-			get(`users/${user}`),
-			get(`users/${user}/repos?per_page=100&type=owner`),
-		]);
-		return parseProfile(data, repos, fallbackProfile(user));
+		const [data, repos] = await Promise.allSettled([get(`users/${user}`), listRepos()]);
+		if (data.status === 'rejected') throw data.reason;
+		const owned = repos.status === 'fulfilled' ? repos.value : undefined;
+		return parseProfile(data.value, owned, defaultProfile);
 	});
 	const appsRepo = cached(async () =>
-		parseRepo(await get(`repos/${user}/${repo}`), fallbackRepo(user, repo)),
+		parseRepo(await get(`repos/${user}/${repo}`), defaultRepo),
 	);
 
 	return {
-		getProfile: async () => (await profile.get()) ?? fallbackProfile(user),
-		getRepo: async () => (await appsRepo.get()) ?? fallbackRepo(user, repo),
+		getProfile: async () => (await profile.get()) ?? defaultProfile,
+		getRepo: async () => (await appsRepo.get()) ?? defaultRepo,
+		isFallback: (value) => value === defaultProfile || value === defaultRepo,
 	};
 }

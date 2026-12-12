@@ -30,9 +30,8 @@ const repoSchema = z.object({
 
 export function parseProfile(user: unknown, repos: unknown, fallback: GithubProfile): GithubProfile {
 	const data = userSchema.parse(user);
-	const stars = ownedReposSchema
-		.parse(repos)
-		.reduce((sum, repo) => sum + (repo.stargazers_count ?? 0), 0);
+	const owned = ownedReposSchema.safeParse(repos);
+	const stars = owned.data?.reduce((sum, repo) => sum + (repo.stargazers_count ?? 0), 0);
 	return {
 		login: data.login,
 		name: data.name ?? fallback.name,

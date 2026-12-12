@@ -7,7 +7,7 @@ import {
 import type { ContentRepository } from '../data/content';
 import { createApiGithubRepository } from '../data/github';
 import type { GithubRepository } from '../data/github';
-import { createApiStatsRepository } from '../data/stats';
+import { createApiStatsRepository, readDefaultSnapshot } from '../data/stats';
 import type { StatsRepository } from '../data/stats';
 
 /** `K_SERVICE` is set by Cloud Run, which App Hosting runs on. */
@@ -20,7 +20,10 @@ export const contentRepository: ContentRepository = usesRemoteContent()
 	? createRemoteContentRepository({ fallback: readDefaultContent() })
 	: createDefaultContentRepository();
 
-export const statsRepository: StatsRepository = createApiStatsRepository({ url: SITE.statsUrl });
+export const statsRepository: StatsRepository = createApiStatsRepository({
+	url: SITE.statsUrl,
+	fallback: readDefaultSnapshot(),
+});
 
 export const githubRepository: GithubRepository = createApiGithubRepository({
 	user: SITE.github.user,

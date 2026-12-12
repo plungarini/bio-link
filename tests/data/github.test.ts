@@ -1,0 +1,50 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { createApiGithubRepository } from '../../src/data/github';
+
+const user = { login: 'someone', name: 'Some One', bio: 'Bio', public_repos: 3 };
+
+function repositoryFor(answer: (url: string) => Response) {
+	return createApiGithubRepository({
+		user: 'someone',
+		repo: 'apps',
+		fetcher: async (url) => answer(url),
+	});
+}
+
+const failure = () => new Response('limit', { status: 403 });
+
+afterEach(() => vi.restoreAllMocks());
+
+describe('createApiGithubRepository', () => {
+	it('sums the stars of the owned repositories', async () => {
+		const repository = repositoryFor((url) =>
+			Response.json(url.includes('/repos?') ? [{ stargazers_count: 2 }, {}] : user),
+		);
+		const profile = await repository.getProfile();
+		expect(profile).toMatchObject({ name: 'Some One', stars: 2 });
+		expect(repository.isFallback(profile)).toBe(false);
+	});
+
+	it('keeps the profile when only the repository list fails', async () => {
+		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+		const repository = repositoryFor((url) =>
+			url.includes('/repos?') ? failure() : Response.json(user),
+		);
+		const profile = await repository.getProfile();
+		expect(profile).toMatchObject({ name: 'Some One', repos: 3 });
+		expect(profile.stars).toBeUndefined();
+		expect(repository.isFallback(profile)).toBe(false);
+		expect(warn).toHaveBeenCalledTimes(1);
+	});
+
+	it('marks the committed stand-ins as fallback', async () => {
+		vi.spyOn(console, 'warn').mockImplementation(() => {});
+		const repository = repositoryFor(failure);
+		const profile = await repository.getProfile();
+		const repo = await repository.getRepo();
+		expect(profile.login).toBe('someone');
+		expect(repo.name).toBe('apps');
+		expect(repository.isFallback(profile)).toBe(true);
+		expect(repository.isFallback(repo)).toBe(true);
+	});
+});
