@@ -3,6 +3,7 @@ import { SITE } from '../../config/site';
 import type { GithubProfile } from '../../core/github';
 import GithubIcon from '../icons/GithubIcon.astro';
 import GithubFooterDetails from './GithubFooterDetails.astro';
+import { sizedAvatar } from './avatar-url';
 import './gh-card.css';
 
 interface Props {
@@ -25,7 +26,7 @@ const counts = [
 		href={`https://github.com/${login}`}
 		class="gh-card"
 		target="_blank"
-		rel="noopener"
+		rel="me noopener"
 		data-umami-event="project_click"
 		data-umami-event-project="github-profile"
 		data-umami-event-position="1"
@@ -40,7 +41,7 @@ const counts = [
 				</div>
 				{
 					avatarUrl && (
-						<img class="gh-avatar" src={avatarUrl} alt={login} width="64" height="64" loading="lazy" />
+						<img class="gh-avatar" src={sizedAvatar(avatarUrl, 192)} alt={login} width="64" height="64" loading="lazy" />
 					)
 				}
 			</div>
