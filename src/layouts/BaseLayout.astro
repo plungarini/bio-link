@@ -23,8 +23,9 @@ interface Props {
 	title: string;
 	description: string;
 	path?: string;
-	image?: { path: string; width: number; height: number; alt: string };
+	image?: { path: string; width: number; height: number; alt: string; type: string };
 	jsonLd?: string;
+	keywords?: string[];
 }
 
 const { pageClass, ...head } = Astro.props;
