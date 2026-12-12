@@ -258,17 +258,12 @@ None of these is done by the code, and each changes something outside the reposi
 
 ### DNS cutover
 
-Do these in order. Do not merge the rewrite into `master` before step 1, because GitHub Pages serves
-`master` until then.
-
-1. Create the branch `legacy-pages` from the current `master` and point GitHub Pages at it. This freezes the
-   old site, which visitors with cached DNS keep getting.
-2. Add `bio.pietro.lungarini.it` as a custom domain in App Hosting. Add the records it asks for at GoDaddy:
+1. Add `bio.pietro.lungarini.it` as a custom domain in App Hosting. Add the records it asks for at GoDaddy:
    verification records first, then the traffic records. Remove the DNS CNAME record that points to GitHub
-   Pages (keep the `CNAME` file on `legacy-pages`).
-3. Wait for the certificate to be issued.
-4. Merge into `master`.
-5. Once the old DNS records have expired, disable GitHub Pages.
+   Pages.
+2. Wait for the certificate to be issued.
+3. Merge into `master`.
+4. Once the old DNS records have expired, disable GitHub Pages.
 
 ## Stats worker (`server/`)
 
