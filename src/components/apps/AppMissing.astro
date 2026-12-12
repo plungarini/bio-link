@@ -1,0 +1,21 @@
+---
+import { APPS_PAGE, SITE } from '../../config/site';
+import LinkCard from '../links/LinkCard.astro';
+import SectionHead from './SectionHead.astro';
+import '../links/links.css';
+
+interface Props {
+	/** The app list could not be loaded, so the app may well exist. */
+	degraded: boolean;
+}
+
+const { degraded } = Astro.props;
+---
+
+<SectionHead
+	heading={degraded ? 'Temporarily unavailable' : 'App not found'}
+	intro={degraded ? 'This page cannot load right now, try again shortly.' : 'There is no app at this address.'}
+/>
+<nav class="links">
+	<LinkCard title={APPS_PAGE.heading} description={SITE.host} url={APPS_PAGE.path} tracking={{}} />
+</nav>

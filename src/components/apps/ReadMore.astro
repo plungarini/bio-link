@@ -1,0 +1,33 @@
+---
+import { APPS_PAGE } from '../../config/site';
+import { appPagePath, type AppListing } from '../../core/apps';
+import './read-more.css';
+
+interface Props {
+	apps: AppListing[];
+}
+
+const { apps } = Astro.props;
+---
+
+{
+	apps.length > 0 && (
+		<p class="read-more">
+			// read more:
+			{apps.map(({ name, slug }, index) => (
+				<>
+					{index > 0 && <span aria-hidden="true">&#183;</span>}
+					<a
+						href={appPagePath(APPS_PAGE.path, slug)}
+						data-umami-event="link_click"
+						data-umami-event-link={slug}
+						data-umami-event-category="internal"
+						data-umami-event-location="read_more"
+					>
+						{name}
+					</a>
+				</>
+			))}
+		</p>
+	)
+}

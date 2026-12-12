@@ -1,0 +1,71 @@
+/* Same build as the stats card: mono label, surface card, pastel accent line (here the app's own). */
+.app-about {
+	display: flex;
+	flex-direction: column;
+	gap: var(--sp-3);
+	animation: fadeUp var(--dur-slow) var(--ease-out) 120ms both;
+}
+
+.app-about-label {
+	font-family: var(--font-mono);
+	font-size: var(--fs-small);
+	font-weight: var(--fw-body);
+	line-height: inherit;
+	letter-spacing: inherit;
+	color: var(--fg-3);
+}
+
+.app-about-card {
+	background: var(--bg-surface);
+	border: 1px solid var(--border-1);
+	border-radius: var(--r-lg);
+	box-shadow: var(--shadow-sm);
+	overflow: hidden;
+}
+
+.app-about-accent {
+	height: 3px;
+}
+
+.app-about-body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--sp-5);
+	padding: var(--sp-5);
+}
+
+.app-about-section {
+	display: flex;
+	flex-direction: column;
+	gap: var(--sp-2);
+}
+
+/* The store heading is an h3 that must not take the display face. */
+.app-about-heading {
+	font-family: var(--font-body);
+	font-size: var(--fs-body);
+	font-weight: var(--fw-strong);
+	line-height: var(--lh-snug);
+	letter-spacing: inherit;
+	color: var(--fg-1);
+	text-wrap: balance;
+}
+
+.app-about-section p {
+	font-size: var(--fs-small);
+	line-height: var(--lh-body);
+	color: var(--fg-2);
+	text-wrap: pretty;
+}
+
+/* Text with no heading is the opening pitch, so it reads a step above the sections. */
+.app-about-lead p {
+	font-size: var(--fs-body);
+	color: var(--fg-1);
+}
+
+@media (max-width: 359px) {
+	.app-about-body {
+		padding: var(--sp-4);
+	}
+}

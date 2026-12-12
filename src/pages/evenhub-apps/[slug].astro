@@ -1,0 +1,57 @@
+---
+import AppDetails from '../../components/apps/AppDetails.astro';
+import AppMissing from '../../components/apps/AppMissing.astro';
+import SectionHead from '../../components/apps/SectionHead.astro';
+import Footer from '../../components/footer/Footer.astro';
+import Profile from '../../components/profile/Profile.astro';
+import TopBar from '../../components/theme/TopBar.astro';
+import { APPS_PAGE, SITE } from '../../config/site';
+import { appPageFacts, buildAppJsonLd, serializeJsonLd } from '../../core/seo';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { loadAppPage, setPageCache, siteFacts } from '../../server';
+
+const { app, socialLinks, degraded, modified } = await loadAppPage(Astro.params.slug ?? '');
+if (!app) Astro.response.status = degraded ? 503 : 404;
+if (app || degraded) setPageCache(Astro.response.headers, degraded);
+
+const { ogImage } = APPS_PAGE;
+const image = { url: new URL(ogImage.path, SITE.url).href, width: ogImage.width, height: ogImage.height };
+const facts = app && { ...appPageFacts(siteFacts, app), image, modified };
+// Without an app there is no path, so the page is not indexed.
+const head =
+	app && facts
+		? {
+				title: facts.title,
+				description: facts.description,
+				path: facts.path,
+				image: ogImage,
+				jsonLd: serializeJsonLd(buildAppJsonLd(siteFacts, facts, app)),
+			}
+		: {
+				title: `${degraded ? 'Temporarily unavailable' : 'App not found'} · ${SITE.name}`,
+				description: 'This app page is not available.',
+			};
+const back = { href: APPS_PAGE.path, label: 'all apps', linkId: 'evenhub-apps' };
+---
+
+<BaseLayout pageClass="page-apps page-app" {...head}>
+	<TopBar back={back} />
+	{
+		app ? (
+			<>
+				<Profile
+					name={SITE.name}
+					role={SITE.role}
+					location={SITE.location}
+					socialLinks={socialLinks}
+					heading={false}
+				/>
+				<SectionHead heading={app.name} intro={app.tagline} />
+				<AppDetails app={app} />
+			</>
+		) : (
+			<AppMissing degraded={degraded} />
+		)
+	}
+	<Footer />
+</BaseLayout>
