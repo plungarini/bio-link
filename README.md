@@ -19,5 +19,4 @@ Requires Node 24.
 
 ## More
 
-- [Operations](docs/operations.md): editing content, environment variables, deploy, stats worker.
 - [Architecture](ARCHITECTURE.md): code rules.
