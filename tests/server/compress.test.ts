@@ -23,4 +23,12 @@ describe('compress', () => {
 		expect((await compress(page(), '')).headers.get('Content-Encoding')).toBeNull();
 		expect((await compress(page('image/png'), 'br')).headers.get('Content-Encoding')).toBeNull();
 	});
+
+	it('honours q=0', async () => {
+		const encodingFor = async (accept: string) =>
+			(await compress(page(), accept)).headers.get('Content-Encoding');
+		expect(await encodingFor('br;q=0, gzip')).toBe('gzip');
+		expect(await encodingFor('br; q=0.000, gzip;q=0')).toBeNull();
+		expect(await encodingFor('gzip;q=0.5, BR;q=0.1')).toBe('br');
+	});
 });
