@@ -1,6 +1,7 @@
 ---
 import type { GithubRepo } from '../../core/github';
 import GithubIcon from '../icons/GithubIcon.astro';
+import { sizedAvatar } from './avatar-url';
 import { LANGUAGE_COLORS } from './language-colors';
 import './repo-card.css';
 
@@ -40,7 +41,7 @@ const counts = [
 				</div>
 				{
 					avatarUrl && (
-						<img class="repo-avatar" src={avatarUrl} alt={owner} width="56" height="56" loading="lazy" />
+						<img class="repo-avatar" src={sizedAvatar(avatarUrl, 168)} alt={owner} width="56" height="56" loading="lazy" />
 					)
 				}
 			</div>

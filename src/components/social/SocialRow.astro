@@ -18,7 +18,7 @@ const { links } = Astro.props;
 				<a
 					href={link.url}
 					class="social-btn"
-					{...linkAttributes(link.url)}
+					{...linkAttributes(link.url, false, true)}
 					aria-label={link.label}
 					{...socialTracking(link, index + 1)}
 				>

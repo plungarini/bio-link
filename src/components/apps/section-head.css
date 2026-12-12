@@ -14,7 +14,8 @@
 	color: var(--fg-3);
 }
 
-.section-head h2 {
+/* h1 from SectionHead, h2 in the pitch form. */
+.section-head :is(h1, h2) {
 	font-size: var(--fs-h3);
 	color: var(--fg-1);
 }

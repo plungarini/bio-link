@@ -1,4 +1,4 @@
-export { linkAttributes } from './links';
+export { isOwnProfile, linkAttributes } from './links';
 export { parseSiteContent } from './parse';
 export {
 	PASTEL_COLORS,

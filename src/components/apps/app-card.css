@@ -74,6 +74,8 @@
 	font-weight: var(--fw-medium);
 	color: var(--fg-1);
 	line-height: var(--lh-snug);
+	/* The name is an h3 that must not take the heading tracking. */
+	letter-spacing: inherit;
 }
 
 .app-desc {

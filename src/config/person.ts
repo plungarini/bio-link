@@ -9,7 +9,7 @@ export const PERSON: PersonFacts = {
 	jobTitle: 'Full Stack Web Developer',
 	description:
 		'Senior full-stack developer based in Cesena, Italy. Builds consumer apps, AI-native products, utility tools, and apps for Even Realities G2 smart glasses.',
-	nationality: 'Italian',
+	nationality: 'Italy',
 	address: { locality: 'Cesena', region: 'Emilia-Romagna', country: 'IT' },
 	knowsLanguage: [
 		{ name: 'Italian', code: 'it' },
@@ -38,9 +38,7 @@ export const PERSON: PersonFacts = {
 		'Consumer apps',
 	],
 	sameAs: [
-		'https://pietro.lungarini.it',
 		'https://x.com/wheresbebo',
-		'https://twitter.com/wheresbebo',
 		'https://instagram.com/wheresbebo',
 		'https://github.com/plungarini',
 		'https://buymeacoffee.com/wheresbebo',
