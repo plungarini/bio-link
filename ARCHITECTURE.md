@@ -71,4 +71,4 @@ Never the other way round. Outside a module, import from its `index.ts` barrel; 
 - `tests/` mirrors `src/`. Core and data are tested directly with fakes. A bug fix starts with a failing test.
 - Done means: `npm run typecheck`, `npm test`, `npm run build`, then a browser check of each kind of page in both
   themes.
-- Plans, notes and scratch files go in the gitignored `.docs/`.
+- Plans, research, notes and other working artifacts belong in `.docs/`, which is ignored and never committed.
