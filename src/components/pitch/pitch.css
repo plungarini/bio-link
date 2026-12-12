@@ -1,0 +1,76 @@
+/* ── Pitch form ── */
+.pitch-section {
+	display: flex;
+	flex-direction: column;
+	gap: var(--sp-4);
+}
+
+.pitch-form {
+	display: flex;
+	flex-direction: column;
+	gap: var(--sp-3);
+}
+
+.form-input {
+	width: 100%;
+	padding: var(--sp-3) var(--sp-4);
+	background: var(--bg-sunken);
+	border: 1px solid var(--border-1);
+	border-radius: var(--r-md);
+	font-family: var(--font-body);
+	font-size: var(--fs-body);
+	color: var(--fg-1);
+	outline: none;
+	resize: none;
+	transition:
+		border-color var(--dur-fast) var(--ease-out),
+		box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.form-input::placeholder {
+	color: var(--fg-3);
+}
+
+.form-input:focus {
+	border-color: var(--border-focus);
+	box-shadow: 0 0 0 3px oklch(68% 0.1 240 / 0.12);
+}
+
+.form-textarea {
+	min-height: 100px;
+	resize: vertical;
+}
+
+.form-submit {
+	align-self: flex-start;
+	padding: var(--sp-3) var(--sp-5);
+	background: var(--bg-surface);
+	border: 1px solid var(--border-2);
+	border-radius: var(--r-md);
+	font-family: var(--font-mono);
+	font-size: var(--fs-small);
+	color: var(--fg-1);
+	cursor: pointer;
+	box-shadow: var(--shadow-sm);
+	transition:
+		background var(--dur-fast) var(--ease-out),
+		box-shadow var(--dur-fast) var(--ease-out),
+		transform var(--dur-fast) var(--ease-out);
+}
+
+.form-submit:hover {
+	background: var(--bg-sunken);
+	box-shadow: var(--shadow-md);
+}
+
+.form-submit:active {
+	transform: translateY(1px);
+	box-shadow: var(--shadow-xs);
+}
+
+.form-sent {
+	font-family: var(--font-mono);
+	font-size: var(--fs-small);
+	color: var(--success);
+	display: none;
+}

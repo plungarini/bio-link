@@ -1,0 +1,37 @@
+---
+import { SITE } from '../../config/site';
+import '../apps/section-head.css';
+import './pitch.css';
+---
+
+<section class="pitch-section">
+	<div class="section-head">
+		<span class="section-eyebrow">// got an idea?</span>
+		<h2>Pitch an app</h2>
+		<p class="section-desc">
+			Something cool for Even glasses in mind? Send it over.
+		</p>
+	</div>
+	<form class="pitch-form" id="pitchForm" data-mailto={SITE.email} novalidate>
+		<input
+			class="form-input"
+			type="email"
+			id="pitchEmail"
+			placeholder="your email"
+			required
+		/>
+		<textarea
+			class="form-input form-textarea"
+			id="pitchMessage"
+			placeholder="describe the idea..."
+			required></textarea>
+		<div style="display: flex; align-items: center; gap: var(--sp-4)">
+			<button class="form-submit" type="submit">send it →</button>
+			<span class="form-sent" id="formSent">// sent. thanks.</span>
+		</div>
+	</form>
+</section>
+
+<script>
+	import '../../client/pitch-form';
+</script>
