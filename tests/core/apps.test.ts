@@ -64,6 +64,16 @@ describe('buildCatalog', () => {
 		expect(second).toMatchObject({ name: 'Bee', tagline: 'Bee tagline.', url: `${HUB}b` });
 		expect(second).not.toHaveProperty('about');
 	});
+
+	it('takes the API description as the about text, and lets an override win', () => {
+		const described = snapshot(
+			statsApp('a', 'The Void', { description: 'From the API.' }),
+			statsApp('b', 'Bee', { description: 'Bee from the API.' }),
+		);
+		const [first, second] = buildCatalog(described, [{ packageId: 'a', about: 'Edited.' }], HUB).apps;
+		expect(first).toMatchObject({ about: 'Edited.' });
+		expect(second).toMatchObject({ about: 'Bee from the API.' });
+	});
 });
 
 describe('formatCount', () => {

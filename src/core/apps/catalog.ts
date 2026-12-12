@@ -64,6 +64,7 @@ function toListing(
 		url: override?.url ?? `${hubUrl}${app.packageId}`,
 		color: override?.color ?? fallbackColor,
 	};
-	if (override?.about) listing.about = override.about;
+	const about = override?.about || app.description;
+	if (about) listing.about = about;
 	return listing;
 }
