@@ -10,6 +10,7 @@ const PARAMETERS = {
 	homeLinks: 'home_links',
 	socialLinks: 'social_links',
 	appOverrides: 'app_overrides',
+	updatedAt: 'content_updated',
 } as const;
 
 export interface RemoteContentOptions {
@@ -40,8 +41,9 @@ export function createRemoteContentRepository(options: RemoteContentOptions): Co
 
 	const load = async (): Promise<SiteContent> => {
 		template ??= await openTemplate();
-		// The very first load also pays for credentials and TLS.
-		await withTimeout(template.load(), loaded ? 1500 : 3000);
+		// The first load also pays for credentials and TLS (3.5 s from a laptop). Visitors never wait for
+		// it: a cold read gives up after 800 ms and serves the defaults.
+		await withTimeout(template.load(), loaded ? 1500 : 10_000);
 		loaded = true;
 		return parseSiteContent(readParameters(template), fallback, warnInvalid);
 	};
@@ -55,6 +57,6 @@ export function createRemoteContentRepository(options: RemoteContentOptions): Co
 
 	return {
 		getContent: async () => (await cache.get()) ?? fallback,
-		isFallback: () => !loaded,
+		isFallback: (content) => content === fallback,
 	};
 }

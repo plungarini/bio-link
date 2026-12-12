@@ -6,6 +6,7 @@ import {
 	appTracking,
 	homeLinkSchema,
 	homeLinkTracking,
+	isOwnProfile,
 	linkAttributes,
 	parseSiteContent,
 	socialLinkSchema,
@@ -23,6 +24,15 @@ describe('parseSiteContent', () => {
 		const onInvalid = vi.fn();
 		expect(parseSiteContent({}, fallback, onInvalid)).toEqual(fallback);
 		expect(onInvalid).not.toHaveBeenCalled();
+	});
+
+	it('reads when the published content last changed, and ignores a value that is not a date', () => {
+		const onInvalid = vi.fn();
+		expect(parseSiteContent({ updatedAt: '2026-12-05T08:30:00Z' }, fallback, onInvalid).updatedAt).toBe(
+			'2026-12-05T08:30:00Z',
+		);
+		expect(parseSiteContent({ updatedAt: 'tomorrow' }, fallback, onInvalid)).not.toHaveProperty('updatedAt');
+		expect(onInvalid).toHaveBeenCalledWith('updatedAt', expect.any(String));
 	});
 
 	it('falls back key by key and reports the reason', () => {
@@ -47,6 +57,17 @@ describe('linkAttributes', () => {
 	it('opens web links in a new tab', () => {
 		expect(linkAttributes('https://a.it')).toEqual({ target: '_blank', rel: 'noopener' });
 		expect(linkAttributes('http://a.it', true)).toEqual({ target: '_blank', rel: 'sponsored noopener' });
+	});
+
+	it('marks the owner\'s own profiles with rel me', () => {
+		expect(linkAttributes('https://a.it', false, true)).toEqual({ target: '_blank', rel: 'me noopener' });
+		expect(linkAttributes('mailto:a@b.it', false, true)).toEqual({ rel: 'me' });
+	});
+
+	it('recognises an own profile despite case or a trailing slash, and nothing else', () => {
+		const own = ['https://github.com/plungarini'];
+		expect(isOwnProfile('https://GitHub.com/plungarini/', own)).toBe(true);
+		expect(isOwnProfile('https://github.com/plungarini/even-apps', own)).toBe(false);
 	});
 
 	it('leaves mail and site links alone', () => {
@@ -102,6 +123,7 @@ describe('tracking attributes', () => {
 			'data-umami-event-location': 'apps_grid',
 			'data-umami-event-destination-type': 'product',
 		});
+		expect(appTracking(app!, 1, 'app_page')['data-umami-event-location']).toBe('app_page');
 	});
 });
 

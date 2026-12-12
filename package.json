@@ -13,7 +13,8 @@
 		"start": "node dist/server/entry.mjs",
 		"typecheck": "astro check",
 		"test": "vitest run",
-		"remote-config:template": "node scripts/build-remote-config-template.mjs"
+		"remote-config:template": "node scripts/build-remote-config-template.mjs",
+		"content:stamp": "node scripts/stamp-content-version.mjs"
 	},
 	"repository": {
 		"type": "git",

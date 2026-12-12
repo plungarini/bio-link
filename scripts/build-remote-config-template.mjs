@@ -31,6 +31,17 @@ async function toParameter({ file, description }) {
 const entries = await Promise.all(
 	PARAMETERS.map(async (parameter) => [parameter.key, await toParameter(parameter)]),
 );
+// The sitemap and structured data date the pages by this, so it must move whenever a value above does.
+// Taken from the content version, not the clock, so the file is the same on every run (CI checks that).
+const { date } = JSON.parse(await readFile(new URL('src/config/content-version.json', root), 'utf8'));
+entries.push([
+	'content_updated',
+	{
+		defaultValue: { value: `${date}T00:00:00Z` },
+		description: 'Set to the current UTC time whenever you change a value here (dates the pages)',
+		valueType: 'STRING',
+	},
+]);
 const template = { conditions: [], parameters: Object.fromEntries(entries) };
 
 await mkdir(new URL('remote-config/', root), { recursive: true });

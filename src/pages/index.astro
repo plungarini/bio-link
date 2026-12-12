@@ -9,7 +9,7 @@ import { buildHomeJsonLd, serializeJsonLd } from '../core/seo';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { loadHomePage, setPageCache, siteFacts } from '../server';
 
-const { homeLinks, socialLinks, profile, degraded } = await loadHomePage();
+const { homeLinks, socialLinks, profile, degraded, modified } = await loadHomePage();
 setPageCache(Astro.response.headers, degraded);
 ---
 
@@ -18,7 +18,7 @@ setPageCache(Astro.response.headers, degraded);
 	title={SITE.title}
 	description={SITE.description}
 	path="/"
-	jsonLd={serializeJsonLd(buildHomeJsonLd(siteFacts))}
+	jsonLd={serializeJsonLd(buildHomeJsonLd(siteFacts, modified))}
 >
 	<TopBar />
 	<Profile name={SITE.name} role={SITE.role} location={SITE.location} socialLinks={socialLinks} />
