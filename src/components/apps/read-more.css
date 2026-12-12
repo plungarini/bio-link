@@ -1,0 +1,22 @@
+/* Same voice as the mono comment labels above the cards. */
+.read-more {
+	font-family: var(--font-mono);
+	font-size: var(--fs-small);
+	color: var(--fg-3);
+}
+
+.read-more a {
+	color: inherit;
+	text-underline-offset: 3px;
+}
+
+.read-more a:hover {
+	color: var(--fg-1);
+}
+
+/* A taller tap target without moving the line. */
+.read-more a {
+	display: inline-block;
+	padding-block: 4px;
+	margin-block: -4px;
+}

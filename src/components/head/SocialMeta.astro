@@ -5,12 +5,11 @@ interface Props {
 	title: string;
 	description: string;
 	url?: string;
-	imageUrl: string;
+	image: { url: string; width: number; height: number; alt: string };
 }
 
-const { title, description, url, imageUrl } = Astro.props;
-const { width, height } = SITE.ogImage;
-const imageAlt = `${SITE.name}, full stack web developer`;
+const { title, description, url, image } = Astro.props;
+const { url: imageUrl, width, height, alt: imageAlt } = image;
 ---
 
 <meta property="og:type" content="website" />

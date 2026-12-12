@@ -1,0 +1,48 @@
+---
+import { aboutBody, parseDescription, type AppListing } from '../../core/apps';
+import { appTracking } from '../../core/content';
+import LinkCard from '../links/LinkCard.astro';
+import StatsSummary from './StatsSummary.astro';
+import './app-details.css';
+import '../links/links.css';
+
+interface Props {
+	app: AppListing;
+}
+
+const { app } = Astro.props;
+const body = aboutBody(app);
+const sections = body ? parseDescription(body) : [];
+---
+
+<nav class="links">
+	<LinkCard
+		title="Open on Even Hub"
+		description={`Get ${app.name} for your G2`}
+		url={app.url}
+		tracking={appTracking(app, 1, 'app_page')}
+	/>
+</nav>
+{
+	sections.length > 0 && (
+		<section class="app-about" aria-labelledby="app-about-label">
+			<h2 class="app-about-label" id="app-about-label">
+				// about {app.name.toLowerCase()}
+			</h2>
+			<div class="app-about-card">
+				<div class="app-about-accent" style={`background: var(--pastel-${app.color})`} />
+				<div class="app-about-body">
+					{sections.map(({ heading, paragraphs }) => (
+						<div class:list={['app-about-section', !heading && 'app-about-lead']}>
+							{heading && <h3 class="app-about-heading">{heading}</h3>}
+							{paragraphs.map((paragraph) => (
+								<p>{paragraph}</p>
+							))}
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
+	)
+}
+<StatsSummary apps={[app]} single />

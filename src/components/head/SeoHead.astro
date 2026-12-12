@@ -7,13 +7,14 @@ interface Props {
 	title: string;
 	description: string;
 	siteUrl: string;
-	ogImageUrl: string;
+	/** Share image with a site path; omit for the site image. */
+	image?: { path: string; width: number; height: number; alt: string };
 	/** Omit for pages that must not be indexed. */
 	path?: string;
 	jsonLd?: string;
 }
 
-const { title, description, siteUrl, ogImageUrl, path, jsonLd } = Astro.props;
+const { title, description, siteUrl, image = SITE.ogImage, path, jsonLd } = Astro.props;
 const canonical = path ? new URL(path, siteUrl).href : undefined;
 ---
 
@@ -24,7 +25,7 @@ const canonical = path ? new URL(path, siteUrl).href : undefined;
 	title={title}
 	description={description}
 	{...canonical ? { url: canonical } : {}}
-	imageUrl={ogImageUrl}
+	image={{ ...image, url: new URL(image.path, siteUrl).href }}
 />
 <SiteLinks />
 <script

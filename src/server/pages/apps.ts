@@ -5,6 +5,7 @@ import type { GithubRepo } from '../../core/github';
 import type { ContentRepository } from '../../data/content';
 import type { GithubRepository } from '../../data/github';
 import type { StatsRepository } from '../../data/stats';
+import { pageDates } from '../freshness';
 
 export interface AppsPageData {
 	socialLinks: SocialLink[];
@@ -13,6 +14,7 @@ export interface AppsPageData {
 	catalog: AppCatalog;
 	repo: GithubRepo;
 	degraded: boolean;
+	modified: string | undefined;
 }
 
 export interface AppsPageSources {
@@ -30,13 +32,17 @@ export function createAppsPageLoader({ content, stats, github, hubUrl }: AppsPag
 			github.getRepo(),
 		]);
 		const links = site.homeLinks.filter((link) => link.enabled);
+		const catalog = buildCatalog(snapshot, site.appOverrides, hubUrl);
+		const degraded =
+			content.isFallback(site) || stats.isFallback(snapshot) || github.isFallback(repo);
 		return {
 			socialLinks: site.socialLinks.filter((link) => link.enabled),
 			referrals: links.filter((link) => link.kind === 'referral'),
 			highlights: links.filter((link) => link.kind === 'highlight'),
-			catalog: buildCatalog(snapshot, site.appOverrides, hubUrl),
+			catalog,
 			repo,
-			degraded: snapshot === null || content.isFallback(),
+			degraded,
+			modified: pageDates(site, catalog.apps, degraded).apps,
 		};
 	};
 }

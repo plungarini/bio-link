@@ -1,7 +1,7 @@
 import { ogImage, personNode, personRef, websiteNode, websiteRef } from './shared-nodes';
 import type { SiteFacts } from './types';
 
-export function buildHomeJsonLd(facts: SiteFacts): object {
+export function buildHomeJsonLd(facts: SiteFacts, modified?: string): object {
 	const profileId = `${facts.url}/#profilepage`;
 	const profilePage = {
 		'@type': 'ProfilePage',
@@ -9,6 +9,7 @@ export function buildHomeJsonLd(facts: SiteFacts): object {
 		url: `${facts.url}/`,
 		name: facts.title,
 		description: facts.description,
+		...(modified && { dateModified: modified }),
 		inLanguage: 'en',
 		mainEntity: personRef(facts),
 		isPartOf: websiteRef(facts),

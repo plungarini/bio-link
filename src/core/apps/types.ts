@@ -15,6 +15,10 @@ export interface StatsApp {
 	category: string[];
 	createdAt: string;
 	iconUrl?: string;
+	/** The store text as the API sends it, with \n line breaks. */
+	description?: string;
+	/** When the listing last changed (not its counters), if the API says. */
+	updatedAt?: string;
 	stats: AppStats;
 }
 
@@ -28,6 +32,7 @@ export interface AppListing extends StatsApp {
 	slug: string;
 	url: string;
 	color: PastelColor;
+	/** The override's text, else the API description. */
 	about?: string;
 }
 

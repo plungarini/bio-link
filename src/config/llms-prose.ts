@@ -7,6 +7,7 @@ const apps = new URL(APPS_PAGE.path, SITE.url).href;
 const source = PERSON.sourceCode.url;
 
 export const LLMS_SUMMARY = {
+	appsUrl: apps,
 	before: `# Pietro Lungarini
 
 > Creative technologist and senior full-stack developer based in Cesena, Italy. Builds consumer apps, AI-native products, and utility tools, plus apps for Even Realities G2 smart glasses. Open to consulting, co-founder roles, and early-stage opportunities.
@@ -41,6 +42,7 @@ Pietro is a senior developer with 5 to 10 years of experience shipping products 
 };
 
 export const LLMS_FULL = {
+	appsUrl: apps,
 	before: `# Pietro Lungarini
 
 > Creative technologist and senior full-stack developer based in Cesena, Italy. Builds consumer apps, AI-native products, and utility tools where aesthetic taste and engineering depth matter equally. Open to consulting, co-founder roles, and early-stage opportunities.

@@ -5,6 +5,7 @@ export interface PersonFacts {
 	alternateName: string;
 	jobTitle: string;
 	description: string;
+	/** Country name. */
 	nationality: string;
 	address: { locality: string; region: string; country: string };
 	knowsLanguage: { name: string; code: string }[];
@@ -29,8 +30,19 @@ export interface SiteFacts {
 	person: PersonFacts;
 }
 
+/** An image with an absolute URL. */
+export interface ImageFacts {
+	url: string;
+	width: number;
+	height: number;
+}
+
 export interface PageFacts {
 	path: string;
 	title: string;
 	description: string;
+	/** Omit to use the site image. */
+	image?: ImageFacts;
+	/** When the page last changed (UTC date-time); omit when unknown. */
+	modified?: string | undefined;
 }

@@ -35,12 +35,16 @@ export function socialTracking(link: SocialLink, position: number): Record<strin
 	};
 }
 
-export function appTracking(app: AppListing, position: number): Record<string, string> {
+export function appTracking(
+	app: AppListing,
+	position: number,
+	location = 'apps_grid',
+): Record<string, string> {
 	return {
 		'data-umami-event': 'project_click',
 		'data-umami-event-project': app.slug,
 		'data-umami-event-position': String(position),
-		'data-umami-event-location': 'apps_grid',
+		'data-umami-event-location': location,
 		'data-umami-event-destination-type': 'product',
 	};
 }
