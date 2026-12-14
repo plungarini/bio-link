@@ -10,7 +10,6 @@
 	font-family: var(--font-mono);
 	font-size: var(--fs-micro);
 	letter-spacing: var(--ls-eyebrow);
-	text-transform: uppercase;
 	color: var(--fg-3);
 }
 
@@ -21,6 +20,7 @@
 }
 
 .section-desc {
+	overflow-wrap: anywhere;
 	font-size: var(--fs-small);
 	color: var(--fg-3);
 	line-height: var(--lh-body);

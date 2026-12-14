@@ -1,8 +1,12 @@
 import { APP_OG, OG_LAYOUT as L } from '../../config/og';
 import { ogBackdrop, ogGrain } from './og-backdrop';
-import { el, textClamp, textLine } from './og-node';
+import { fitSize, monoWidth, titleWidth } from './og-fit';
+import { el, textLine } from './og-node';
 import { bigTileNode, type BigTile } from './og-tiles';
 import type { OgNode } from './types';
+
+/** The room left for the text beside the tile once both safe margins and the gap are taken off. */
+const ROOM = APP_OG.width - L.padding * 2 - L.tile - L.gap;
 
 /** The measured distance from the layout box's centre to the ink's, so the stack's ink sits level with the tile. */
 const INK_SHIFT = -11;
@@ -21,11 +25,13 @@ export interface OgCardParts {
 	title: string;
 	/** The '// ...' line under the title, always mono. */
 	sub: string;
-	/** Lets the sub line take two lines instead of one; only the app cards need it. */
-	wrapSub?: boolean;
 	/** A row of small tiles between the sub line and the address. */
 	row?: OgNode;
+	/** The row's width in pixels, which the card needs to size the text stack. */
+	rowWidth?: number;
 	address: string;
+	/** The link icon before the address, when there is one. */
+	linkIcon?: string;
 	/** The page's noise tile as a PNG data URI; the card is drawn without grain when it is absent. */
 	grain?: string;
 }
@@ -38,66 +44,73 @@ const mono = (color: string, size: number, marginTop: number) => ({
 	marginTop,
 });
 
-/**
- * Whether the sub line may wrap. A word wider than the column (or one that cannot sit after the '// ' on the first
- * line) would leave the '//' alone on line 1, so that line stays a single one and the ellipsis cuts it.
- */
-function canWrap(sub: string): boolean {
-	const chars = Math.floor(L.column / (L.monoSize * L.monoAdvance));
-	const words = sub.split(' ');
-	return words.every((word, i) => word.length + (i === 1 ? words[0]!.length + 1 : 0) <= chars);
+/** The address in the link colour, with the link icon before it when the card has one. */
+function addressLine(address: string, size: number, marginTop: number, width: number, icon?: string): OgNode {
+	const text = textLine(mono(APP_OG.link, size, 0), address, width - (icon ? L.link.icon + L.link.gap : 0));
+	if (!icon) return el('div', { display: 'flex', marginTop }, [text]);
+	const mark = el('img', { width: L.link.icon, height: L.link.icon, marginRight: L.link.gap }, undefined, {
+		src: icon,
+		width: L.link.icon,
+		height: L.link.icon,
+	});
+	return el('div', { display: 'flex', alignItems: 'center', marginTop }, [mark, text]);
 }
 
-function stack({ title, sub, wrapSub, row, address }: OgCardParts): OgNode {
-	const subStyle = mono(APP_OG.mono, L.monoSize, L.gapTitleSub - TITLE_SUB_LEAD);
+function stack({ title, sub, row, rowWidth = 0, address, linkIcon }: OgCardParts): OgNode {
+	const titleSize = fitSize((size) => titleWidth(title, size), L.titleSize, L.minTitleSize, ROOM);
+	const subSize = fitSize((size) => monoWidth(sub, size), L.monoSize, L.minMonoSize, ROOM);
+	const iconRoom = linkIcon ? L.link.icon + L.link.gap : 0;
+	const addressSize = fitSize((size) => monoWidth(address, size), L.addressSize, L.minMonoSize, ROOM - iconRoom);
+	const subStyle = mono(APP_OG.mono, subSize, L.gapTitleSub - TITLE_SUB_LEAD);
+	// Satori does not size a column of nowrap text by its widest line, so the stack is given that width.
+	const width = Math.min(
+		ROOM,
+		Math.ceil(
+			Math.max(titleWidth(title, titleSize), monoWidth(sub, subSize), monoWidth(address, addressSize) + iconRoom, rowWidth),
+		),
+	);
 	return el(
 		'div',
-		{ display: 'flex', flexDirection: 'column', width: L.column, position: 'relative', top: INK_SHIFT },
+		{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', width, flexShrink: 0, position: 'relative', top: INK_SHIFT },
 		[
 			textLine(
 				{
 					fontFamily: 'Playfair Display',
 					fontWeight: 700,
-					fontSize: L.titleSize,
+					fontSize: titleSize,
 					lineHeight: TITLE_LINE,
 					color: APP_OG.title,
 				},
 				title,
-				L.column,
+				width,
 			),
-			wrapSub && canWrap(sub) ? textClamp(subStyle, sub, L.column, L.subLines) : textLine(subStyle, sub, L.column),
+			textLine(subStyle, sub, width),
 			...(row ? [el('div', { display: 'flex', marginTop: L.gapSubNext - SUB_TRAIL }, [row])] : []),
-			textLine(
-				mono(
-					APP_OG.link,
-					L.addressSize,
-					row ? L.gapRowAddress - ADDRESS_LEAD : L.gapSubAddress - SUB_TRAIL - ADDRESS_LEAD,
-				),
-				address,
-				L.column,
-			),
+			addressLine(address, addressSize, row ? L.gapRowAddress - ADDRESS_LEAD : L.gapSubAddress - SUB_TRAIL - ADDRESS_LEAD, width, linkIcon),
 		],
 	);
 }
 
-/** The one layout all three share cards use: dots and a big tile on the left, then the text stack, with the page's grain over all of it. */
+/**
+ * The one layout all three share cards use: a big tile, then the text stack, as one group centred on the card, over a
+ * fixed backdrop (shade and dots) and under the page's grain. Every line takes the size it needs and shrinks to fit the room.
+ */
 export function ogCard(parts: OgCardParts): OgNode {
-	const top = (APP_OG.height - L.tile) / 2;
 	return el(
 		'div',
 		{
 			display: 'flex',
 			alignItems: 'center',
+			justifyContent: 'center',
 			gap: L.gap,
 			position: 'relative',
 			width: APP_OG.width,
 			height: APP_OG.height,
-			padding: `0 ${L.padding}px`,
 			background: APP_OG.background,
 		},
 		[
 			el('img', { position: 'absolute', left: 0, top: 0, width: APP_OG.width, height: APP_OG.height }, undefined, {
-				src: ogBackdrop({ left: L.padding, top }),
+				src: ogBackdrop(L.backdropAnchor),
 				width: APP_OG.width,
 				height: APP_OG.height,
 			}),

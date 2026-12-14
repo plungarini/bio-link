@@ -1,7 +1,7 @@
 import { APP_OG } from '../../config/og';
 import { ogCard } from './og-card';
 import { el } from './og-node';
-import { avatarTile, smallTile, tileRow } from './og-tiles';
+import { avatarTile, smallTile, tileRow, tileRowWidth } from './og-tiles';
 import type { AppsOgInput, OgNode } from './types';
 
 /** How many tiles the row holds; with more apps the last one stands for "and more". */
@@ -43,12 +43,14 @@ function tile(slot: TileSlot): OgNode {
 }
 
 /** The card of the apps list: the avatar, then the title, the sub line and a row of app tiles. */
-export const buildAppsOgTree = ({ avatar, address, apps, grain }: AppsOgInput): OgNode =>
+export const buildAppsOgTree = ({ avatar, address, linkIcon, apps, grain }: AppsOgInput): OgNode =>
 	ogCard({
 		tile: avatarTile(avatar),
 		title: 'Even Hub Apps',
 		sub: '// built for smart glasses',
 		row: tileRow(tileSlots(apps).map(tile)),
+		rowWidth: tileRowWidth(tileSlots(apps).length),
 		address,
+		linkIcon,
 		grain,
 	});

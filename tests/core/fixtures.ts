@@ -28,7 +28,7 @@ export const FACTS: SiteFacts = {
 	description: 'Site description.',
 	email: 'pietro@lungarini.it',
 	portfolioUrl: 'https://pietro.lungarini.it',
-	ogImageUrl: 'https://bio.pietro.lungarini.it/assets/og/og-preview.png',
+	ogImageUrl: 'https://bio.pietro.lungarini.it/assets/og/og-preview.jpg',
 	ogImageSize: { width: 1200, height: 630 },
 	appsPath: '/evenhub-apps/',
 	avatarUrl: 'https://bio.pietro.lungarini.it/assets/avatar.jpeg',

@@ -69,6 +69,8 @@
 
 .app-name {
 	flex-shrink: 0;
+	max-width: 100%;
+	overflow-wrap: anywhere;
 	font-family: var(--font-body);
 	font-size: var(--fs-body);
 	font-weight: var(--fw-medium);
@@ -79,6 +81,7 @@
 }
 
 .app-desc {
+	overflow-wrap: anywhere;
 	font-family: var(--font-body);
 	font-size: var(--fs-small);
 	color: var(--fg-3);

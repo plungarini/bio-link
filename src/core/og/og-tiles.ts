@@ -2,12 +2,11 @@ import { APP_OG, OG_LAYOUT } from '../../config/og';
 import { el } from './og-node';
 import type { OgChild, OgNode } from './types';
 
-const TILE = 72;
-const GAP = 12;
+const { gap: GAP } = OG_LAYOUT.smallTile;
 const SMALL_RADIUS = 14;
 
 /** One small square of a tile row: the apps list and the home card draw theirs the same. */
-export function smallTile(children: OgChild[]): OgNode {
+export function smallTile(children: OgChild[], size: number = OG_LAYOUT.smallTile.apps): OgNode {
 	return el(
 		'div',
 		{
@@ -15,8 +14,8 @@ export function smallTile(children: OgChild[]): OgNode {
 			alignItems: 'center',
 			justifyContent: 'center',
 			gap: 5,
-			width: TILE,
-			height: TILE,
+			width: size,
+			height: size,
 			flexShrink: 0,
 			borderRadius: SMALL_RADIUS,
 			background: APP_OG.tile,
@@ -27,6 +26,10 @@ export function smallTile(children: OgChild[]): OgNode {
 }
 
 export const tileRow = (tiles: OgNode[]): OgNode => el('div', { display: 'flex', gap: GAP }, tiles);
+
+/** The width of a row of `count` tiles, so the card can size the group around it. */
+export const tileRowWidth = (count: number, size: number = OG_LAYOUT.smallTile.apps): number =>
+	count > 0 ? count * size + (count - 1) * GAP : 0;
 
 export interface BigTile {
 	background: string;

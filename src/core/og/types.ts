@@ -15,6 +15,8 @@ export interface AppOgInput {
 	icon?: string;
 	/** The site host shown at the bottom, without the protocol. */
 	address: string;
+	/** The link icon drawn before the address, as an SVG data URI already in its colour. */
+	linkIcon?: string;
 	/** The noise tile as a PNG data URI; without it the card has no grain. */
 	grain?: string;
 }
@@ -26,6 +28,8 @@ export interface HomeOgInput {
 	avatar?: string;
 	/** The site host shown at the bottom, without the protocol. */
 	address: string;
+	/** The link icon drawn before the address, as an SVG data URI already in its colour. */
+	linkIcon?: string;
 	/** The noise tile as a PNG data URI; without it the card has no grain. */
 	grain?: string;
 	/** Icons only, no labels. Each icon is an SVG data URI already drawn in its colour. */
@@ -36,6 +40,8 @@ export interface AppsOgInput {
 	avatar?: string;
 	/** The site host shown at the bottom, without the protocol. */
 	address: string;
+	/** The link icon drawn before the address, as an SVG data URI already in its colour. */
+	linkIcon?: string;
 	/** The noise tile as a PNG data URI; without it the card has no grain. */
 	grain?: string;
 	/** Every app in the order the apps page shows them (most popular first). The builder keeps only what fits. */
