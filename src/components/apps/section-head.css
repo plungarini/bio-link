@@ -20,6 +20,7 @@
 }
 
 .section-desc {
+	overflow-wrap: anywhere;
 	font-size: var(--fs-small);
 	color: var(--fg-3);
 	line-height: var(--lh-body);
