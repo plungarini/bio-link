@@ -22,10 +22,8 @@ const { name, tagline, url, color, iconUrl, stats } = app;
 		}
 	</div>
 	<div class="app-info">
-		<div class="app-head">
-			<h3 class="app-name">{name}</h3>
-			<AppStats {...stats} />
-		</div>
+		<h3 class="app-name">{name}</h3>
 		<span class="app-desc">{tagline}</span>
 	</div>
+	<AppStats {...stats} />
 </a>

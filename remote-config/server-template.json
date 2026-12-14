@@ -10,9 +10,9 @@
 		},
 		"social_links": {
 			"defaultValue": {
-				"value": "[{\"id\":\"twitter\",\"icon\":\"x\",\"label\":\"X / Twitter\",\"url\":\"https://x.com/wheresbebo\",\"enabled\":true},{\"id\":\"email\",\"icon\":\"mail\",\"label\":\"Email\",\"url\":\"mailto:pietro@lungarini.it\",\"enabled\":true},{\"id\":\"instagram\",\"icon\":\"instagram\",\"label\":\"Instagram\",\"url\":\"https://instagram.com/wheresbebo\",\"enabled\":true},{\"id\":\"github\",\"icon\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/plungarini\",\"enabled\":true}]"
+				"value": "[{\"id\":\"twitter\",\"icon\":\"x\",\"label\":\"X / Twitter\",\"url\":\"https://x.com/wheresbebo\",\"enabled\":true},{\"id\":\"email\",\"icon\":\"mail\",\"label\":\"Email\",\"url\":\"mailto:pietro@lungarini.it\",\"enabled\":true},{\"id\":\"instagram\",\"icon\":\"instagram\",\"label\":\"Instagram\",\"url\":\"https://instagram.com/wheresbebo\",\"enabled\":true},{\"id\":\"github\",\"icon\":\"github\",\"label\":\"GitHub\",\"url\":\"https://github.com/plungarini\",\"enabled\":true},{\"id\":\"linkedin\",\"icon\":\"linkedin\",\"label\":\"LinkedIn\",\"url\":\"https://linkedin.com/in/plungarini\",\"enabled\":true}]"
 			},
-			"description": "Ordered list: id, icon x|mail|instagram|github|link, label, url, enabled",
+			"description": "Ordered list: id, icon x|mail|instagram|github|linkedin|link, label, url, enabled",
 			"valueType": "JSON"
 		},
 		"app_overrides": {

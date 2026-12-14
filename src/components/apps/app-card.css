@@ -58,18 +58,7 @@
 	min-width: 0;
 }
 
-/* Name on the left, stats on the right. Neither shrinks: if both cannot fit, the stats wrap under. */
-.app-head {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: var(--sp-1) var(--sp-2);
-}
-
 .app-name {
-	flex-shrink: 0;
-	max-width: 100%;
 	overflow-wrap: anywhere;
 	font-family: var(--font-body);
 	font-size: var(--fs-body);
@@ -89,30 +78,9 @@
 	text-wrap: pretty;
 }
 
-/* Phones: the stats become a footer across the card, so the wrappers step aside for a grid. */
-@media (max-width: 519px) {
-	.app-card:has(.app-stats) {
-		display: grid;
-		grid-template-columns: auto minmax(0, 1fr);
-		row-gap: 3px;
-		overflow: hidden;
-	}
-
-	.app-card:has(.app-stats) :is(.app-info, .app-head) {
-		display: contents;
-	}
-
-	.app-card:has(.app-stats) .app-icon {
-		grid-area: 1 / 1 / span 2;
-	}
-
-	.app-card:has(.app-stats) .app-name {
-		grid-area: 1 / 2;
-		align-self: end;
-	}
-
-	.app-card:has(.app-stats) .app-desc {
-		grid-area: 2 / 2;
-		align-self: start;
-	}
+/* With stats, the card is a grid: icon and text on top, the stats as a footer across it. */
+.app-card:has(.app-stats) {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	overflow: hidden;
 }
