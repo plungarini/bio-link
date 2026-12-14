@@ -12,7 +12,7 @@ const INPUT = {
 	name: 'Pietro Lungarini',
 	role: '// full stack web developer',
 	address: 'bio.pietro.lungarini.it',
-	socials: ['x', 'mail', 'instagram', 'github'].map((id) => ({ id, icon: uri(id) })),
+	socials: ['x', 'mail', 'instagram', 'github', 'linkedin'].map((id) => ({ id, icon: uri(id) })),
 };
 
 describe('home share card', () => {
@@ -24,11 +24,11 @@ describe('home share card', () => {
 
 	it('shows icons only, with no label', () => {
 		const all = texts(tree);
-		for (const label of ['X', 'Email', 'Instagram', 'GitHub']) expect(all).not.toContain(label);
+		for (const label of ['X', 'Email', 'Instagram', 'GitHub', 'LinkedIn']) expect(all).not.toContain(label);
 		const social = walk(tree).filter(
 			(node) => node.type === 'img' && INPUT.socials.some((s) => s.icon === node.props.src),
 		);
-		expect(social).toHaveLength(4);
+		expect(social).toHaveLength(5);
 	});
 
 	it('keeps every text line on one line', () => {

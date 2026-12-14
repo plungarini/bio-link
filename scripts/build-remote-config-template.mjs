@@ -13,7 +13,7 @@ const PARAMETERS = [
 	{
 		key: 'social_links',
 		file: 'social-links.json',
-		description: 'Ordered list: id, icon x|mail|instagram|github|link, label, url, enabled',
+		description: 'Ordered list: id, icon x|mail|instagram|github|linkedin|link, label, url, enabled',
 	},
 	{
 		key: 'app_overrides',

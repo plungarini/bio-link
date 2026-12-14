@@ -11,7 +11,7 @@ export const PASTEL_COLORS = [
 	'butter',
 ] as const;
 
-export const SOCIAL_ICONS = ['x', 'mail', 'instagram', 'github', 'link'] as const;
+export const SOCIAL_ICONS = ['x', 'mail', 'instagram', 'github', 'linkedin', 'link'] as const;
 
 /** Rejects `javascript:` and friends: these values are edited remotely and end up in hrefs. */
 const safeUrl = z.string().regex(/^(https?:\/\/|mailto:|\/(?![\/\\]))\S*$/i, 'Unsupported URL');
