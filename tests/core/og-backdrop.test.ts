@@ -26,3 +26,12 @@ describe('share card backdrop', () => {
 		expect(dots[71]).toEqual([300, 527]);
 	});
 });
+
+describe('share card shade', () => {
+	it('darkens the card from the top to the bottom and a little towards the right', () => {
+		const svg = decodeURIComponent(ogBackdrop({ left: 60, top: 195 }));
+		expect(svg).toContain('stop-opacity="0.22"');
+		expect(svg).toContain('stop-opacity="0.045"');
+		expect(svg.indexOf('<rect')).toBeLessThan(svg.indexOf('<circle'));
+	});
+});

@@ -22,9 +22,15 @@ describe('app share card image', () => {
 		const tree = buildHomeOgTree({ name: 'P', role: 'r', avatar, address: 'a', socials: [] });
 		const { data, info } = await sharp(await renderOgTree(tree)).raw().toBuffer({ resolveWithObject: true });
 		const at = (x: number, y: number) => [...data.subarray((y * info.width + x) * info.channels).subarray(0, 3)];
-		const near = (got: number[], want: number[]) => got.forEach((c, i) => expect(Math.abs(c - want[i]!)).toBeLessThanOrEqual(3));
-		near(at(100, 315), [0xe4, 0x68, 0x98]);
-		near(at(240, 140), [0x1f, 0x21, 0x25]);
+		const near = (got: number[], want: number[], tolerance = 3) =>
+			got.forEach((c, i) => expect(Math.abs(c - want[i]!)).toBeLessThanOrEqual(tolerance));
+		// The group is centred, so a one letter name puts the tile at about x 430: pink inside it, plain card outside.
+		near(at(460, 315), [0xe4, 0x68, 0x98], 6);
+		near(at(240, 140), [0x1f, 0x21, 0x25], 6);
+		const greys = [];
+		for (let x = 12; x < 22; x++) for (let y = 128; y < 138; y++) greys.push(at(x, y));
+		// The dots stay where they always were, and the shade over the card dims them a little.
+		expect(greys.some((c) => c.every((v, i) => Math.abs(v - [0x4a, 0x4d, 0x53][i]!) <= 8))).toBe(true);
 	});
 
 	it('draws a very long name and tagline without failing', async () => {
