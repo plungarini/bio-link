@@ -12,7 +12,7 @@ export const GET: APIRoute = async ({ request }) => {
 	} catch {
 		return new Response(null, {
 			status: 302,
-			headers: { Location: new URL('/assets/og/og-preview.png', request.url).href, 'Cache-Control': 'no-store' },
+			headers: { Location: new URL('/assets/og/og-preview.jpg', request.url).href, 'Cache-Control': 'no-store' },
 		});
 	}
 };
