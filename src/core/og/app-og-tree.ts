@@ -29,9 +29,9 @@ function tileContent({ icon, name }: Pick<AppOgInput, 'icon' | 'name'>): OgNode 
 export const buildAppOgTree = (input: AppOgInput): OgNode =>
 	ogCard({
 		tile: appTile(input.color, tileContent(input)),
-		wrapSub: true,
 		title: input.name,
 		sub: `// ${input.tagline}`,
 		address: input.address,
+		linkIcon: input.linkIcon,
 		grain: input.grain,
 	});
