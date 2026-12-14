@@ -33,7 +33,13 @@
 	overflow-wrap: anywhere;
 	display: flex;
 	flex-direction: column;
-	gap: 4px;
+	justify-content: center;
+	gap: var(--sp-1);
+}
+
+/* The body line height pads these two unevenly against the tight name. */
+.profile-meta :is(.bio-tag, .location) {
+	line-height: var(--lh-snug);
 }
 
 .profile-meta .profile-name {
@@ -44,7 +50,7 @@
 .location {
 	display: flex;
 	align-items: center;
-	gap: 4px;
+	gap: var(--sp-1);
 	font-size: var(--fs-small);
 	color: var(--fg-3);
 }
