@@ -15,7 +15,8 @@
 		"test": "vitest run",
 		"remote-config:template": "node scripts/build-remote-config-template.mjs",
 		"content:stamp": "node scripts/stamp-content-version.mjs",
-		"indexnow": "node scripts/indexnow.mjs"
+		"indexnow": "node scripts/indexnow.mjs",
+		"og:fallbacks": "node scripts/build-og-fallbacks.mjs"
 	},
 	"repository": {
 		"type": "git",
