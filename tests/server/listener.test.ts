@@ -21,6 +21,8 @@ function handler(req: IncomingMessage, res: ServerResponse) {
 beforeAll(async () => {
 	mkdirSync(join(clientDir, '_astro'));
 	writeFileSync(join(clientDir, 'robots.txt'), 'x');
+	mkdirSync(join(clientDir, 'sig'));
+	writeFileSync(join(clientDir, 'sig', 'avatar.png'), 'x');
 	writeFileSync(join(clientDir, '_astro', 'a.js'), 'x');
 	server = createServer(createListener(handler, clientDir));
 	await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -42,6 +44,11 @@ describe('createListener', () => {
 		const expected = 'public, max-age=86400, stale-while-revalidate=604800';
 		expect(await cacheOf('/robots.txt')).toBe(expected);
 		expect(await cacheOf('/robots.txt?v=2', 304)).toBe(expected);
+	});
+
+	it('caches email signature images for 30 days', async () => {
+		expect(await cacheOf('/sig/avatar.png')).toBe('public, max-age=2592000, stale-while-revalidate=604800');
+		expect(await cacheOf('/sig/missing.png')).toBe('public, max-age=0');
 	});
 
 	it('leaves pages, hashed assets and errors alone', async () => {

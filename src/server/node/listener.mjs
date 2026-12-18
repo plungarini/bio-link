@@ -3,6 +3,8 @@ import { join, posix, resolve, sep } from 'node:path';
 import securityHeaders from '../security-headers.json' with { type: 'json' };
 
 const PUBLIC_CACHE = 'public, max-age=86400, stale-while-revalidate=604800';
+/** Email signature images are fixed files that rarely change, so mail clients can keep them for a month. */
+const SIG_CACHE = 'public, max-age=2592000, stale-while-revalidate=604800';
 /** Errors such as 404 or 412 must not be cached for a day. */
 const CACHEABLE = [200, 206, 304];
 
@@ -19,10 +21,11 @@ function isPublicFile(clientDir, url) {
 }
 
 /** Set as the head is written: the file server would otherwise answer `max-age=0`. */
-function cacheOnSuccess(res) {
+function cacheOnSuccess(res, url) {
+	const value = url.startsWith('/sig/') ? SIG_CACHE : PUBLIC_CACHE;
 	const writeHead = res.writeHead;
 	res.writeHead = function (status, ...rest) {
-		if (CACHEABLE.includes(status)) this.setHeader('Cache-Control', PUBLIC_CACHE);
+		if (CACHEABLE.includes(status)) this.setHeader('Cache-Control', value);
 		return writeHead.call(this, status, ...rest);
 	};
 }
@@ -38,7 +41,7 @@ function cacheOnSuccess(res) {
 export function createListener(handler, clientDir) {
 	return (req, res) => {
 		for (const [name, value] of Object.entries(securityHeaders)) res.setHeader(name, value);
-		if (isPublicFile(clientDir, req.url ?? '/')) cacheOnSuccess(res);
+		if (isPublicFile(clientDir, req.url ?? '/')) cacheOnSuccess(res, req.url ?? '/');
 		handler(req, res);
 	};
 }
