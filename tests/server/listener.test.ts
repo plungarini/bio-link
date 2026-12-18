@@ -5,7 +5,7 @@ import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { createListener } from '../../src/server/node/listener.mjs';
+import { createListener, withSlashForUnknownPage } from '../../src/server/node/listener.mjs';
 
 const clientDir = mkdtempSync(join(tmpdir(), 'bio-link-'));
 let server: Server;
@@ -61,7 +61,30 @@ describe('createListener', () => {
 
 	it('adds the security headers to every answer', async () => {
 		const response = await fetch(origin + '/', { headers: { 'x-status': '301' }, redirect: 'manual' });
-		expect(response.headers.get('Strict-Transport-Security')).toBe('max-age=31536000');
+		expect(response.headers.get('Strict-Transport-Security')).toBe('max-age=63072000; includeSubDomains');
 		expect(response.headers.get('X-Content-Type-Options')).toBe('nosniff');
 	});
 });
+
+describe('immutable build files on HEAD', () => {
+	it('marks a hashed file immutable when only the head is sent', async () => {
+		const head = await fetch(origin + '/_astro/a.js', { method: 'HEAD' });
+		expect(head.headers.get('Cache-Control')).toBe('public, max-age=31536000, immutable');
+		const missing = await fetch(origin + '/_astro/gone.js', { method: 'HEAD', headers: { 'x-status': '404' } });
+		expect(missing.headers.get('Cache-Control')).toBe('public, max-age=0');
+	});
+});
+
+describe('withSlashForUnknownPage', () => {
+	it('adds the slash to an address no page can have, keeping the query', () => {
+		expect(withSlashForUnknownPage('/nope')).toBe('/nope/');
+		expect(withSlashForUnknownPage('/a/b?x=1')).toBe('/a/b/?x=1');
+	});
+
+	it('leaves the home page, files, the apps pages, build files and odd paths alone', () => {
+		for (const url of ['/', '/robots.txt', '/.well-known/ard.json', '/evenhub-apps', '/evenhub-apps/birdie', '/_astro/x', '/nope/', '//host']) {
+			expect(withSlashForUnknownPage(url)).toBe(url);
+		}
+	});
+});
+

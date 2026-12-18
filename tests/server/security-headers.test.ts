@@ -37,7 +37,7 @@ describe('applySecurityHeaders', () => {
 	it('gives a response without a policy the baseline', () => {
 		const headers = new Headers();
 		applySecurityHeaders(headers);
-		expect(headers.get('Strict-Transport-Security')).toBe('max-age=31536000');
+		expect(headers.get('Strict-Transport-Security')).toBe('max-age=63072000; includeSubDomains');
 		expect(headers.get('Content-Security-Policy')).toBe(
 			"frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
 		);

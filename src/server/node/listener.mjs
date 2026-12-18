@@ -20,6 +20,40 @@ function isPublicFile(clientDir, url) {
 	}
 }
 
+const IMMUTABLE = 'public, max-age=31536000, immutable';
+/** The only pages with a slash-less address worth redirecting: the apps list and each app under it. */
+const REDIRECTED_PREFIX = '/evenhub-apps';
+
+/**
+ * Hashed build files get `immutable` from the adapter only when it streams the body, so a HEAD request, which
+ * sends no body, would miss it.
+ */
+function immutableOnHead(res) {
+	const writeHead = res.writeHead;
+	res.writeHead = function (status, ...rest) {
+		if (CACHEABLE.includes(status)) this.setHeader('Cache-Control', IMMUTABLE);
+		return writeHead.call(this, status, ...rest);
+	};
+}
+
+/**
+ * A slash-less address that no page can have gets its slash here, so it is answered with the 404 at once
+ * instead of a redirect to the slash form that then answers 404. Real pages and files are left alone.
+ */
+export function withSlashForUnknownPage(url) {
+	const [path = '', query] = url.split(/\?(.*)/s);
+	const last = path.slice(path.lastIndexOf('/') + 1);
+	const skip =
+		!path.startsWith('/') ||
+		path.startsWith('//') ||
+		path.endsWith('/') ||
+		last.includes('.') ||
+		path.startsWith('/_astro/') ||
+		path === REDIRECTED_PREFIX ||
+		path.startsWith(`${REDIRECTED_PREFIX}/`);
+	return skip ? url : `${path}/${query === undefined ? '' : `?${query}`}`;
+}
+
 /** Set as the head is written: the file server would otherwise answer `max-age=0`. */
 function cacheOnSuccess(res, url) {
 	const value = url.startsWith('/sig/') ? SIG_CACHE : PUBLIC_CACHE;
@@ -41,7 +75,10 @@ function cacheOnSuccess(res, url) {
 export function createListener(handler, clientDir) {
 	return (req, res) => {
 		for (const [name, value] of Object.entries(securityHeaders)) res.setHeader(name, value);
-		if (isPublicFile(clientDir, req.url ?? '/')) cacheOnSuccess(res, req.url ?? '/');
+		const url = req.url ?? '/';
+		if (isPublicFile(clientDir, url)) cacheOnSuccess(res, url);
+		else if (req.method === 'HEAD' && url.startsWith('/_astro/')) immutableOnHead(res);
+		else req.url = withSlashForUnknownPage(url);
 		handler(req, res);
 	};
 }

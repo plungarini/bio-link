@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto';
 
 /** What a 304 repeats from the full answer. */
-const KEPT = ['ETag', 'Cache-Control', 'Vary', 'Expires', 'Content-Location'];
+/** The page policy is kept: a cache that refreshes an entry from a 304 must not fall back to the weak baseline. */
+const KEPT = ['ETag', 'Cache-Control', 'Vary', 'Expires', 'Content-Location', 'Content-Security-Policy'];
 
 /** One entry of an `If-None-Match` header names this tag, or the header is `*`. Weakness is ignored. */
 function matches(header: string | null, tag: string): boolean {

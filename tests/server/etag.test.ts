@@ -28,6 +28,15 @@ describe('withEtag', () => {
 		expect(out.headers.has('Content-Type')).toBe(false);
 	});
 
+	it('repeats the full page policy on a 304, so a refreshed cache entry keeps it', async () => {
+		const policy = "default-src 'none'; script-src 'self'";
+		const full = () => page({ headers: { 'Content-Type': 'text/html', 'Content-Security-Policy': policy } });
+		const tag = (await withEtag(full(), get())).headers.get('ETag')!;
+		const out = await withEtag(full(), get({ 'If-None-Match': tag }));
+		expect(out.status).toBe(304);
+		expect(out.headers.get('Content-Security-Policy')).toBe(policy);
+	});
+
 	it('sends the page when the body changed, so a changed counter is never hidden', async () => {
 		const stale = (await withEtag(new Response('<p>1</p>', { headers: { 'Content-Type': 'text/html' } }), get())).headers.get('ETag')!;
 		const out = await withEtag(page(), get({ 'If-None-Match': stale }));
