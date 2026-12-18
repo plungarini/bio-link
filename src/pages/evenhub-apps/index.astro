@@ -20,7 +20,7 @@ const { path, title, description, heading, intro } = APPS_PAGE;
 const { ogImage } = APPS_PAGE;
 const image = { url: new URL(ogImage.path, SITE.url).href, width: ogImage.width, height: ogImage.height };
 const jsonLd = serializeJsonLd(
-	buildAppsJsonLd(withSocialProfiles(siteFacts, socialLinks), { path, title, description, image, modified }, catalog),
+	buildAppsJsonLd(withSocialProfiles(siteFacts, socialLinks), { path, title, description, image, modified }, catalog, repo),
 );
 ---
 
@@ -32,13 +32,15 @@ const jsonLd = serializeJsonLd(
 	image={ogImage}
 	jsonLd={jsonLd}
 >
-	<TopBar back />
-	<Profile name={SITE.name} role={SITE.role} location={SITE.location} socialLinks={socialLinks} heading={false} />
+	<Fragment slot="header">
+		<TopBar back />
+		<Profile name={SITE.name} role={SITE.role} location={SITE.location} socialLinks={socialLinks} heading={false} />
+	</Fragment>
 	<SectionHead heading={heading} intro={intro} />
 	<AppList referrals={referrals} catalog={catalog} highlights={highlights} />
 	<StatsSummary apps={catalog.apps} />
 	<RepoCard repo={repo} />
 	<PitchForm />
 	<ReadMore apps={catalog.apps} />
-	<Footer />
+	<Fragment slot="footer"><Footer /></Fragment>
 </BaseLayout>
