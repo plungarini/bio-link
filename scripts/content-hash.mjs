@@ -22,6 +22,8 @@ const SOURCES = [
 const SKIPPED = new Set(['src/config/content-version.json']);
 /** The IndexNow key file is for search engines, not a page. */
 const KEY_FILE = /^public\/[a-f0-9]{32}\.txt$/;
+/** The email signature images are served from here, but no page shows them. */
+const SIGNATURE_DIR = 'public/sig/';
 const TEXT = /\.(astro|ts|mjs|css|json|svg|txt|webmanifest)$/;
 const BINARY = /\.(webp|png|jpe?g|ico|woff2)$/;
 
@@ -39,7 +41,7 @@ export async function hashRenderedSources() {
 	for (const source of SOURCES) {
 		for await (const path of walk(join(root, source))) {
 			const name = relative(root, path).split(sep).join(posix.sep);
-			if (!SKIPPED.has(name) && !KEY_FILE.test(name) && (TEXT.test(name) || BINARY.test(name))) files.push([name, path]);
+			if (!SKIPPED.has(name) && !KEY_FILE.test(name) && !name.startsWith(SIGNATURE_DIR) && (TEXT.test(name) || BINARY.test(name))) files.push([name, path]);
 		}
 	}
 	files.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
