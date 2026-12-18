@@ -9,9 +9,9 @@ form?.addEventListener('submit', (event) => {
 	const body = encodeURIComponent(`From: ${email}\n\n${message}`);
 	window.open(`mailto:${form.dataset['mailto']}?subject=${subject}&body=${body}`);
 	const sent = form.querySelector<HTMLElement>('#formSent');
-	if (sent) sent.style.display = 'inline';
+	if (sent) sent.hidden = false;
 	form.reset();
-	window.umami?.track('form_submit', { form: 'pitch', location: 'evenhub_apps' });
+	window.umami?.track('pitch_mailto_open');
 });
 
 export {};

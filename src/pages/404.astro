@@ -2,6 +2,7 @@
 import SectionHead from '../components/apps/SectionHead.astro';
 import Footer from '../components/footer/Footer.astro';
 import LinkCard from '../components/links/LinkCard.astro';
+import NotFoundTracker from '../components/links/NotFoundTracker.astro';
 import TopBar from '../components/theme/TopBar.astro';
 import { SITE } from '../config/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -13,10 +14,11 @@ import '../components/links/links.css';
 	title={`Page not found · ${SITE.name}`}
 	description="This page does not exist."
 >
-	<TopBar back />
+	<Fragment slot="header"><TopBar back /></Fragment>
 	<SectionHead heading="Page not found" intro="There is nothing at this address." />
 	<nav class="links">
 		<LinkCard title="Back to the home page" description={SITE.host} url="/" tracking={{}} />
 	</nav>
-	<Footer />
+	<NotFoundTracker />
+	<Fragment slot="footer"><Footer /></Fragment>
 </BaseLayout>

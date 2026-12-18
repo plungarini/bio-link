@@ -1,5 +1,6 @@
 ---
-import { SITE } from '../../config/site';
+import { APPS_PAGE, SITE } from '../../config/site';
+import { UMAMI_BEACON, UMAMI_LOADER } from '../../config/umami-loader.mjs';
 import SiteLinks from './SiteLinks.astro';
 import SocialMeta from './SocialMeta.astro';
 
@@ -12,11 +13,12 @@ interface Props {
 	/** Omit for pages that must not be indexed. */
 	path?: string;
 	jsonLd?: string;
-	/** Lower-case words for the keywords meta; nothing is emitted when empty or omitted. */
-	keywords?: string[];
 }
 
-const { title, description, siteUrl, image = SITE.ogImage, path, jsonLd, keywords = [] } = Astro.props;
+const { title, description, siteUrl, image = SITE.ogImage, path, jsonLd } = Astro.props;
+// App icons come from the Even Hub CDN, so only its pages open that connection early.
+const EVEN_HUB_CDN = 'https://cdn-pub.evenhub.evenrealities.com';
+const showsAppIcons = path?.startsWith(APPS_PAGE.path) ?? false;
 const canonical = path ? new URL(path, siteUrl).href : undefined;
 // The Markdown twin of an indexable page lives next to it as index.md.
 const markdown = path ? new URL(`${path.endsWith('/') ? path : `${path}/`}index.md`, siteUrl).href : undefined;
@@ -24,7 +26,6 @@ const markdown = path ? new URL(`${path.endsWith('/') ? path : `${path}/`}index.
 
 <title>{title}</title>
 <meta name="description" content={description} />
-{keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
 {
 	canonical ? (
 		<>
@@ -39,16 +40,13 @@ const markdown = path ? new URL(`${path.endsWith('/') ? path : `${path}/`}index.
 <SocialMeta
 	title={title}
 	description={description}
+	type={path === '/' ? 'profile' : 'website'}
 	{...canonical ? { url: canonical } : {}}
 	image={{ ...image, url: new URL(image.path, siteUrl).href }}
 />
 <SiteLinks />
-<script
-	is:inline
-	defer
-	src={SITE.umami.src}
-	data-website-id={SITE.umami.websiteId}
-	data-domains={SITE.host}
-	data-do-not-track="true"
-	data-performance="true"></script>
+{showsAppIcons && <link rel="preconnect" href={EVEN_HUB_CDN} crossorigin="anonymous" />}
+<link rel="preconnect" href={UMAMI_BEACON} crossorigin="anonymous" />
+<!-- Adds the analytics tag; the CSP allows exactly this text by hash (astro.config.mjs). -->
+<script is:inline set:html={UMAMI_LOADER}></script>
 {jsonLd && <script is:inline type="application/ld+json" set:html={jsonLd} />}

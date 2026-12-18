@@ -1,4 +1,5 @@
 import { THEME_STORAGE_KEY } from './theme-script.mjs';
+import { UMAMI } from './umami-loader.mjs';
 
 export const SITE = {
 	url: 'https://bio.pietro.lungarini.it',
@@ -23,10 +24,7 @@ export const SITE = {
 		type: 'image/jpeg',
 		alt: 'Pietro Lungarini, full stack web developer',
 	},
-	umami: {
-		src: 'https://cloud.umami.is/script.js',
-		websiteId: 'eb53456b-c8dd-4c61-a762-1aae832a90a2',
-	},
+	umami: { src: UMAMI.src, websiteId: UMAMI.websiteId },
 	github: { user: 'plungarini', appsRepo: 'even-apps' },
 	statsUrl: 'https://evenhub-stats.plungarini.workers.dev/public',
 	hubCatalogueUrl: 'https://hub.evenrealities.com/catalogue/',
@@ -36,6 +34,7 @@ export const SITE = {
 export const APPS_PAGE = {
 	path: '/evenhub-apps/',
 	heading: 'Even Hub - Apps',
+	cardLinkLabel: '// app page',
 	title: 'Even Realities G2 apps by Pietro Lungarini',
 	intro: 'Apps I built for Even Realities G2 smart glasses',
 	description:
