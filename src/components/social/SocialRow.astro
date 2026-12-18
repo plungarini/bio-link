@@ -12,7 +12,7 @@ const { links } = Astro.props;
 
 <div class="social-row">
 	{
-		links.map((link, index) => {
+		links.map((link) => {
 			const Icon = SOCIAL_ICON_COMPONENTS[link.icon];
 			return (
 				<a
@@ -20,7 +20,7 @@ const { links } = Astro.props;
 					class="social-btn"
 					{...linkAttributes(link.url, false, true)}
 					aria-label={link.label}
-					{...socialTracking(link, index + 1)}
+					{...socialTracking(link)}
 				>
 					<Icon />
 				</a>

@@ -29,7 +29,6 @@ const counts = [
 		rel="me noopener"
 		data-umami-event="project_click"
 		data-umami-event-project="github-profile"
-		data-umami-event-position="1"
 		data-umami-event-location="profile_card"
 		data-umami-event-destination-type="repo"
 	>
@@ -41,7 +40,15 @@ const counts = [
 				</div>
 				{
 					avatarUrl && (
-						<img class="gh-avatar" src={sizedAvatar(avatarUrl, 192)} alt={login} width="64" height="64" loading="lazy" />
+						<img
+							class="gh-avatar"
+							src={sizedAvatar(avatarUrl, 64)}
+							srcset={[1, 2, 3].map((density) => `${sizedAvatar(avatarUrl, 64 * density)} ${density}x`).join(', ')}
+							alt={login}
+							width="64"
+							height="64"
+							loading="lazy"
+						/>
 					)
 				}
 			</div>

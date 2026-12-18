@@ -16,17 +16,19 @@ import './pitch.css';
 			class="form-input"
 			type="email"
 			id="pitchEmail"
+			aria-label="Your email"
 			placeholder="your email"
 			required
 		/>
 		<textarea
 			class="form-input form-textarea"
 			id="pitchMessage"
+			aria-label="Describe the idea"
 			placeholder="describe the idea..."
 			required></textarea>
-		<div style="display: flex; align-items: center; gap: var(--sp-4)">
+		<div class="form-actions">
 			<button class="form-submit" type="submit">send it →</button>
-			<span class="form-sent" id="formSent">// sent. thanks.</span>
+			<span class="form-sent" id="formSent" role="status" hidden>// sent. thanks.</span>
 		</div>
 	</form>
 </section>

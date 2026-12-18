@@ -78,18 +78,16 @@ describe('linkAttributes', () => {
 
 describe('tracking attributes', () => {
 	it('matches the old home link markup', () => {
-		expect(home.map((link, i) => homeLinkTracking(link, i + 1, 'main_links')).slice(0, 2)).toEqual([
+		expect(home.map((link) => homeLinkTracking(link, 'main_links')).slice(0, 2)).toEqual([
 			{
 				'data-umami-event': 'link_click',
 				'data-umami-event-link': 'github',
 				'data-umami-event-category': 'code',
-				'data-umami-event-position': '1',
 				'data-umami-event-location': 'main_links',
 			},
 			{
 				'data-umami-event': 'project_click',
 				'data-umami-event-project': 'portfolio',
-				'data-umami-event-position': '2',
 				'data-umami-event-location': 'main_links',
 				'data-umami-event-destination-type': 'demo',
 			},
@@ -97,18 +95,16 @@ describe('tracking attributes', () => {
 	});
 
 	it('tracks the mail link as a contact', () => {
-		expect(social.map((link, i) => socialTracking(link, i + 1)).slice(0, 2)).toEqual([
+		expect(social.map((link) => socialTracking(link)).slice(0, 2)).toEqual([
 			{
 				'data-umami-event': 'link_click',
 				'data-umami-event-link': 'twitter',
 				'data-umami-event-category': 'social',
-				'data-umami-event-position': '1',
 				'data-umami-event-location': 'social',
 			},
 			{
 				'data-umami-event': 'contact_click',
 				'data-umami-event-method': 'email',
-				'data-umami-event-position': '2',
 				'data-umami-event-location': 'social',
 			},
 		]);
@@ -116,14 +112,13 @@ describe('tracking attributes', () => {
 
 	it('tracks an app by its slug', () => {
 		const [app] = buildCatalog(snapshot(statsApp('a', 'The Void')), [], HUB).apps;
-		expect(appTracking(app!, 7)).toEqual({
+		expect(appTracking(app!)).toEqual({
 			'data-umami-event': 'project_click',
 			'data-umami-event-project': 'the-void',
-			'data-umami-event-position': '7',
 			'data-umami-event-location': 'apps_grid',
 			'data-umami-event-destination-type': 'product',
 		});
-		expect(appTracking(app!, 1, 'app_page')['data-umami-event-location']).toBe('app_page');
+		expect(appTracking(app!, 'app_page')['data-umami-event-location']).toBe('app_page');
 	});
 });
 
