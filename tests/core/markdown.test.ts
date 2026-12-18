@@ -44,6 +44,22 @@ describe('apps and home markdown', () => {
 		expect(md).toContain(`[Email](mailto:${MARKDOWN_SITE.email})\n- [X](https://x.com/u)`);
 	});
 
+	it('answers who, what, where and how to reach in plain words', () => {
+		const md = buildHomeMarkdown(MARKDOWN_SITE, catalog(...apps), []);
+		expect(md).toContain(MARKDOWN_SITE.about);
+		expect(MARKDOWN_SITE.about).toContain(MARKDOWN_SITE.location);
+		expect(MARKDOWN_SITE.about).toContain(MARKDOWN_SITE.email);
+		expect(MARKDOWN_SITE.about).not.toContain('\u2014');
+	});
+
+	it('writes the role without the label prefix and lists the email once', () => {
+		const links = [{ label: 'Email', url: `mailto:${MARKDOWN_SITE.email}` }, { label: 'X', url: 'https://x.com/u' }];
+		const md = buildHomeMarkdown(MARKDOWN_SITE, catalog(...apps), links);
+		expect(md).toContain('- Role: full stack web developer\n');
+		expect(md).not.toContain('// ');
+		expect(md.match(/mailto:/g)).toHaveLength(1);
+	});
+
 	it('links the apps page when there are no apps', () => {
 		expect(buildAppsMarkdown(MARKDOWN_SITE, { apps: [] })).toContain(`- [Even Hub apps](${PAGES})`);
 	});

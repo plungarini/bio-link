@@ -17,7 +17,7 @@ describe('robots.txt', () => {
 
 	it('allows each named crawler explicitly', () => {
 		for (const bot of NAMED_CRAWLERS) expect(text).toContain(`User-agent: ${bot}\nAllow: /`);
-		expect(NAMED_CRAWLERS).toHaveLength(12);
+		expect(NAMED_CRAWLERS).toHaveLength(26);
 	});
 
 	it('leaves the signal out when none is given', () => {
@@ -26,16 +26,12 @@ describe('robots.txt', () => {
 });
 
 describe('security.txt', () => {
-	it('expires within a year of the request, rolling with it', () => {
-		const now = new Date('2026-12-12T00:00:00Z');
-		const text = buildSecurityTxt({ email: 'a@b.it', siteUrl: 'https://a.it', now });
-		const expires = new Date(/Expires: (.+)/.exec(text)![1]!);
-		expect(expires.getTime() - now.getTime()).toBeLessThanOrEqual(365 * 86_400_000);
+	it('states the contact and the expiry it is given', () => {
+		const text = buildSecurityTxt({ email: 'a@b.it', siteUrl: 'https://a.it', expires: '2027-12-01T00:00:00.000Z' });
+		expect(text).toContain('Expires: 2027-12-01T00:00:00.000Z');
 		expect(text).toContain('Contact: mailto:a@b.it');
 		expect(text).toContain('Preferred-Languages: en');
 		expect(text).toContain('Canonical: https://a.it/.well-known/security.txt');
-		const later = buildSecurityTxt({ email: 'a@b.it', siteUrl: 'https://a.it', now: new Date('2027-03-01T00:00:00Z') });
-		expect(later).not.toBe(text);
 	});
 });
 
@@ -73,5 +69,13 @@ describe('manifest', () => {
 			background_color: '#fff',
 			color_scheme_dark: { theme_color: '#000', background_color: '#000' },
 		});
+	});
+});
+
+describe('robots.txt agent map', () => {
+	it('names the ARD manifest when one is given, after the sitemap', () => {
+		const text = buildRobotsTxt({ siteUrl: 'https://a.it', agentmap: 'https://a.it/.well-known/ard.json' });
+		expect(text.trimEnd().endsWith('Sitemap: https://a.it/sitemap.xml\nAgentmap: https://a.it/.well-known/ard.json')).toBe(true);
+		expect(buildRobotsTxt({ siteUrl: 'https://a.it' })).not.toContain('Agentmap');
 	});
 });

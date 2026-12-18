@@ -48,3 +48,13 @@ describe('createApiGithubRepository', () => {
 		expect(repository.isFallback(repo)).toBe(true);
 	});
 });
+
+describe('repository dates', () => {
+	it('reads created and pushed dates, and drops one that is not a date', async () => {
+		const repo = { name: 'apps', language: 'JavaScript', created_at: '2025-01-02T03:04:05Z', pushed_at: 'soon' };
+		const repository = repositoryFor((url) => Response.json(url.includes('/repos/') ? repo : user));
+		const loaded = await repository.getRepo();
+		expect(loaded).toMatchObject({ language: 'JavaScript', createdAt: '2025-01-02T03:04:05Z' });
+		expect(loaded.pushedAt).toBeUndefined();
+	});
+});

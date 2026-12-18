@@ -8,7 +8,10 @@ const apps = new URL(APPS_PAGE.path, SITE.url).href;
 const source = PERSON.sourceCode.url;
 
 /** One summary for every text file and Markdown page, so they never disagree. */
-export const SUMMARY = `Creative technologist and senior full-stack developer based in ${SITE.location}. Builds consumer apps, AI-native products, and utility tools, plus apps for Even Realities G2 smart glasses. Open to consulting, co-founder roles, and early-stage opportunities.`;
+export const SUMMARY = `Creative technologist and full stack web developer based in ${SITE.location}. Builds consumer apps, AI-native products, and utility tools, plus apps for Even Realities G2 smart glasses. Open to consulting, co-founder roles, and early-stage opportunities.`;
+
+/** Who, what, where and how to reach, in plain words, for the Markdown home page. */
+export const ABOUT = `Pietro Lungarini is a full stack web developer based in ${SITE.location}. He builds consumer apps, AI-native products, utility tools and apps for Even Realities G2 smart glasses, and works remote with EU timezones preferred. The best first contact is email: ${SITE.email}.`;
 
 const contacts = `- [Email](mailto:${SITE.email}): Preferred first contact.
 ${SOCIAL_SLOT}`;
@@ -19,7 +22,7 @@ export const LLMS_SUMMARY = {
 
 > ${SUMMARY}
 
-Pietro is a senior developer with 5 to 10 years of experience shipping products end to end, from Firebase and Google Cloud backends to frontend. Primary stack: Angular, React, TypeScript/Node.js. Remote, EU timezones preferred. Preferred first contact is email.
+Pietro is a full stack web developer with 5 to 10 years of experience shipping products end to end, from Firebase and Google Cloud backends to frontend. Primary stack: Angular, React, TypeScript/Node.js. Remote, EU timezones preferred. Preferred first contact is email.
 
 ## Pages
 
@@ -56,7 +59,7 @@ This is the full version of ${home}llms.txt, with everything in one document.
 
 ## About
 
-Pietro is a senior developer with 5 to 10 years of experience shipping products end to end. His work sits at the intersection of refined aesthetics and solid engineering. He builds consumer-facing software that looks and feels considered, backed by infrastructure that holds up under load.
+Pietro is a full stack web developer with 5 to 10 years of experience shipping products end to end. His work sits at the intersection of refined aesthetics and solid engineering. He builds consumer-facing software that looks and feels considered, backed by infrastructure that holds up under load.
 
 He has shipped production AI/LLM features, builds for emerging hardware platforms including Even Realities G2 smart glasses, and runs the full stack solo when needed, from Firebase or Google cloud infrastructure backends to frontend execution.
 

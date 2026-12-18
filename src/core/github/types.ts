@@ -19,4 +19,7 @@ export interface GithubRepo {
 	stars?: number;
 	forks?: number;
 	issues?: number;
+	/** ISO date-times from the GitHub API; absent on the committed stand-in. */
+	createdAt?: string;
+	pushedAt?: string;
 }

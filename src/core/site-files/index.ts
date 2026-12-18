@@ -1,3 +1,5 @@
+export { ARD_PATH, buildArdManifest } from './ard';
+export type { ArdFacts } from './ard';
 export { buildLlmsFull, buildLlmsTxt } from './llms';
 export { SOCIAL_SLOT } from './llms';
 export type { ListDocument, SocialContact } from './llms';

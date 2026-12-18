@@ -13,7 +13,8 @@ export interface PersonFacts {
 	sameAs: string[];
 	githubUrl: string;
 	supportUrl: string;
-	sourceCode: { name: string; description: string; url: string; programmingLanguage: string };
+	/** The apps repository; everything else about it comes from live GitHub data. */
+	sourceCode: { url: string };
 }
 
 export interface SiteFacts {

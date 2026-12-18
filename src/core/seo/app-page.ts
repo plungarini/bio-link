@@ -1,4 +1,4 @@
-import { appPagePath, parseDescription, type AppListing } from '../apps';
+import { appPagePath, leadParagraph, type AppListing } from '../apps';
 import { appNode } from './app-node';
 import { ogImage, personNode, personRef, websiteNode, websiteRef } from './shared-nodes';
 import type { PageFacts, SiteFacts } from './types';
@@ -8,7 +8,7 @@ const SNIPPET_MAX = 160;
 
 export function appPageFacts(facts: SiteFacts, app: AppListing): PageFacts {
 	const credit = `An Even Realities G2 app by ${facts.person.name}.`;
-	const lead = app.about ? parseDescription(app.about)[0]?.paragraphs[0] : undefined;
+	const lead = app.about ? leadParagraph(app.about) : undefined;
 	const opening = lead && lead.length + credit.length < SNIPPET_MAX ? lead : app.tagline.trim();
 	return {
 		path: appPagePath(facts.appsPath, app.slug),

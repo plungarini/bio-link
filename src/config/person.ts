@@ -6,9 +6,9 @@ export const PERSON: PersonFacts = {
 	givenName: 'Pietro',
 	familyName: 'Lungarini',
 	alternateName: 'wheresbebo',
-	jobTitle: 'Full Stack Web Developer',
+	jobTitle: 'Full stack web developer',
 	description:
-		'Senior full-stack developer based in Cesena, Italy. Builds consumer apps, AI-native products, utility tools, and apps for Even Realities G2 smart glasses.',
+		'Full stack web developer based in Cesena, Italy. Builds consumer apps, AI-native products, utility tools, and apps for Even Realities G2 smart glasses.',
 	nationality: 'Italy',
 	address: { locality: 'Cesena', region: 'Emilia-Romagna', country: 'IT' },
 	knowsLanguage: [
@@ -38,13 +38,9 @@ export const PERSON: PersonFacts = {
 		'Consumer apps',
 	],
 	/** Profiles beyond the social links, which come live from the content repository. */
-	sameAs: ['https://buymeacoffee.com/wheresbebo'],
+	sameAs: [],
 	githubUrl: 'https://github.com/plungarini',
 	supportUrl: 'https://buymeacoffee.com/wheresbebo',
-	sourceCode: {
-		name: 'even-apps',
-		description: 'Apps built for EvenRealities smart glasses.',
-		url: 'https://github.com/plungarini/even-apps',
-		programmingLanguage: 'TypeScript',
-	},
+	/** Only the address: name, language, description and dates come from the loaded GitHub repository. */
+	sourceCode: { url: 'https://github.com/plungarini/even-apps' },
 };
