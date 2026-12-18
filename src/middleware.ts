@@ -1,15 +1,26 @@
 import { defineMiddleware } from 'astro:middleware';
-import { compress } from './server/compress';
 import contentVersion from './config/content-version.json';
-import { withEtag } from './server/etag';
-import { warmShareCards } from './server/og/warm';
-import { applySecurityHeaders, isPlatformOnlyHost } from './server/security-headers';
+import {
+	applySecurityHeaders,
+	compress,
+	isPlatformOnlyHost,
+	markdownTwin,
+	varyOnAccept,
+	warmShareCards,
+	withEtag,
+} from './server';
 
-// The first request loads this module (server.mjs makes one at start), so every share card is drawn once now.
-if (import.meta.env.PROD && !process.env.VITEST) warmShareCards();
+/** Lets the first page request, and the cache warm-up in server.mjs, finish before the cards compete for the CPU. */
+const WARM_DELAY_MS = 5000;
 
-export const onRequest = defineMiddleware(async ({ request }, next) => {
-	const response = await withEtag(await next(), request);
+// The first request loads this module (server.mjs makes one at start), so every share card is drawn shortly after.
+// The timer is unref'd: it never keeps the process alive.
+if (import.meta.env.PROD && !process.env.VITEST) setTimeout(warmShareCards, WARM_DELAY_MS).unref();
+
+export const onRequest = defineMiddleware(async ({ request, url }, next) => {
+	const twin = markdownTwin(request.method, url.pathname, request.headers.get('accept'));
+	const response = await withEtag(await (twin ? next(twin) : next()), request);
+	varyOnAccept(response.headers, url.pathname);
 	if (isPlatformOnlyHost(request.headers)) response.headers.set('X-Robots-Tag', 'noindex');
 	applySecurityHeaders(response.headers);
 	// Lets the IndexNow workflow wait until a release is live before it tells search engines.
