@@ -1,17 +1,13 @@
-const DAY = 86_400_000;
-/** RFC 9116 wants an expiry no more than a year out; this one rolls with every request. */
-const EXPIRES_IN_DAYS = 360;
-
 export interface SecurityFacts {
 	email: string;
 	/** Absolute URL of the site, no trailing slash. */
 	siteUrl: string;
-	now: Date;
+	/** ISO 8601 date after which the file is stale; RFC 9116 wants it no more than a year out. */
+	expires: string;
 }
 
 /** /.well-known/security.txt, RFC 9116. */
-export function buildSecurityTxt({ email, siteUrl, now }: SecurityFacts): string {
-	const expires = new Date(now.getTime() + EXPIRES_IN_DAYS * DAY).toISOString();
+export function buildSecurityTxt({ email, siteUrl, expires }: SecurityFacts): string {
 	return [
 		`Contact: mailto:${email}`,
 		`Expires: ${expires}`,
