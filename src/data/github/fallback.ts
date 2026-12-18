@@ -9,7 +9,7 @@ export function fallbackRepo(user: string, repo: string): GithubRepo {
 	return {
 		owner: user,
 		name: repo,
-		description: 'Apps built for EvenRealities smart glasses.',
+		description: 'Apps built for Even Realities smart glasses.',
 		language: 'TypeScript',
 		url: `https://github.com/${user}/${repo}`,
 	};

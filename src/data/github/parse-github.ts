@@ -3,6 +3,7 @@ import type { GithubProfile, GithubRepo } from '../../core/github';
 
 const text = z.string().min(1).nullish().catch(undefined);
 const count = z.number().int().nonnegative().nullish().catch(undefined);
+const isoDate = z.iso.datetime().nullish().catch(undefined);
 const httpsUrl = z.url({ protocol: /^https$/ }).nullish().catch(undefined);
 
 const userSchema = z.object({
@@ -26,6 +27,8 @@ const repoSchema = z.object({
 	stargazers_count: count,
 	forks_count: count,
 	open_issues_count: count,
+	created_at: isoDate,
+	pushed_at: isoDate,
 });
 
 export function parseProfile(user: unknown, repos: unknown, fallback: GithubProfile): GithubProfile {
@@ -56,5 +59,7 @@ export function parseRepo(payload: unknown, fallback: GithubRepo): GithubRepo {
 		stars: data.stargazers_count ?? undefined,
 		forks: data.forks_count ?? undefined,
 		issues: data.open_issues_count ?? undefined,
+		createdAt: data.created_at ?? undefined,
+		pushedAt: data.pushed_at ?? undefined,
 	};
 }

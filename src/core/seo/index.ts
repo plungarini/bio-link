@@ -1,5 +1,6 @@
 export { appPageFacts, buildAppJsonLd } from './app-page';
 export { appImagePath } from './image-paths';
+export { appImageAlt } from './image-alt';
 export { appKeywords } from './keywords';
 export { ogImageTags } from './image-tags';
 export { buildAppsJsonLd } from './apps-page';

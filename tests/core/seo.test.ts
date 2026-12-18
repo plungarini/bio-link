@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { buildCatalog } from '../../src/core/apps';
 import { appKeywords, buildAppsJsonLd, buildHomeJsonLd, serializeJsonLd, withSocialProfiles } from '../../src/core/seo';
 import { appNode } from '../../src/core/seo/app-node';
+import type { GithubRepo } from '../../src/core/github';
 import { FACTS, HUB, PAGE, snapshot, statsApp } from './fixtures';
 
 type Node = Record<string, any>;
@@ -33,7 +34,10 @@ describe('buildHomeJsonLd', () => {
 		expect(person!.nationality).toEqual({ '@type': 'Country', name: 'Italy' });
 		expect(person!.sameAs).not.toContain(FACTS.portfolioUrl);
 		expect(person!.sameAs.join(' ')).not.toContain('twitter.com');
-		const live = withSocialProfiles(FACTS, [{ url: 'https://x.com/live' }, { url: FACTS.person.sameAs[0]! }]);
+		expect(JSON.stringify(person)).not.toContain('buymeacoffee');
+		expect(person!.jobTitle).toBe('Full stack web developer');
+		expect(person!.description).toContain('Even Realities G2');
+		const live = withSocialProfiles(FACTS, [{ url: 'https://x.com/live' }, { url: 'https://x.com/live' }]);
 		const linked = graph(buildHomeJsonLd(live))[1]!.sameAs as string[];
 		expect(linked).toContain('https://x.com/live');
 		expect(new Set(linked).size).toBe(linked.length);
@@ -60,8 +64,21 @@ describe('buildAppsJsonLd', () => {
 		[],
 		HUB,
 	);
-	const nodes = graph(buildAppsJsonLd(FACTS, PAGE, catalog));
-	const items = nodes[2]!.itemListElement as { item: Node }[];
+	const repo: GithubRepo = {
+		owner: 'o',
+		name: 'even-apps',
+		description: 'Live repo text.',
+		language: 'JavaScript',
+		url: 'https://github.com/o/even-apps',
+		createdAt: '2025-01-02T03:04:05Z',
+		pushedAt: '2026-12-01T00:00:00Z',
+	};
+	const nodes = graph(buildAppsJsonLd(FACTS, PAGE, catalog, repo));
+	const items = nodes[2]!.itemListElement as Node[];
+	const nodeOf = (app: Parameters<typeof statsApp>[0], extra: Parameters<typeof statsApp>[2]) => {
+		const listed = buildCatalog(snapshot(statsApp(app, 'X', extra)), [], HUB).apps[0]!;
+		return appNode(listed, { '@id': 'x' }, 'en');
+	};
 
 	it('keeps the graph', () => {
 		expect(nodes.map((node) => node['@type'])).toEqual([
@@ -82,11 +99,32 @@ describe('buildAppsJsonLd', () => {
 		expect(items.map((entry: Node) => entry.position)).toEqual([1, 2]);
 	});
 
-	it('gives each item the short tagline, and the id and url of its own page', () => {
-		const first = (items as Node[])[0]!;
-		expect(first.item.description).toBe('Ay tagline.');
-		expect(first.url).toBe('https://bio.pietro.lungarini.it/evenhub-apps/ay/');
-		expect(first.item['@id']).toBe('https://bio.pietro.lungarini.it/evenhub-apps/ay/#app');
+	it('keeps each list item to a position and the url of the app page', () => {
+		expect(items[0]).toEqual({
+			'@type': 'ListItem',
+			position: 1,
+			url: 'https://bio.pietro.lungarini.it/evenhub-apps/ay/',
+		});
+	});
+
+	it('builds the source code node from the loaded repository and links it from the page', () => {
+		expect(nodes[3]).toMatchObject({
+			'@type': 'SoftwareSourceCode',
+			name: 'even-apps',
+			description: 'Live repo text.',
+			programmingLanguage: 'JavaScript',
+			dateCreated: '2025-01-02T03:04:05Z',
+			dateModified: '2026-12-01T00:00:00Z',
+		});
+		expect(nodes[0]!.hasPart).toEqual([{ '@id': nodes[3]!['@id'] }]);
+	});
+
+	it('leaves out what the repository does not say, and the node when there is no repository', () => {
+		const bare = graph(buildAppsJsonLd(FACTS, PAGE, catalog, { ...repo, language: '', createdAt: undefined, pushedAt: undefined }))[3]!;
+		for (const key of ['programmingLanguage', 'dateCreated', 'dateModified']) expect(bare).not.toHaveProperty(key);
+		const none = graph(buildAppsJsonLd(FACTS, PAGE, catalog));
+		expect(none.map((node) => node['@type'])).not.toContain('SoftwareSourceCode');
+		expect(none[0]).not.toHaveProperty('hasPart');
 	});
 
 	it('takes the page image when the page has one', () => {
@@ -97,11 +135,18 @@ describe('buildAppsJsonLd', () => {
 	});
 
 	it('maps categories and counts only existing numbers', () => {
-		expect(items[0]!.item.applicationCategory).toBe('EducationalApplication');
-		expect(items[0]!.item.interactionStatistic.map((s: Node) => s.userInteractionCount)).toEqual([3, 9]);
-		expect(items[1]!.item.applicationCategory).toBe('UtilitiesApplication');
-		expect(items[1]!.item).not.toHaveProperty('interactionStatistic');
+		const [first, second] = catalog.apps.map((app) => appNode(app, { '@id': 'x' }, 'en'));
+		expect(first!.applicationCategory).toBe('EducationalApplication');
+		expect(first!.interactionStatistic!.map((s: Node) => s.userInteractionCount)).toEqual([3, 9]);
+		expect(second!.applicationCategory).toBe('UtilitiesApplication');
+		expect(second).not.toHaveProperty('interactionStatistic');
+		expect(nodeOf('p', { category: ['Productivity'] }).applicationCategory).toBe('UtilitiesApplication');
 		expect(JSON.stringify(nodes)).not.toContain('aggregateRating');
+	});
+
+	it('describes an app by the first paragraph of its store text, else the tagline', () => {
+		expect(nodeOf('d', { description: 'First one.\n\n» Head\nMore text.' }).description).toBe('First one.');
+		expect(nodeOf('e', {}).description).toBe('X tagline.');
 	});
 });
 
@@ -150,11 +195,6 @@ describe('appKeywords and appNode keywords', () => {
 		expect(appNode(app({}), author, 'en')).not.toHaveProperty('keywords');
 	});
 
-	it('reaches the apps list items', () => {
-		const catalog = buildCatalog(snapshot(statsApp('a', 'Ay', { tags: ['bird'] })), [], HUB);
-		const list = graph(buildAppsJsonLd(FACTS, PAGE, catalog))[2]!.itemListElement as { item: Node }[];
-		expect(list[0]!.item.keywords).toBe('bird');
-	});
 });
 
 describe('serializeJsonLd', () => {

@@ -1,5 +1,5 @@
 import { appKeywords } from './keywords';
-import { plainDescription, type AppListing, type AppStats } from '../apps';
+import { leadParagraph, type AppListing, type AppStats } from '../apps';
 
 /** Even Hub category (lower case) to schema.org applicationCategory. */
 const APPLICATION_CATEGORIES = new Map([
@@ -9,7 +9,7 @@ const APPLICATION_CATEGORIES = new Map([
 	['games', 'GameApplication'],
 	['health', 'HealthApplication'],
 	['lifestyle', 'LifestyleApplication'],
-	['productivity', 'BusinessApplication'],
+	['productivity', 'UtilitiesApplication'],
 	['reference', 'ReferenceApplication'],
 	['social', 'SocialNetworkingApplication'],
 	['sports', 'SportsApplication'],
@@ -23,7 +23,7 @@ export function appNode(app: AppListing, author: { '@id': string }, language: st
 	return {
 		'@type': 'SoftwareApplication',
 		name: app.name,
-		description: app.about ? plainDescription(app.about) : app.tagline,
+		description: (app.about && leadParagraph(app.about)) || app.tagline,
 		applicationCategory: applicationCategory(app.category),
 		operatingSystem: 'Even Realities G2',
 		url: app.url,

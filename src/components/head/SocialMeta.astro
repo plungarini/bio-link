@@ -7,14 +7,19 @@ interface Props {
 	description: string;
 	url?: string;
 	image: ShareImage;
+	/** `profile` on the page about the person, `website` elsewhere. */
+	type?: 'website' | 'profile';
 }
 
-const { title, description, url, image } = Astro.props;
+const { title, description, url, image, type = 'website' } = Astro.props;
+const [firstName = '', ...rest] = SITE.name.split(' ');
 const imageTags = ogImageTags(image);
 const { url: imageUrl, alt: imageAlt } = image;
 ---
 
-<meta property="og:type" content="website" />
+<meta property="og:type" content={type} />
+{type === 'profile' && <meta property="profile:first_name" content={firstName} />}
+{type === 'profile' && <meta property="profile:last_name" content={rest.join(' ')} />}
 <meta property="og:title" content={title} />
 <meta property="og:site_name" content={SITE.name} />
 <meta property="og:locale" content="en_US" />
