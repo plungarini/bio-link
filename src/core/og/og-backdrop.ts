@@ -1,4 +1,4 @@
-import { APP_OG, OG_GRAIN, OG_LAYOUT } from '../../config/og';
+import { APP_OG, OG_GRAIN, OG_LAYOUT } from './og-config';
 
 const { grid, pitch, radius, color, x, y, bottomGap } = OG_LAYOUT.dots;
 

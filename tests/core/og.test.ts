@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildAppOgTree } from '../../src/core/og';
-import { OG_LAYOUT } from '../../src/config/og';
+import { OG_LAYOUT } from '../../src/core/og';
 import { textNodes, texts, walk } from './og-helpers';
 
 const INPUT = {

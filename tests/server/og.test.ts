@@ -46,3 +46,12 @@ describe('app share card image', () => {
 		expect(await renderAppOg(INPUT)).toBe(await renderAppOg(INPUT));
 	});
 });
+
+describe('share card cache', () => {
+	it('draws one card once for concurrent and repeated requests', async () => {
+		const input = { ...INPUT, name: 'Concurrent card' };
+		const [a, b] = await Promise.all([renderAppOg(input), renderAppOg(input)]);
+		expect(a).toBe(b);
+		expect(await renderAppOg(input)).toBe(a);
+	});
+});

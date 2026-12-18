@@ -1,5 +1,5 @@
 import sharp from 'sharp';
-import { OG_GRAIN, OG_LAYOUT } from '../../config/og';
+import { OG_GRAIN, OG_LAYOUT } from '../../core/og';
 import noiseUri from '../../assets/noise.webp?inline';
 import avatarUri from '../../../public/assets/avatar.jpeg?inline';
 

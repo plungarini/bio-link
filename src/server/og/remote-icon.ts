@@ -1,4 +1,4 @@
-import { OG_ICON_FETCH, OG_ICON_HOSTS } from '../../config/og';
+import { OG_ICON_FETCH, OG_ICON_HOSTS } from '../../core/og';
 
 /** Icon URLs carry a content hash, so a drawn icon never goes stale; a failure is only remembered for a minute. */
 const cache = new Map<string, string | number>();

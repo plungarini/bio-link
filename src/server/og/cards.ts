@@ -1,4 +1,4 @@
-import { APP_OG } from '../../config/og';
+import { APP_OG } from '../../core/og';
 import { OG_ICONS } from '../../config/og-icons';
 import { SITE } from '../../config/site';
 import { buildAppsOgTree, buildHomeOgTree } from '../../core/og';
