@@ -2,7 +2,6 @@
 import type { GithubRepo } from '../../core/github';
 import GithubIcon from '../icons/GithubIcon.astro';
 import { sizedAvatar } from './avatar-url';
-import { LANGUAGE_COLORS } from './language-colors';
 import './repo-card.css';
 
 interface Props {
@@ -10,7 +9,7 @@ interface Props {
 }
 
 const { owner, name, description, language, url, avatarUrl, stars, forks, issues } = Astro.props.repo;
-const color = LANGUAGE_COLORS[language];
+const langKey = language?.toLowerCase();
 
 const counts = [
 	{ label: 'Stars', value: stars },
@@ -29,7 +28,6 @@ const counts = [
 		id="repoCard"
 		data-umami-event="project_click"
 		data-umami-event-project={name}
-		data-umami-event-position="1"
 		data-umami-event-location="repo_card"
 		data-umami-event-destination-type="repo"
 	>
@@ -59,7 +57,7 @@ const counts = [
 		</div>
 		<div class="repo-footer">
 			<div class="repo-lang">
-				<span class="repo-lang-dot" style={color ? `background: ${color}` : undefined}></span>
+				<span class="repo-lang-dot" data-lang={langKey}></span>
 				<span>{language}</span>
 			</div>
 			<span class="repo-gh-icon">

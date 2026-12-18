@@ -15,11 +15,10 @@ const host = new URL(SITE.portfolioUrl).host;
 		href={SITE.portfolioUrl}
 		target="_blank"
 		rel="me noopener"
-		style="color: inherit; text-decoration: none"
+		class="footer-portfolio"
 		data-umami-event="link_click"
 		data-umami-event-link="portfolio"
 		data-umami-event-category="external"
-		data-umami-event-position="1"
 		data-umami-event-location="footer">{`} ${host}`}</a
 	>
 
@@ -35,7 +34,6 @@ const host = new URL(SITE.portfolioUrl).host;
 						data-umami-event="link_click"
 						data-umami-event-link={file.id}
 						data-umami-event-category="seo"
-						data-umami-event-position={index + 2}
 						data-umami-event-location="footer"
 					>
 						{file.label}

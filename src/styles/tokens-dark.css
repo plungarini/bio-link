@@ -1,6 +1,5 @@
 /* Dark theme overrides. */
-:root[data-theme='dark'],
-.theme-dark {
+:root[data-theme='dark'] {
 	--bg-page: oklch(0.2 0.008 245);
 	--bg-surface: oklch(30% 0.01 245);
 	--bg-sunken: oklch(22% 0.006 245);

@@ -5,8 +5,8 @@
 	flex-shrink: 0;
 	overflow: hidden;
 	text-decoration: none;
-	background: oklch(19% 0.018 160);
-	border: 1px solid oklch(36% 0.045 155);
+	background: var(--ref-bg);
+	border: 1px solid var(--ref-border);
 	border-radius: var(--r-lg);
 	box-shadow: var(--shadow-sm);
 	transition:
@@ -15,8 +15,8 @@
 		transform var(--dur-fast) var(--ease-out);
 }
 .ref-card:hover {
-	border-color: oklch(72% 0.15 150);
-	box-shadow: 0 8px 28px oklch(70% 0.17 150 / 0.22);
+	border-color: var(--ref-border-hover);
+	box-shadow: 0 8px 28px var(--ref-glow);
 }
 .ref-card:active {
 	transform: translateY(1px);
@@ -30,7 +30,7 @@
 	padding: var(--sp-3) var(--sp-5) var(--sp-2);
 	background: radial-gradient(
 		ellipse at 72% 55%,
-		oklch(34% 0.075 152 / 0.7),
+		var(--ref-stage),
 		transparent 62%
 	);
 }
@@ -40,18 +40,18 @@
 	height: auto;
 }
 .ref-frame {
-	stroke: oklch(82% 0.015 150);
+	stroke: var(--ref-frame);
 	stroke-width: 4;
 	stroke-linecap: round;
 }
 .ref-frame rect {
-	fill: oklch(100% 0 0 / 0.025);
+	fill: var(--ref-frame-fill);
 }
 .ref-hud {
 	font-family: var(--font-mono);
 	font-size: 13px;
-	fill: oklch(87% 0.21 148);
-	filter: drop-shadow(0 0 4px oklch(80% 0.2 148 / 0.7));
+	fill: var(--ref-hud);
+	filter: drop-shadow(0 0 4px var(--ref-hud-glow));
 }
 .ref-cursor {
 	animation: ref-blink 1.1s steps(1) infinite;
@@ -80,19 +80,19 @@
 	font-size: var(--fs-h3);
 	line-height: var(--lh-snug);
 	letter-spacing: var(--ls-heading);
-	color: oklch(95% 0.015 90);
+	color: var(--ref-title);
 }
 .ref-desc {
 	font-size: var(--fs-small);
 	line-height: var(--lh-snug);
-	color: oklch(80% 0.02 150);
+	color: var(--ref-desc);
 }
 .ref-note {
 	margin-top: var(--sp-1);
 	font-family: var(--font-mono);
 	font-size: var(--fs-micro);
 	line-height: var(--lh-snug);
-	color: oklch(66% 0.03 150);
+	color: var(--ref-note);
 }
 .ref-arrow {
 	flex-shrink: 0;
@@ -102,8 +102,8 @@
 	width: 36px;
 	height: 36px;
 	border-radius: var(--r-md);
-	background: oklch(87% 0.16 148);
-	color: oklch(20% 0.03 155);
+	background: var(--ref-arrow-bg);
+	color: var(--ref-arrow-fg);
 }
 .ref-arrow svg {
 	width: 16px;

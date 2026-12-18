@@ -9,11 +9,9 @@
 	margin-top: -4px;
 	flex-shrink: 0;
 }
-:root[data-theme='light'] .verified-badge.light,
-.theme-light .verified-badge.light {
+:root[data-theme='light'] .verified-badge.light {
 	display: inline-block !important;
 }
-:root[data-theme='dark'] .verified-badge.dark,
-.theme-dark .verified-badge.dark {
+:root[data-theme='dark'] .verified-badge.dark {
 	display: inline-block !important;
 }

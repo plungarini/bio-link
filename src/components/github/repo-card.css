@@ -125,7 +125,7 @@
 .repo-lang-dot {
 	width: 8px;
 	height: 8px;
-	border-radius: 50%;
+	border-radius: var(--r-pill);
 	background: var(--pastel-sky);
 	flex-shrink: 0;
 }
@@ -146,22 +146,26 @@
 	background: var(--pastel-sage);
 }
 
-.repo-skeleton .repo-name {
-	background: var(--bg-sunken);
-	border-radius: 4px;
-	color: transparent;
-	width: 70%;
+.repo-lang-dot[data-lang='typescript'] {
+	background: var(--lang-typescript);
 }
 
-.repo-skeleton .repo-desc {
-	background: var(--bg-sunken);
-	border-radius: 4px;
-	color: transparent;
+.repo-lang-dot[data-lang='javascript'] {
+	background: var(--lang-javascript);
 }
 
-.repo-skeleton .repo-stat-val {
-	background: var(--bg-sunken);
-	border-radius: 4px;
-	color: transparent;
-	width: 24px;
+.repo-lang-dot[data-lang='python'] {
+	background: var(--lang-python);
+}
+
+.repo-lang-dot[data-lang='dart'] {
+	background: var(--lang-dart);
+}
+
+.repo-lang-dot[data-lang='swift'] {
+	background: var(--lang-swift);
+}
+
+.repo-lang-dot[data-lang='kotlin'] {
+	background: var(--lang-kotlin);
 }
