@@ -27,8 +27,8 @@ Data files (default content, tokens, SVG paths) may exceed the cap if they hold 
 | Core | `src/core/` | Types, schemas, mapping, formatting, SEO and text builders. Pure: no `fetch`, no timers, no env | `zod` |
 | Config | `src/config/` | Site constants and default content. No logic | core types |
 | Data | `src/data/` | Ports and the adapters that talk to Remote Config, the stats API and GitHub | core, config |
-| Server | `src/server/` | Composition root: builds adapters, loads page data, sets headers | core, config, data |
-| Components | `src/components/` | Props in, HTML out. No data fetching | core (types, pure helpers), config |
+| Server | `src/server/` | Composition root: builds adapters, loads page data, sets headers | core, config, data, `src/assets` (`?inline` noise) |
+| Components | `src/components/` | Props in, HTML out. No data fetching | core (types, pure helpers), config, `src/client` scripts |
 | Client | `src/client/` | The few browser scripts | nothing |
 | Layouts, pages | `src/layouts/`, `src/pages/` | Compose only | everything above |
 | Stats worker | `server/` | The Cloudflare Worker behind the stats API, deployed on its own. Same layering inside: one file per route or concern | nothing from `src/` |
@@ -72,3 +72,14 @@ Never the other way round. Outside a module, import from its `index.ts` barrel; 
 - Done means: `npm run typecheck`, `npm test`, `npm run build`, then a browser check of each kind of page in both
   themes.
 - Plans, research, notes and other working artifacts belong in `.docs/`, which is ignored and never committed.
+
+## Decisions of 2026-12-18
+
+- The CSP uses script hashes with `'strict-dynamic'`, plus `require-trusted-types-for 'script'` and a
+  Trusted Types policy that only the analytics loader uses, with one fixed allowed URL.
+- Analytics shares one Umami website with the portfolio. The two sites are told apart by `data-tag`
+  (`bio-link` here), never by a second website.
+- The event registry in `src/core/content` is the only place event names and their property keys live.
+  Markup and scripts use names from it, and a test checks every `data-umami-event` against it.
+- `tests/architecture/` enforces this file: layers, barrels, naming, size caps, core purity, colour tokens.
+  `tests/server/budget.test.ts` enforces the weight budgets against `dist/`.
