@@ -1,5 +1,6 @@
 import { statSync } from 'node:fs';
 import { join, posix, resolve, sep } from 'node:path';
+import { isProbePath } from './probe-path.mjs';
 import securityHeaders from '../security-headers.json' with { type: 'json' };
 
 const PUBLIC_CACHE = 'public, max-age=86400, stale-while-revalidate=604800';
@@ -76,6 +77,10 @@ export function createListener(handler, clientDir) {
 	return (req, res) => {
 		for (const [name, value] of Object.entries(securityHeaders)) res.setHeader(name, value);
 		const url = req.url ?? '/';
+		if (isProbePath(url)) {
+			res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+			return res.end('Not found');
+		}
 		if (isPublicFile(clientDir, url)) cacheOnSuccess(res, url);
 		else if (req.method === 'HEAD' && url.startsWith('/_astro/')) immutableOnHead(res);
 		else req.url = withSlashForUnknownPage(url);
