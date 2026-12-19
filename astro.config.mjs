@@ -13,6 +13,8 @@ const SECURITY_TXT_EXPIRES = new Date(Date.now() + 360 * DAY).toISOString();
 
 export default defineConfig({
 	site: 'https://bio.pietro.lungarini.it',
+	// No page renders Markdown; the default highlighter writes inline styles the policy would block.
+	markdown: { syntaxHighlight: false },
 	output: 'server',
 	adapter: node({ mode: 'standalone' }),
 	trailingSlash: 'always',
