@@ -1,6 +1,6 @@
 {
 	"name": "bio-link",
-	"version": "1.6.1",
+	"version": "1.6.2",
 	"description": "Pietro Lungarini's link-in-bio site: server-rendered Astro on Firebase App Hosting.",
 	"private": true,
 	"type": "module",
