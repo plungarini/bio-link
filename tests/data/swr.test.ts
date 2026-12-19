@@ -144,3 +144,35 @@ describe('createCachedValue', () => {
 		vi.useRealTimers();
 	});
 });
+
+describe('createCachedValue while the server starts', () => {
+	const STARTING = Symbol.for('site.starting');
+	const flags = globalThis as Record<symbol, unknown>;
+
+	it('waits for the first load to finish, however long it takes', async () => {
+		flags[STARTING] = true;
+		try {
+			const cache = createCachedValue({
+				load: () => new Promise<string>((resolve) => setTimeout(resolve, 60, 'loaded')),
+				ttlMs: 100,
+				maxStaleMs: 1000,
+				retryMs: 50,
+				coldWaitMs: 5,
+			});
+			expect(await cache.get()).toBe('loaded');
+		} finally {
+			delete flags[STARTING];
+		}
+	});
+
+	it('answers with nothing after the cold wait once the server is open', async () => {
+		const cache = createCachedValue({
+			load: () => new Promise<string>((resolve) => setTimeout(resolve, 60, 'loaded')),
+			ttlMs: 100,
+			maxStaleMs: 1000,
+			retryMs: 50,
+			coldWaitMs: 5,
+		});
+		expect(await cache.get()).toBeNull();
+	});
+});
