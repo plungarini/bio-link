@@ -18,6 +18,13 @@ export interface CachedValue<T> {
 	get(): Promise<T | null>;
 }
 
+/** Set by the server entry while it warms the pages, before the public port opens (`warm-up.mjs`). */
+const STARTING = Symbol.for('site.starting');
+
+function isStarting(): boolean {
+	return Reflect.get(globalThis, STARTING) === true;
+}
+
 export function createCachedValue<T>(options: CachedValueOptions<T>): CachedValue<T> {
 	const { load, ttlMs, maxStaleMs, retryMs, ttlFor, now = Date.now } = options;
 	const grace = maxStaleMs - ttlMs;
@@ -66,8 +73,10 @@ export function createCachedValue<T>(options: CachedValueOptions<T>): CachedValu
 				await refresh();
 				return entry.value;
 			}
-			// The load keeps running: the caller answers with its fallback in the meantime.
-			await waitAtMost(refresh(), coldWaitMs);
+			// No visitor waits while the server starts, and a load still running when the port opens would stall.
+			if (isStarting()) await refresh();
+			// Otherwise the load keeps running: the caller answers with its fallback in the meantime.
+			else await waitAtMost(refresh(), coldWaitMs);
 			return currentValue();
 		},
 	};
