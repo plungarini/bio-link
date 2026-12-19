@@ -21,7 +21,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
-      - run: npm test
+      # The budget tests weigh the built pages, so the build runs first.
       - run: npm run build
+      - run: npm test
       - name: Remote Config template is up to date
         run: npm run remote-config:template && git diff --exit-code remote-config
