@@ -20,9 +20,11 @@ setPageCache(Astro.response.headers, degraded);
 	path="/"
 	jsonLd={serializeJsonLd(buildHomeJsonLd(withSocialProfiles(siteFacts, socialLinks), modified))}
 >
-	<TopBar />
-	<Profile name={SITE.name} role={SITE.role} location={SITE.location} socialLinks={socialLinks} />
+	<Fragment slot="header">
+		<TopBar />
+		<Profile name={SITE.name} role={SITE.role} location={SITE.location} socialLinks={socialLinks} />
+	</Fragment>
 	<LinkList links={homeLinks} />
 	<GithubProfileCard profile={profile} />
-	<Footer />
+	<Fragment slot="footer"><Footer /></Fragment>
 </BaseLayout>

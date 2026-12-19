@@ -12,8 +12,8 @@ const { links } = Astro.props;
 
 <nav class="links">
 	{
-		links.map((link, index) => (
-			<LinkEntry link={link} tracking={homeLinkTracking(link, index + 1, 'main_links')} />
+		links.map((link) => (
+			<LinkEntry link={link} tracking={homeLinkTracking(link, 'main_links')} />
 		))
 	}
 </nav>

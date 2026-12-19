@@ -31,9 +31,16 @@ body {
 	padding: var(--sp-5) var(--sp-4) var(--sp-7);
 }
 
+/* The shell holds the banner, the main landmark and the footer. */
 .page {
 	width: 100%;
 	max-width: 480px;
+	display: flex;
+	flex-direction: column;
+	gap: var(--sp-5);
+}
+
+.page-main {
 	display: flex;
 	flex-direction: column;
 	gap: var(--sp-5);

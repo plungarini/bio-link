@@ -1,4 +1,4 @@
-import { APP_OG, OG_LAYOUT } from '../../config/og';
+import { APP_OG, OG_LAYOUT } from './og-config';
 import { el } from './og-node';
 import type { OgChild, OgNode } from './types';
 

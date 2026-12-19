@@ -12,8 +12,17 @@ export function warmShareCards(): void {
 	started = true;
 	void (async () => {
 		const { catalog, socialLinks } = await loadCatalog();
-		await renderHomeCard(socialLinks);
-		await renderAppsCard(catalog.apps);
-		for (const app of catalog.apps) await renderAppCard(app);
+		const jobs: (() => Promise<unknown>)[] = [
+			() => renderHomeCard(socialLinks),
+			() => renderAppsCard(catalog.apps),
+			...catalog.apps.map((app) => () => renderAppCard(app)),
+		];
+		let failed = 0;
+		for (const job of jobs) {
+			// Let queued requests run between two cards, and keep going when one card fails.
+			await new Promise<void>((resolve) => setImmediate(resolve));
+			await job().catch(() => failed++);
+		}
+		if (failed) console.warn(`[warm-up] ${failed} share cards failed`);
 	})().catch(() => console.warn('[warm-up] share cards failed'));
 }

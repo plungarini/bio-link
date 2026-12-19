@@ -18,15 +18,15 @@ const { apps } = catalog;
 
 <nav class="apps">
 	{
-		referrals.map((link, index) => (
-			<LinkEntry link={link} tracking={homeLinkTracking(link, index + 1, 'evenhub_referral')} />
+		referrals.map((link) => (
+			<LinkEntry link={link} tracking={homeLinkTracking(link, 'evenhub_referral')} />
 		))
 	}
 	{apps.map((app, index) => <AppCard app={app} position={index + 1} />)}
 	{apps.length === 0 && <AppsEmpty />}
 	{
-		highlights.map((link, index) => (
-			<LinkEntry link={link} tracking={homeLinkTracking(link, apps.length + index + 1, 'apps_grid')} />
+		highlights.map((link) => (
+			<LinkEntry link={link} tracking={homeLinkTracking(link, 'apps_grid')} />
 		))
 	}
 </nav>

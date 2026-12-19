@@ -1,4 +1,4 @@
-import { APP_OG, OG_LAYOUT as L } from '../../config/og';
+import { APP_OG, OG_LAYOUT as L } from './og-config';
 import { ogBackdrop, ogGrain } from './og-backdrop';
 import { fitSize, monoWidth, titleWidth } from './og-fit';
 import { el, textLine } from './og-node';

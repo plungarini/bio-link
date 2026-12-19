@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import config from '../../astro.config.mjs';
 import { SPECULATION_JSON } from '../../src/config/speculation-rules.mjs';
 import { THEME_SCRIPT, THEME_STORAGE_KEY } from '../../src/config/theme-script.mjs';
+import { UMAMI_BEACON, UMAMI_LOADER, UMAMI_POLICY } from '../../src/config/umami-loader.mjs';
 
 const csp = config.security?.csp;
 if (!csp || csp === true) throw new Error('The site needs an explicit CSP');
@@ -25,9 +26,29 @@ describe('content security policy', () => {
 		expect(THEME_SCRIPT).toContain(THEME_STORAGE_KEY);
 	});
 
-	it('never allows inline or eval scripts, or other origins than the analytics', () => {
+	it('allows the analytics loader by the hash of the text the page renders', () => {
+		const hash = `sha256-${createHash('sha256').update(UMAMI_LOADER).digest('base64')}`;
+		expect(script.hashes).toContain(hash);
+	});
+
+	it('trusts scripts added by a hashed script, not hosts, and never inline or eval scripts', () => {
+		expect(script.strictDynamic).toBe(true);
 		const resources = (script.resources ?? []).map((entry) => (typeof entry === 'string' ? entry : entry.resource));
-		expect(resources).toEqual(["'self'", 'https://cloud.umami.is']);
+		expect(resources).toEqual(["'self'"]);
+	});
+
+	it('only sends analytics to the host the script posts to', () => {
+		expect(directives).toContain(`connect-src 'self' ${UMAMI_BEACON}`);
+	});
+
+	it('lets the error and speed reports go to the same host, and nowhere else', () => {
+		const connect = directives.find((directive) => directive.startsWith('connect-src'));
+		expect(connect).toBe(`connect-src 'self' ${UMAMI_BEACON}`);
+	});
+
+	it('requires Trusted Types for scripts, with the loader policy as the only one', () => {
+		expect(directives).toContain("require-trusted-types-for 'script'");
+		expect(directives).toContain(`trusted-types ${UMAMI_POLICY}`);
 	});
 
 	it('denies everything not named, and framing, plugins and foreign bases', () => {
@@ -41,5 +62,9 @@ describe('content security policy', () => {
 		expect(images).toBe(
 			"img-src 'self' data: https://cdn-pub.evenhub.evenrealities.com https://avatars.githubusercontent.com",
 		);
+	});
+
+	it('allows no inline style attributes', () => {
+		expect(JSON.stringify(csp.styleDirective ?? {})).not.toContain('unsafe-inline');
 	});
 });

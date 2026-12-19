@@ -1,4 +1,4 @@
-import { OG_LAYOUT } from '../../config/og';
+import { OG_LAYOUT } from './og-config';
 import { el } from './og-node';
 import { ogCard } from './og-card';
 import { avatarTile, smallTile, tileRow, tileRowWidth } from './og-tiles';

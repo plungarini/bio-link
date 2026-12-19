@@ -1,10 +1,11 @@
 ---
 import bodyFont from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+import monoFont from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
 import displayFont from '@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2?url';
 ---
 
 {
-	[bodyFont, displayFont].map((href) => (
+	[bodyFont, displayFont, monoFont].map((href) => (
 		<link rel="preload" as="font" type="font/woff2" href={href} crossorigin="anonymous" />
 	))
 }

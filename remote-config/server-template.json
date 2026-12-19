@@ -3,7 +3,7 @@
 	"parameters": {
 		"home_links": {
 			"defaultValue": {
-				"value": "[{\"id\":\"github\",\"kind\":\"card\",\"title\":\"GitHub\",\"description\":\"All my public repos\",\"url\":\"https://github.com/plungarini\",\"enabled\":true,\"tracking\":{\"event\":\"link_click\",\"category\":\"code\"}},{\"id\":\"portfolio\",\"kind\":\"card\",\"title\":\"Web Dev Portfolio\",\"description\":\"Get to know my work\",\"url\":\"https://pietro.lungarini.it\",\"enabled\":true,\"tracking\":{\"event\":\"project_click\",\"destinationType\":\"demo\"}},{\"id\":\"even-hub-apps\",\"kind\":\"card\",\"title\":\"Even Hub - Apps\",\"description\":\"Developed for EvenRealities's smart glasses\",\"url\":\"/evenhub-apps/\",\"enabled\":true,\"tracking\":{\"event\":\"project_click\"}},{\"id\":\"even-referral\",\"kind\":\"referral\",\"title\":\"Get Even Realities glasses\",\"description\":\"The smart glasses I build apps for\",\"note\":\"referral link · support my work\",\"url\":\"https://www.kqzyfj.com/click-101948481-17335641\",\"enabled\":true,\"tracking\":{\"event\":\"link_click\",\"category\":\"referral\"}},{\"id\":\"buymeacoffee\",\"kind\":\"highlight\",\"title\":\"Buy me a coffee\",\"description\":\"@wheresbebo\",\"url\":\"https://buymeacoffee.com/wheresbebo\",\"enabled\":true,\"tracking\":{\"event\":\"link_click\",\"category\":\"support\"}}]"
+				"value": "[{\"id\":\"github\",\"kind\":\"card\",\"title\":\"GitHub\",\"description\":\"All my public repos\",\"url\":\"https://github.com/plungarini\",\"enabled\":true,\"tracking\":{\"event\":\"link_click\",\"category\":\"code\"}},{\"id\":\"portfolio\",\"kind\":\"card\",\"title\":\"Web Dev Portfolio\",\"description\":\"Get to know my work\",\"url\":\"https://pietro.lungarini.it\",\"enabled\":true,\"tracking\":{\"event\":\"project_click\",\"destinationType\":\"demo\"}},{\"id\":\"even-hub-apps\",\"kind\":\"card\",\"title\":\"Even Hub - Apps\",\"description\":\"Developed for Even Realities smart glasses\",\"url\":\"/evenhub-apps/\",\"enabled\":true,\"tracking\":{\"event\":\"project_click\"}},{\"id\":\"even-referral\",\"kind\":\"referral\",\"title\":\"Get Even Realities glasses\",\"description\":\"The smart glasses I build apps for\",\"note\":\"referral link · support my work\",\"url\":\"https://www.kqzyfj.com/click-101948481-17335641\",\"enabled\":true,\"tracking\":{\"event\":\"link_click\",\"category\":\"referral\"}},{\"id\":\"buymeacoffee\",\"kind\":\"highlight\",\"title\":\"Buy me a coffee\",\"description\":\"@wheresbebo\",\"url\":\"https://buymeacoffee.com/wheresbebo\",\"enabled\":true,\"tracking\":{\"event\":\"link_click\",\"category\":\"support\"}}]"
 			},
 			"description": "List: id, kind card|referral|highlight, title, description, note, url, enabled, tracking",
 			"valueType": "JSON"
@@ -24,7 +24,7 @@
 		},
 		"content_updated": {
 			"defaultValue": {
-				"value": "2026-12-14T00:00:00Z"
+				"value": "2026-12-18T00:00:00Z"
 			},
 			"description": "Set to the current UTC time whenever you change a value here (dates the pages)",
 			"valueType": "STRING"

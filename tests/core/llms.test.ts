@@ -71,3 +71,15 @@ describe('llms-full.txt', () => {
 		}
 	});
 });
+
+describe('role wording', () => {
+	it('says full stack web developer on every surface and never misspells Even Realities', async () => {
+		const { LLMS_SUMMARY, LLMS_FULL, SUMMARY } = await import('../../src/config/llms-prose');
+		const { PERSON } = await import('../../src/config/person');
+		const text = [SUMMARY, LLMS_SUMMARY.before, LLMS_FULL.before, PERSON.description].join('\n');
+		expect(text).not.toMatch(/senior full-stack developer|is a senior developer/i);
+		expect(text).not.toContain('EvenRealities');
+		expect(SUMMARY).toContain('full stack web developer');
+		expect(PERSON.jobTitle).toBe('Full stack web developer');
+	});
+});

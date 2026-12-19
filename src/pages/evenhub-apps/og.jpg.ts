@@ -1,8 +1,8 @@
 import type { APIRoute } from 'astro';
-import { loadCatalog, renderAppsCard, setImageCache } from '../../server';
+import { loadCatalog, renderAppsCard, fallbackCard, setImageCache } from '../../server';
 
 /** The share card of the apps list, drawn from the live catalog. */
-export const GET: APIRoute = async ({ request }) => {
+export const GET: APIRoute = async () => {
 	try {
 		const { catalog, degraded } = await loadCatalog();
 		const jpeg = await renderAppsCard(catalog.apps);
@@ -10,9 +10,6 @@ export const GET: APIRoute = async ({ request }) => {
 		setImageCache(headers, degraded);
 		return new Response(new Uint8Array(jpeg), { headers });
 	} catch {
-		return new Response(null, {
-			status: 302,
-			headers: { Location: new URL('/assets/og/og-apps.jpg', request.url).href, 'Cache-Control': 'no-store' },
-		});
+		return fallbackCard('apps');
 	}
 };

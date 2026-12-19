@@ -5,6 +5,8 @@ import { categoryText, inline, markdownUrl, safeLine, tagsText } from './app-tex
 export interface MarkdownSite {
 	name: string;
 	summary: string;
+	/** Plain answer to who, what, where and how to reach: one short paragraph. */
+	about: string;
 	role: string;
 	location: string;
 	email: string;
@@ -42,8 +44,9 @@ export function buildHomeMarkdown(site: MarkdownSite, catalog: AppCatalog, links
 	return join([
 		`# ${inline(site.name)}`,
 		`> ${inline(site.summary)}`,
+		inline(site.about),
 		bullets([
-			`Role: ${inline(site.role)}`,
+			`Role: ${inline(site.role.replace(/^\/+\s*/, ''))}`,
 			`Location: ${inline(site.location)}`,
 			`Page: ${site.homeUrl}`,
 			`Portfolio: ${site.portfolioUrl}`,
@@ -54,7 +57,8 @@ export function buildHomeMarkdown(site: MarkdownSite, catalog: AppCatalog, links
 		'## Contact',
 		bullets([
 			`[Email](mailto:${site.email})`,
-			...links.map((link) => `[${inline(link.label)}](${link.url})`),
+			// The address is listed once, above; a mailto social link would repeat it.
+			...links.filter((link) => !link.url.startsWith('mailto:')).map((link) => `[${inline(link.label)}](${link.url})`),
 		]),
 	]);
 }

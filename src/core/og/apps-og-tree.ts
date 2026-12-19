@@ -1,4 +1,4 @@
-import { APP_OG } from '../../config/og';
+import { APP_OG } from './og-config';
 import { ogCard } from './og-card';
 import { el } from './og-node';
 import { avatarTile, smallTile, tileRow, tileRowWidth } from './og-tiles';

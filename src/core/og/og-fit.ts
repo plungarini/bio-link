@@ -1,4 +1,4 @@
-import { JETBRAINS_MONO_ADVANCE, PLAYFAIR_700_ADVANCE, PLAYFAIR_700_FALLBACK } from '../../config/og-metrics';
+import { JETBRAINS_MONO_ADVANCE, PLAYFAIR_700_ADVANCE, PLAYFAIR_700_FALLBACK } from './og-metrics';
 
 /** The width of a line of Playfair Display 700 at `size`, from the font's advances. */
 export function titleWidth(text: string, size: number): number {

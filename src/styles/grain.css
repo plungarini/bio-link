@@ -35,11 +35,9 @@
 		transform: translate(0, 0);
 	}
 }
-:root[data-theme='light'] .grain::before,
-.theme-light .grain::before {
-	opacity: 0.12 !important;
+:root[data-theme='light'] .grain::before {
+	opacity: 0.1 !important;
 }
-:root[data-theme='dark'] .grain::before,
-.theme-dark .grain::before {
-	opacity: 0.05 !important;
+:root[data-theme='dark'] .grain::before {
+	opacity: 0.04 !important;
 }

@@ -4,7 +4,7 @@ export interface ManifestFacts {
 	description: string;
 	/** Page background of each theme; theme and background colours are the same in both. */
 	colors: { light: string; dark: string };
-	icons: Array<{ src: string; sizes: string; type: string }>;
+	icons: ReadonlyArray<{ src: string; sizes: string; type: string; purpose?: string }>;
 }
 
 /** The web app manifest, served as application/manifest+json. */

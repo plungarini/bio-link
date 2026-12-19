@@ -64,3 +64,35 @@
 		padding: var(--sp-4);
 	}
 }
+
+.app-about-accent[data-color='rose'] {
+	background: var(--pastel-rose);
+}
+
+.app-about-accent[data-color='peach'] {
+	background: var(--pastel-peach);
+}
+
+.app-about-accent[data-color='butter'] {
+	background: var(--pastel-butter);
+}
+
+.app-about-accent[data-color='sage'] {
+	background: var(--pastel-sage);
+}
+
+.app-about-accent[data-color='mint'] {
+	background: var(--pastel-mint);
+}
+
+.app-about-accent[data-color='sky'] {
+	background: var(--pastel-sky);
+}
+
+.app-about-accent[data-color='lilac'] {
+	background: var(--pastel-lilac);
+}
+
+.app-about-accent[data-color='clay'] {
+	background: var(--pastel-clay);
+}

@@ -86,8 +86,7 @@ describe('a ninth app', () => {
 		expect(out.full).toContain('- Category: Quillcraft');
 		expect(out.full).toContain('- Tags: zork, quillwork');
 		expect(out.appMd).toContain('Zorblax Quill');
-		expect(out.list).toContain('Zorblax Quill');
-		expect(out.list).toContain(`${url}#app`);
+		expect(out.list).toContain(url);
 		expect(out.own).toContain('Zorblax Quill');
 		expect(out.own).toContain('"dateModified":"2026-07-04T08:09:10Z"');
 		expect(out.own).toContain('zork');

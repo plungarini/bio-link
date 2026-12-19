@@ -39,6 +39,11 @@ function pushParagraphs(sections: DescriptionSection[], paragraphs: string[]): v
 	else sections.push({ paragraphs });
 }
 
+/** The first paragraph of the store text, for short descriptions; undefined when the text has none. */
+export function leadParagraph(text: string): string | undefined {
+	return parseDescription(text)[0]?.paragraphs[0];
+}
+
 /** One line of sentences, for structured data and the llms files. */
 export function plainDescription(text: string): string {
 	return parseDescription(text)

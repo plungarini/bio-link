@@ -96,13 +96,13 @@ describe('buildAppJsonLd', () => {
 		expect(page).not.toHaveProperty('dateModified');
 	});
 
-	it('flattens a structured description into plain sentences', () => {
+	it('describes the app by the opening paragraph of its description', () => {
 		const [rich] = buildCatalog(
 			snapshot(statsApp('a', 'Rich', { description: 'Intro.\n\n» Head\nBody.' })),
 			[],
 			HUB,
 		).apps;
 		const { '@graph': nodes } = buildAppJsonLd(FACTS, appPageFacts(FACTS, rich!), rich!) as { '@graph': Node[] };
-		expect(nodes[2]!.description).toBe('Intro. Head. Body.');
+		expect(nodes[2]!.description).toBe('Intro.');
 	});
 });

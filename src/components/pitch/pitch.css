@@ -11,6 +11,12 @@
 	gap: var(--sp-3);
 }
 
+.form-actions {
+	display: flex;
+	align-items: center;
+	gap: var(--sp-4);
+}
+
 .form-input {
 	width: 100%;
 	padding: var(--sp-3) var(--sp-4);
@@ -33,7 +39,7 @@
 
 .form-input:focus {
 	border-color: var(--border-focus);
-	box-shadow: 0 0 0 3px oklch(68% 0.1 240 / 0.12);
+	box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .form-textarea {
@@ -72,5 +78,4 @@
 	font-family: var(--font-mono);
 	font-size: var(--fs-small);
 	color: var(--success);
-	display: none;
 }
