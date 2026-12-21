@@ -2,8 +2,8 @@
 
 Pietro Lungarini's link-in-bio site: https://bio.pietro.lungarini.it
 
-Server-rendered with Astro on Firebase App Hosting. Pages: links and profiles (`/`), Even Realities G2 apps
-(`/evenhub-apps/`) with one page per app. The app list comes from a stats API, so new apps appear on their own.
+Server-rendered with Astro on Firebase App Hosting. The home page (`/`) has my links and profiles. `/evenhub-apps/`
+lists my Even Realities G2 apps, with one page per app. The app list comes from a stats API, so new apps appear on their own.
 
 ## Run
 
