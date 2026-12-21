@@ -8,7 +8,7 @@ export const PERSON: PersonFacts = {
 	alternateName: 'wheresbebo',
 	jobTitle: 'Full stack web developer',
 	description:
-		'Full stack web developer based in Cesena, Italy. Builds consumer apps, AI-native products, utility tools, and apps for Even Realities G2 smart glasses.',
+		'Full stack web developer in Cesena, Italy. I build consumer apps, AI products, utility tools and apps for Even Realities G2 smart glasses.',
 	nationality: 'Italy',
 	address: { locality: 'Cesena', region: 'Emilia-Romagna', country: 'IT' },
 	knowsLanguage: [

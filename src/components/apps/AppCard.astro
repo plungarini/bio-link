@@ -1,8 +1,6 @@
 ---
 import type { AppListing } from '../../core/apps';
-import { appPagePath } from '../../core/apps';
 import { appTracking, linkAttributes } from '../../core/content';
-import { APPS_PAGE } from '../../config/site';
 import AppStats from './AppStats.astro';
 import './app-card.css';
 
@@ -15,39 +13,27 @@ interface Props {
 const EAGER_ICONS = 4;
 
 const { app, position } = Astro.props;
-const { name, tagline, url, color, iconUrl, stats, slug } = app;
-const pagePath = appPagePath(APPS_PAGE.path, slug);
+const { name, tagline, url, color, iconUrl, stats } = app;
 ---
 
-<div class="app-entry">
-	<a href={url} class="app-card" {...linkAttributes(url)} {...appTracking(app)}>
-		<div class="app-icon" data-color={color}>
-			{
-				iconUrl && (
-					<img
-						src={iconUrl}
-						width="26"
-						height="26"
-						alt=""
-						class="app-icon-img"
-						loading={position <= EAGER_ICONS ? 'eager' : 'lazy'}
-					/>
-				)
-			}
-		</div>
-		<div class="app-info">
-			<h2 class="app-name">{name}</h2>
-			<span class="app-desc">{tagline}</span>
-		</div>
-		<AppStats {...stats} />
-	</a>
-	<a
-		href={pagePath}
-		class="app-page-link"
-		aria-label={`${APPS_PAGE.cardLinkLabel} ${name}`}
-		data-umami-event="link_click"
-		data-umami-event-link={slug}
-		data-umami-event-category="internal"
-		data-umami-event-location="apps_grid">{APPS_PAGE.cardLinkLabel}</a
-	>
-</div>
+<a href={url} class="app-card" {...linkAttributes(url)} {...appTracking(app)}>
+	<div class="app-icon" data-color={color}>
+		{
+			iconUrl && (
+				<img
+					src={iconUrl}
+					width="26"
+					height="26"
+					alt=""
+					class="app-icon-img"
+					loading={position <= EAGER_ICONS ? 'eager' : 'lazy'}
+				/>
+			)
+		}
+	</div>
+	<div class="app-info">
+		<h2 class="app-name">{name}</h2>
+		<span class="app-desc">{tagline}</span>
+	</div>
+	<AppStats {...stats} />
+</a>
