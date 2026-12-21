@@ -14,7 +14,7 @@ const { degraded } = Astro.props;
 
 <SectionHead
 	heading={degraded ? 'Temporarily unavailable' : 'App not found'}
-	intro={degraded ? 'This page cannot load right now, try again shortly.' : 'There is no app at this address.'}
+	intro={degraded ? "I can't load this page right now. Try again in a minute." : 'There is no app at this address.'}
 />
 <nav class="links">
 	<LinkCard title={APPS_PAGE.heading} description={SITE.host} url={APPS_PAGE.path} tracking={{}} />
