@@ -86,27 +86,6 @@
 	overflow: hidden;
 }
 
-/* A card is the link out to the Even Hub; the small link under it opens the app's own page. */
-.app-entry {
-	display: flex;
-	flex-direction: column;
-	gap: var(--sp-1);
-}
-
-.app-page-link {
-	align-self: flex-end;
-	padding: 4px var(--sp-2);
-	margin-block: -4px;
-	font-family: var(--font-mono);
-	font-size: var(--fs-micro);
-	color: var(--fg-3);
-	text-decoration: none;
-}
-
-.app-page-link:hover {
-	color: var(--fg-2);
-}
-
 .app-icon[data-color='rose'] {
 	background: var(--pastel-rose);
 }

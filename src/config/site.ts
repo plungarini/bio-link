@@ -34,7 +34,6 @@ export const SITE = {
 export const APPS_PAGE = {
 	path: '/evenhub-apps/',
 	heading: 'Even Hub - Apps',
-	cardLinkLabel: '// app page',
 	title: 'Even Realities G2 apps by Pietro Lungarini',
 	intro: 'Apps I built for Even Realities G2 smart glasses',
 	description:

@@ -24,7 +24,7 @@
 		},
 		"content_updated": {
 			"defaultValue": {
-				"value": "2026-12-18T00:00:00Z"
+				"value": "2026-12-21T00:00:00Z"
 			},
 			"description": "Set to the current UTC time whenever you change a value here (dates the pages)",
 			"valueType": "STRING"
