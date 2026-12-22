@@ -56,7 +56,7 @@ describe('home share card', () => {
 	});
 
 	it('renders a 1200x630 jpeg', async () => {
-		const png = await renderOgTree(buildHomeOgTree({ ...INPUT, avatar }));
+		const png = await renderOgTree(buildHomeOgTree({ ...INPUT, avatar: await avatar() }));
 		const meta = await sharp(png).metadata();
 		expect([meta.width, meta.height, meta.format]).toEqual([1200, 630, 'jpeg']);
 	});

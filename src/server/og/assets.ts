@@ -1,7 +1,8 @@
-import sharp from 'sharp';
 import { OG_GRAIN, OG_LAYOUT } from '../../core/og';
 import noiseUri from '../../assets/noise.webp?inline';
 import avatarUri from '../../../public/assets/avatar.jpeg?inline';
+import { loadSharp } from './libraries';
+import { once } from './once';
 
 const AVATAR_SIZE = (OG_LAYOUT.tile - OG_LAYOUT.appTile.border * 2) * 2;
 
@@ -11,18 +12,20 @@ const AVATAR_SIZE = (OG_LAYOUT.tile - OG_LAYOUT.appTile.border * 2) * 2;
  * picture is converted to sRGB once here (sharp applies the profile and drops it) at twice the size it is drawn.
  */
 async function toSrgb(uri: string): Promise<string> {
+	const sharp = await loadSharp();
 	const source = Buffer.from(uri.split(',')[1]!, 'base64');
 	const png = await sharp(source).resize(AVATAR_SIZE, AVATAR_SIZE).png().toBuffer();
 	return `data:image/png;base64,${png.toString('base64')}`;
 }
 
-export const avatar: string = await toSrgb(avatarUri);
+export const avatar = once(() => toSrgb(avatarUri));
 
 /**
  * The noise tile as a plain PNG: the tile's grey noise swung by `gain` around the card's own mean colour, so the grain
  * keeps the original card's cool cast. Satori and the SVG renderer know no CSS filters and no webp.
  */
 async function toGrain(uri: string): Promise<string> {
+	const sharp = await loadSharp();
 	const source = Buffer.from(uri.split(',')[1]!, 'base64');
 	const { data, info } = await sharp(source)
 		.resize(OG_GRAIN.tile, OG_GRAIN.tile)
@@ -39,4 +42,4 @@ async function toGrain(uri: string): Promise<string> {
 	return `data:image/png;base64,${png.toString('base64')}`;
 }
 
-export const grain: string = await toGrain(noiseUri);
+export const grain = once(() => toGrain(noiseUri));

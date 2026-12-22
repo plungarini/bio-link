@@ -10,7 +10,7 @@ describe('apps share card image', () => {
 		const apps = Array.from({ length: 12 }, (_, i) => ({ name: i % 3 ? `Birdie${i}` : 'Birdie', icon: ICON }));
 		const jpeg = await renderOgTree(
 			buildAppsOgTree({
-				avatar,
+				avatar: await avatar(),
 				address: 'bio.pietro.lungarini.it',
 				apps,
 			}),

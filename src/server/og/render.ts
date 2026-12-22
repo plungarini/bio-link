@@ -1,8 +1,7 @@
 import { createHash } from 'node:crypto';
-import satori from 'satori';
-import sharp from 'sharp';
 import { APP_OG, buildAppOgTree, type AppOgInput, type OgNode } from '../../core/og';
 import { loadOgFonts } from './fonts';
+import { loadSatori, loadSharp } from './libraries';
 
 /** Room for the home card, the apps list and every app with a margin; a JPEG is about 120 KB, so ~16 MB at most. */
 const MAX_CARDS = 128;
@@ -33,6 +32,7 @@ export function renderOgTree(tree: OgNode): Promise<Buffer> {
 }
 
 async function draw(tree: OgNode): Promise<Buffer> {
+	const [satori, sharp] = await Promise.all([loadSatori(), loadSharp()]);
 	const svg = await satori(tree as Parameters<typeof satori>[0], {
 		width: APP_OG.width,
 		height: APP_OG.height,
