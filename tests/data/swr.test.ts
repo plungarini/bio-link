@@ -176,3 +176,47 @@ describe('createCachedValue while the server starts', () => {
 		expect(await cache.get()).toBeNull();
 	});
 });
+
+describe('createCachedValue with a seed', () => {
+	function seeded(load: () => Promise<string>) {
+		let time = 0;
+		const cache = createCachedValue({ load, ttlMs: 100, maxStaleMs: 1000, retryMs: 50, seed: 'seed', now: () => time });
+		return { cache, advance: (ms: number) => (time += ms) };
+	}
+
+	it('answers the seed at once, starts one refresh, and keeps answering inside the grace', async () => {
+		const load = vi.fn(() => new Promise<string>(() => {}));
+		const { cache, advance } = seeded(load);
+		expect(await cache.get()).toBe('seed');
+		advance(1999);
+		expect(await cache.get()).toBe('seed');
+		expect(load).toHaveBeenCalledTimes(1);
+	});
+
+	it('does not wait for the refresh while the server starts', async () => {
+		Reflect.set(globalThis, Symbol.for('site.starting'), true);
+		try {
+			const { cache } = seeded(() => new Promise<string>(() => {}));
+			expect(await cache.get()).toBe('seed');
+		} finally {
+			Reflect.deleteProperty(globalThis, Symbol.for('site.starting'));
+		}
+	});
+
+	it('replaces the seed when the refresh succeeds', async () => {
+		const { cache } = seeded(async () => 'live');
+		expect(await cache.get()).toBe('seed');
+		await settle();
+		expect(await cache.get()).toBe('live');
+	});
+
+	it('after the grace waits for the refresh, and stays on the seed when it fails', async () => {
+		const load = vi.fn<() => Promise<string>>().mockRejectedValue(new Error('down'));
+		const { cache, advance } = seeded(load);
+		await cache.get();
+		await settle();
+		advance(1_000_000);
+		expect(await cache.get()).toBe('seed');
+		expect(load).toHaveBeenCalledTimes(2);
+	});
+});
