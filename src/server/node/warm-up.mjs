@@ -46,6 +46,7 @@ export async function primeBeforeListening(listener, pageTimeoutMs = PAGE_TIMEOU
 		delete globalThis[STARTING];
 		server.close();
 		server.closeAllConnections();
-		console.log(`[warm-up] done in ${Math.round(performance.now() - started)} ms (${timings.join(', ')})`);
+		const uptime = Math.round(process.uptime() * 1000);
+		console.log(`[warm-up] done in ${Math.round(performance.now() - started)} ms (${timings.join(', ')}), up ${uptime} ms`);
 	}
 }
