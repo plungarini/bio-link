@@ -18,8 +18,8 @@ const SOURCES = [
 	'src/core/seo',
 	'public',
 ];
-/** The file that stores the hash cannot be part of it. */
-const SKIPPED = new Set(['src/config/content-version.json']);
+/** The file that stores the hash cannot be part of it; the startup data is rewritten by every build and never committed. */
+const SKIPPED = new Set(['src/config/content-version.json', 'src/config/generated/startup-data.json']);
 /** The IndexNow key file is for search engines, not a page. */
 const KEY_FILE = /^public\/[a-f0-9]{32}\.txt$/;
 /** The email signature images are served from here, but no page shows them. */
