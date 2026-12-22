@@ -4,16 +4,8 @@ import {
 	applySecurityHeaders,
 	compress,
 	isPlatformOnlyHost,
-	warmShareCards,
 	withEtag,
 } from './server';
-
-/** Lets the first page request, and the cache warm-up in server.mjs, finish before the cards compete for the CPU. */
-const WARM_DELAY_MS = 5000;
-
-// The first request loads this module (server.mjs makes one at start), so every share card is drawn shortly after.
-// The timer is unref'd: it never keeps the process alive.
-if (import.meta.env.PROD && !process.env.VITEST) setTimeout(warmShareCards, WARM_DELAY_MS).unref();
 
 export const onRequest = defineMiddleware(async ({ request }, next) => {
 	const response = await withEtag(await next(), request);
