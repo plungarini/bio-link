@@ -55,6 +55,8 @@ export default defineConfig({
 	compressHTML: false,
 	vite: {
 		define: { __SECURITY_TXT_EXPIRES__: JSON.stringify(SECURITY_TXT_EXPIRES) },
+		// Bundled into the server build: loading it from node_modules reads 95 files on every start.
+		ssr: { noExternal: ['zod'] },
 		build: {
 			// Inlined CSS would otherwise carry the small font subsets as data URIs on every page.
 			assetsInlineLimit: (file) => (file.endsWith('.woff2') ? false : undefined),

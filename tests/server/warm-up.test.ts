@@ -31,7 +31,14 @@ describe('primeBeforeListening', () => {
 	it('logs how long each page took', async () => {
 		const log = vi.spyOn(console, 'log').mockImplementation(() => {});
 		await primeBeforeListening((_req, res) => res.end('ok'));
-		expect(log).toHaveBeenCalledWith(expect.stringMatching(/^\[warm-up\] done in \d+ ms \(.*\/evenhub-apps\/ \d+.*\)$/));
+		expect(log).toHaveBeenCalledWith(expect.stringMatching(/^\[warm-up\] done in \d+ ms \(.*\/evenhub-apps\/ \d+.*\), up \d+ ms$/));
+	});
+
+	it('logs the process uptime at the end of the warm-up', async () => {
+		const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+		vi.spyOn(process, 'uptime').mockReturnValue(12.345);
+		await primeBeforeListening((_req, res) => res.end('ok'));
+		expect(log).toHaveBeenCalledWith(expect.stringMatching(/, up 12345 ms$/));
 	});
 
 	it('gives up on a page that never answers, warns, and never rejects', async () => {
