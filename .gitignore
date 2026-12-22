@@ -2,6 +2,8 @@
 .docs/
 node_modules/
 dist/
+# data saved by the build for the server start (npm run data:seed)
+src/config/generated/startup-data.json
 .astro/
 .apphosting/
 .firebase/

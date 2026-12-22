@@ -38,6 +38,7 @@ describe.skipIf(!required)('page budgets (needs `npm run build`)', () => {
 	beforeAll(async () => {
 		expect(built, 'dist/server is missing: run `npm run build` first').toBe(true);
 		process.env['ASTRO_NODE_AUTOSTART'] = 'disabled';
+		process.env['STARTUP_SEED'] = 'off';
 		const { handler } = await import(pathToFileURL(join(ROOT, 'dist/server/entry.mjs')).href);
 		server = createServer(handler);
 		await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));

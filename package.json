@@ -9,6 +9,8 @@
 	},
 	"scripts": {
 		"dev": "astro dev",
+		"data:seed": "node scripts/seed-startup-data.mjs",
+		"prebuild": "npm run data:seed",
 		"build": "astro build",
 		"start": "node server.mjs",
 		"typecheck": "astro check",
