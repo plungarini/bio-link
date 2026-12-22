@@ -8,6 +8,8 @@ import type { StatsRepository } from './repository';
 export interface ApiStatsOptions {
 	url: string;
 	fallback: StatsSnapshot;
+	/** Build-time snapshot: answers at once while the live one loads. Not the fallback. */
+	seed?: StatsSnapshot;
 	fetcher?: FetchLike;
 	now?: () => number;
 }
@@ -30,7 +32,7 @@ function lifetimeOf(snapshot: StatsSnapshot, now: number): number {
 }
 
 export function createApiStatsRepository(options: ApiStatsOptions): StatsRepository {
-	const { url, fallback, fetcher, now } = options;
+	const { url, fallback, seed, fetcher, now } = options;
 	const load = async () =>
 		parseSnapshot(await fetchJson(url, { timeoutMs: 3000, ...(fetcher && { fetcher }) }));
 	const cache = createCachedValue({
@@ -39,6 +41,7 @@ export function createApiStatsRepository(options: ApiStatsOptions): StatsReposit
 		maxStaleMs: 30 * 60_000,
 		ttlFor: lifetimeOf,
 		retryMs: 30_000,
+		...(seed && { seed }),
 		...(now && { now }),
 	});
 	return {

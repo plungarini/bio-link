@@ -10,6 +10,10 @@ export interface CachedValueOptions<T> {
 	staleWaitMs?: number;
 	/** How long a read with nothing cached waits for the first load. */
 	coldWaitMs?: number;
+	/** A value known before the first read (build-time data): it answers at once and a refresh runs behind it. */
+	seed?: T;
+	/** How long the seed counts as fresh from its first read, so the refresh it starts can finish unwaited. */
+	seedGraceMs?: number;
 	now?: () => number;
 }
 
@@ -25,11 +29,27 @@ function isStarting(): boolean {
 	return Reflect.get(globalThis, STARTING) === true;
 }
 
+interface Entry<T> {
+	value: T;
+	freshUntil: number;
+	staleUntil: number;
+}
+
+/** A seed is stale until it is first read, and never past its stale window: it stays until a load replaces it. */
+function seedEntry<T>(value: T): Entry<T> {
+	return { value, freshUntil: 0, staleUntil: Infinity };
+}
+
+/**
+ * Adapters log their own failures, so the last good value stays. While the server starts no visitor waits and the
+ * load finishes before the port opens; otherwise the load keeps running and the caller answers with its fallback.
+ */
 export function createCachedValue<T>(options: CachedValueOptions<T>): CachedValue<T> {
-	const { load, ttlMs, maxStaleMs, retryMs, ttlFor, now = Date.now } = options;
-	const grace = maxStaleMs - ttlMs;
+	const { load, ttlMs, maxStaleMs, retryMs, ttlFor, now = Date.now, seed, seedGraceMs = 2000 } = options;
 	const { staleWaitMs = 600, coldWaitMs = 800 } = options;
-	let entry: { value: T; freshUntil: number; staleUntil: number } | null = null;
+	const grace = maxStaleMs - ttlMs;
+	let entry: Entry<T> | null = seed === undefined ? null : seedEntry(seed);
+	let seedPending = seed !== undefined;
 	let failedAt: number | null = null;
 	let inFlight: Promise<void> | null = null;
 
@@ -37,11 +57,10 @@ export function createCachedValue<T>(options: CachedValueOptions<T>): CachedValu
 		try {
 			const value = await load();
 			const loadedAt = now();
-			const lifetime = ttlFor ? ttlFor(value, loadedAt) : ttlMs;
-			entry = { value, freshUntil: loadedAt + lifetime, staleUntil: loadedAt + lifetime + grace };
+			const freshUntil = loadedAt + (ttlFor ? ttlFor(value, loadedAt) : ttlMs);
+			entry = { value, freshUntil, staleUntil: freshUntil + grace };
 			failedAt = null;
 		} catch {
-			// Adapters log their own failures; here the last good value simply stays.
 			failedAt = now();
 		} finally {
 			inFlight = null;
@@ -61,21 +80,25 @@ export function createCachedValue<T>(options: CachedValueOptions<T>): CachedValu
 		return entry ? entry.value : null;
 	}
 
+	/** A read with a value in hand: fresh, stale while refreshing, or past the stale window. */
+	async function readEntry(held: Entry<T>): Promise<T> {
+		const time = now();
+		if (seedPending) {
+			seedPending = false;
+			held.freshUntil = time + seedGraceMs;
+			void refresh();
+			return held.value;
+		}
+		if (time >= held.freshUntil) {
+			await (time < held.staleUntil ? waitAtMost(refresh(), staleWaitMs) : refresh());
+		}
+		return currentValue() ?? held.value;
+	}
+
 	return {
 		async get() {
-			if (entry) {
-				const time = now();
-				if (time < entry.freshUntil) return entry.value;
-				if (time < entry.staleUntil) {
-					await waitAtMost(refresh(), staleWaitMs);
-					return entry.value;
-				}
-				await refresh();
-				return entry.value;
-			}
-			// No visitor waits while the server starts, and a load still running when the port opens would stall.
+			if (entry) return readEntry(entry);
 			if (isStarting()) await refresh();
-			// Otherwise the load keeps running: the caller answers with its fallback in the meantime.
 			else await waitAtMost(refresh(), coldWaitMs);
 			return currentValue();
 		},

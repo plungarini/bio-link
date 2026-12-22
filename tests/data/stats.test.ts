@@ -185,3 +185,17 @@ describe('createApiStatsRepository', () => {
 		expect(repository.isFallback(snapshot)).toBe(false);
 	});
 });
+
+describe('createApiStatsRepository with a seed', () => {
+	const seed = parseSnapshot({ taken_at: '2026-12-12T05:17:52Z', apps: [app] });
+	const fallback = readDefaultSnapshot();
+
+	it('answers the seed at once while the live snapshot loads, and it is not the fallback', async () => {
+		const fetcher = vi.fn(() => new Promise<Response>(() => {}));
+		const repository = createApiStatsRepository({ url: 'https://stats.example.com', fallback, seed, fetcher });
+		const snapshot = await repository.getSnapshot();
+		expect(snapshot).toBe(seed);
+		expect(repository.isFallback(snapshot)).toBe(false);
+		expect(fetcher).toHaveBeenCalledTimes(1);
+	});
+});

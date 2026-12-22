@@ -3,7 +3,7 @@ import { GET as getArd } from '../../src/pages/.well-known/ard.json';
 import { GET as getRobots } from '../../src/pages/robots.txt';
 import { SITE } from '../../src/config/site';
 import { ARD_PATH } from '../../src/core/site-files';
-import { applySecurityHeaders, isPlatformOnlyHost, markdownTwin } from '../../src/server';
+import { applySecurityHeaders, isPlatformOnlyHost } from '../../src/server';
 import securityHeaders from '../../src/server/security-headers.json';
 
 const run = async (route: typeof getRobots) => (route as unknown as () => Response)();
@@ -65,16 +65,15 @@ describe('nothing blocks the crawlers (G1)', () => {
 	});
 });
 
-describe('discovery files and Markdown negotiation (G6)', () => {
+describe('discovery files and Markdown twins (G6)', () => {
 	it('serves the ARD manifest with a JSON type', async () => {
 		const res = await run(getArd as typeof getRobots);
 		expect(res.headers.get('content-type')).toMatch(/json/);
 		expect((await res.json()).entries.length).toBeGreaterThan(0);
 	});
 
-	it('answers Accept: text/markdown with the twin, as AI agents send it', () => {
-		expect(markdownTwin('GET', '/', 'text/markdown')).toBe('/index.md');
-		expect(markdownTwin('GET', '/', 'text/markdown, text/html;q=0.5')).toBe('/index.md');
-		expect(markdownTwin('GET', '/', 'text/html,*/*;q=0.8')).toBeUndefined();
+	it('advertises the Markdown twin at its own address in the ARD manifest', async () => {
+		const res = await run(getArd as typeof getRobots);
+		expect(JSON.stringify(await res.json())).toContain('index.md');
 	});
 });

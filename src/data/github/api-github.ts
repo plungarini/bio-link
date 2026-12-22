@@ -1,3 +1,4 @@
+import type { GithubProfile, GithubRepo } from '../../core/github';
 import { createCachedValue } from '../cache';
 import { fetchJson, warnOnFailure } from '../http';
 import type { FetchLike } from '../http';
@@ -9,12 +10,14 @@ export interface ApiGithubOptions {
 	user: string;
 	repo: string;
 	token?: string | undefined;
+	/** Build-time values: they answer at once while the live ones load. Not the fallback. */
+	seed?: { profile?: GithubProfile; repo?: GithubRepo };
 	fetcher?: FetchLike;
 	now?: () => number;
 }
 
 export function createApiGithubRepository(options: ApiGithubOptions): GithubRepository {
-	const { user, repo, token, fetcher, now } = options;
+	const { user, repo, token, seed, fetcher, now } = options;
 	const headers = {
 		accept: 'application/vnd.github+json',
 		'user-agent': 'bio-link',
@@ -27,12 +30,13 @@ export function createApiGithubRepository(options: ApiGithubOptions): GithubRepo
 			...(fetcher && { fetcher }),
 		});
 	// The long retry keeps a rate limited anonymous caller from asking on every request.
-	const cached = <T>(load: () => Promise<T>) =>
+	const cached = <T>(load: () => Promise<T>, seeded?: T) =>
 		createCachedValue({
 			load: warnOnFailure('github', load),
 			ttlMs: 60 * 60_000,
 			maxStaleMs: 24 * 60 * 60_000,
 			retryMs: 5 * 60_000,
+			...(seeded !== undefined && { seed: seeded }),
 			...(now && { now }),
 		});
 
@@ -47,9 +51,10 @@ export function createApiGithubRepository(options: ApiGithubOptions): GithubRepo
 		if (data.status === 'rejected') throw data.reason;
 		const owned = repos.status === 'fulfilled' ? repos.value : undefined;
 		return parseProfile(data.value, owned, defaultProfile);
-	});
+	}, seed?.profile);
 	const appsRepo = cached(async () =>
 		parseRepo(await get(`repos/${user}/${repo}`), defaultRepo),
+		seed?.repo,
 	);
 
 	return {

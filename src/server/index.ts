@@ -6,6 +6,5 @@ export type { AppsPageData } from './pages/apps';
 export type { HomePageData } from './pages/home';
 export { siteFacts } from './site-facts';
 export { compress } from './compress';
-export { markdownTwin, varyOnAccept } from './negotiate';
 export { withEtag } from './etag';
 export { applySecurityHeaders, isPlatformOnlyHost } from './security-headers';

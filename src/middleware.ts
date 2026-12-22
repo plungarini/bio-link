@@ -4,8 +4,6 @@ import {
 	applySecurityHeaders,
 	compress,
 	isPlatformOnlyHost,
-	markdownTwin,
-	varyOnAccept,
 	warmShareCards,
 	withEtag,
 } from './server';
@@ -17,10 +15,8 @@ const WARM_DELAY_MS = 5000;
 // The timer is unref'd: it never keeps the process alive.
 if (import.meta.env.PROD && !process.env.VITEST) setTimeout(warmShareCards, WARM_DELAY_MS).unref();
 
-export const onRequest = defineMiddleware(async ({ request, url }, next) => {
-	const twin = markdownTwin(request.method, url.pathname, request.headers.get('accept'));
-	const response = await withEtag(await (twin ? next(twin) : next()), request);
-	varyOnAccept(response.headers, url.pathname);
+export const onRequest = defineMiddleware(async ({ request }, next) => {
+	const response = await withEtag(await next(), request);
 	if (isPlatformOnlyHost(request.headers)) response.headers.set('X-Robots-Tag', 'noindex');
 	applySecurityHeaders(response.headers);
 	// Lets the IndexNow workflow wait until a release is live before it tells search engines.
