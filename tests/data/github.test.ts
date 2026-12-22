@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createApiGithubRepository } from '../../src/data/github';
+import { createApiGithubRepository, fallbackProfile, fallbackRepo } from '../../src/data/github';
 
 const user = { login: 'someone', name: 'Some One', bio: 'Bio', public_repos: 3 };
 
@@ -56,5 +56,18 @@ describe('repository dates', () => {
 		const loaded = await repository.getRepo();
 		expect(loaded).toMatchObject({ language: 'JavaScript', createdAt: '2025-01-02T03:04:05Z' });
 		expect(loaded.pushedAt).toBeUndefined();
+	});
+});
+
+describe('createApiGithubRepository with a seed', () => {
+	it('answers the seeds at once while the live data loads, and they are not the fallback', async () => {
+		const profile = { ...fallbackProfile('someone'), name: 'Seeded' };
+		const repo = { ...fallbackRepo('someone', 'apps'), description: 'Seeded repo' };
+		const fetcher = vi.fn(() => new Promise<Response>(() => {}));
+		const repository = createApiGithubRepository({ user: 'someone', repo: 'apps', seed: { profile, repo }, fetcher });
+		expect(await repository.getProfile()).toBe(profile);
+		expect(await repository.getRepo()).toBe(repo);
+		expect(repository.isFallback(profile)).toBe(false);
+		expect(repository.isFallback(repo)).toBe(false);
 	});
 });
