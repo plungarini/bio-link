@@ -19,7 +19,7 @@ describe('app share card image', () => {
 
 	it('paints the avatar tile in the original pink and the dots in grey', async () => {
 		const { avatar } = await import('../../src/server/og');
-		const tree = buildHomeOgTree({ name: 'P', role: 'r', avatar, address: 'a', socials: [] });
+		const tree = buildHomeOgTree({ name: 'P', role: 'r', avatar: await avatar(), address: 'a', socials: [] });
 		const { data, info } = await sharp(await renderOgTree(tree)).raw().toBuffer({ resolveWithObject: true });
 		const at = (x: number, y: number) => [...data.subarray((y * info.width + x) * info.channels).subarray(0, 3)];
 		const near = (got: number[], want: number[], tolerance = 3) =>
