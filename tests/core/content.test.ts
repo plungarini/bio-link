@@ -78,11 +78,16 @@ describe('linkAttributes', () => {
 
 describe('tracking attributes', () => {
 	it('matches the old home link markup', () => {
-		expect(home.map((link) => homeLinkTracking(link, 'main_links')).slice(0, 2)).toEqual([
+		expect(home.map((link) => homeLinkTracking(link, 'main_links')).slice(0, 4)).toEqual([
 			{
-				'data-umami-event': 'link_click',
-				'data-umami-event-link': 'github',
-				'data-umami-event-category': 'code',
+				'data-umami-event': 'project_click',
+				'data-umami-event-project': 'birdie',
+				'data-umami-event-location': 'main_links',
+				'data-umami-event-destination-type': 'product',
+			},
+			{
+				'data-umami-event': 'project_click',
+				'data-umami-event-project': 'even-hub-apps',
 				'data-umami-event-location': 'main_links',
 			},
 			{
@@ -90,6 +95,12 @@ describe('tracking attributes', () => {
 				'data-umami-event-project': 'portfolio',
 				'data-umami-event-location': 'main_links',
 				'data-umami-event-destination-type': 'demo',
+			},
+			{
+				'data-umami-event': 'link_click',
+				'data-umami-event-link': 'github',
+				'data-umami-event-category': 'code',
+				'data-umami-event-location': 'main_links',
 			},
 		]);
 	});
