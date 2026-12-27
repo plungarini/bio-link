@@ -78,7 +78,13 @@ describe('linkAttributes', () => {
 
 describe('tracking attributes', () => {
 	it('matches the old home link markup', () => {
-		expect(home.map((link) => homeLinkTracking(link, 'main_links')).slice(0, 2)).toEqual([
+		expect(home.map((link) => homeLinkTracking(link, 'main_links')).slice(0, 3)).toEqual([
+			{
+				'data-umami-event': 'project_click',
+				'data-umami-event-project': 'birdie',
+				'data-umami-event-location': 'main_links',
+				'data-umami-event-destination-type': 'product',
+			},
 			{
 				'data-umami-event': 'link_click',
 				'data-umami-event-link': 'github',
