@@ -22,6 +22,13 @@ describe('llms.txt', () => {
 		expect(text).toContain(`- [Bee](${PAGES}bee/): Bee tagline. Listing: ${HUB}b [Markdown](${PAGES}bee/index.md)`);
 	});
 
+	it('names the website of an app that has one, in both files', () => {
+		const website = 'https://a.example/';
+		const withSite = buildCatalog(snapshot(...three), [{ packageId: 'a', website }], HUB);
+		expect(buildLlmsTxt(LLMS_SUMMARY, withSite)).toContain(`Listing: ${HUB}a Website: ${website} [Markdown]`);
+		expect(buildLlmsFull(LLMS_FULL, withSite)).toContain(`- Listing: ${HUB}a\n- Website: ${website}\n`);
+	});
+
 	it('states the shared summary and real contact links', () => {
 		expect(text).toContain(`> ${SUMMARY}`);
 		expect(text).toMatch(/- \[Email\]\(mailto:[^)]+\)/);

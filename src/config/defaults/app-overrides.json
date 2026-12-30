@@ -5,7 +5,8 @@
 	},
 	{
 		"packageId": "com.plungarini.birdie",
-		"color": "sage"
+		"color": "sage",
+		"website": "https://birdielog.app/"
 	},
 	{
 		"packageId": "com.plungarini.blackjack",

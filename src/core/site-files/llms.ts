@@ -48,7 +48,7 @@ function withAppList(
 function summaryLine(app: AppListing, pageUrl: string): string {
 	const extra = topics(app);
 	const tagline = inline(app.tagline);
-	return `- [${inline(app.name)}](${pageUrl}): ${tagline}${extra && ` ${extra}`} Listing: ${app.url} [Markdown](${markdownUrl(pageUrl)})`;
+	return `- [${inline(app.name)}](${pageUrl}): ${tagline}${extra && ` ${extra}`} Listing: ${app.url}${app.website ? ` Website: ${app.website}` : ''} [Markdown](${markdownUrl(pageUrl)})`;
 }
 
 function fullSection(app: AppListing, pageUrl: string): string {
@@ -56,6 +56,7 @@ function fullSection(app: AppListing, pageUrl: string): string {
 		`- Page: ${pageUrl}`,
 		`- Markdown: ${markdownUrl(pageUrl)}`,
 		`- Listing: ${app.url}`,
+		app.website && `- Website: ${app.website}`,
 		`- Package: ${inline(app.packageId)}`,
 		categoryText(app) && `- ${categoryText(app).replace(/\.$/, '')}`,
 		tagsText(app) && `- ${tagsText(app).replace(/\.$/, '')}`,
