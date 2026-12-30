@@ -82,6 +82,14 @@ describe('buildAppJsonLd', () => {
 		});
 	});
 
+	it('names the app website as the same app, only when there is one', () => {
+		const website = 'https://a.example/';
+		const [own] = buildCatalog(snapshot(statsApp('a', 'Ay')), [{ packageId: 'a', website }], HUB).apps;
+		const nodes = (buildAppJsonLd(FACTS, appPageFacts(FACTS, own!), own!) as { '@graph': Node[] })['@graph'];
+		expect(nodes[2]).toMatchObject({ url: `${HUB}a`, sameAs: [website] });
+		expect(software).not.toHaveProperty('sameAs');
+	});
+
 	it('prefers the about text as the app description', () => {
 		expect(software!.description).toBe('The Void tagline. It counts.');
 		const bee = buildAppJsonLd(FACTS, appPageFacts(FACTS, plain!), plain!) as { '@graph': Node[] };

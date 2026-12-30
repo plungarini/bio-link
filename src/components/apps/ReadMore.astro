@@ -1,6 +1,7 @@
 ---
 import { APPS_PAGE } from '../../config/site';
 import { appPagePath, type AppListing } from '../../core/apps';
+import { appTracking, linkAttributes } from '../../core/content';
 import './read-more.css';
 
 interface Props {
@@ -8,6 +9,7 @@ interface Props {
 }
 
 const { apps } = Astro.props;
+const websites = apps.flatMap((app) => (app.website ? [{ app, url: app.website }] : []));
 ---
 
 {
@@ -25,6 +27,22 @@ const { apps } = Astro.props;
 						data-umami-event-location="read_more"
 					>
 						{name}
+					</a>
+				</>
+			))}
+		</p>
+	)
+}
+
+{
+	websites.length > 0 && (
+		<p class="read-more">
+			// on the web:
+			{websites.map(({ app, url }, index) => (
+				<>
+					{index > 0 && <span aria-hidden="true">&#183;</span>}
+					<a href={url} {...linkAttributes(url)} {...appTracking(app, 'apps_websites')}>
+						{new URL(url).host}
 					</a>
 				</>
 			))}

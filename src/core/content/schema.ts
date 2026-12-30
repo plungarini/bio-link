@@ -16,6 +16,8 @@ export const SOCIAL_ICONS = ['x', 'mail', 'instagram', 'github', 'linkedin', 'li
 /** Rejects `javascript:` and friends: these values are edited remotely and end up in hrefs. */
 const safeUrl = z.string().regex(/^(https?:\/\/|mailto:|\/(?![\/\\]))\S*$/i, 'Unsupported URL');
 
+const webUrl = z.string().regex(/^https:\/\/\S+$/i, 'Unsupported URL');
+
 export const homeLinkSchema = z.object({
 	id: z.string().min(1),
 	kind: z.enum(['card', 'referral', 'highlight']),
@@ -47,5 +49,7 @@ export const appOverrideSchema = z.object({
 	/** Longer description used by llms-full.txt. */
 	about: z.string().optional(),
 	url: safeUrl.optional(),
+	/** The app's own site, linked next to the store listing. */
+	website: webUrl.optional(),
 	hidden: z.boolean().optional(),
 });

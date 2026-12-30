@@ -65,6 +65,17 @@ describe('buildCatalog', () => {
 		expect(second).not.toHaveProperty('about');
 	});
 
+	it('takes the website from the override only', () => {
+		const website = 'https://a.example/';
+		const [a, b] = buildCatalog(
+			snapshot(statsApp('a', 'Ay', { stats: { likes: 1 } }), statsApp('b', 'Bee')),
+			[{ packageId: 'a', website }],
+			HUB,
+		).apps;
+		expect(a).toMatchObject({ website, url: `${HUB}a` });
+		expect(b).not.toHaveProperty('website');
+	});
+
 	it('takes the API description as the about text, and lets an override win', () => {
 		const described = snapshot(
 			statsApp('a', 'The Void', { description: 'From the API.' }),

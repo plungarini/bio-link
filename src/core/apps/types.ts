@@ -35,6 +35,8 @@ export interface AppListing extends StatsApp {
 	/** Kebab-case name, used as the analytics project id. */
 	slug: string;
 	url: string;
+	/** The app's own site, if it has one. */
+	website?: string;
 	color: PastelColor;
 	/** The override's text, else the API description. */
 	about?: string;

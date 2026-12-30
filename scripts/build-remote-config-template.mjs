@@ -18,7 +18,7 @@ const PARAMETERS = [
 	{
 		key: 'app_overrides',
 		file: 'app-overrides.json',
-		description: 'Order = card order. packageId, color, name, tagline, about, url, hidden (optional)',
+		description: 'Order = card order. packageId, color, name, tagline, about, url, website, hidden (optional)',
 	},
 ];
 

@@ -21,6 +21,12 @@ describe('app markdown', () => {
 		expect(md).toContain(`- Page: ${PAGES}ay/\n- Listing: ${HUB}a\n- Package: a\n- Category: Education\n- Tags: bird\n- Likes: 7`);
 	});
 
+	it('names the website of an app that has one', () => {
+		const website = 'https://a.example/';
+		const [app] = buildCatalog(snapshot(...apps), [{ packageId: 'a', website }], HUB).apps;
+		expect(buildAppMarkdown(MARKDOWN_SITE, app!)).toContain(`- Listing: ${HUB}a\n- Website: ${website}\n`);
+	});
+
 	it('cannot be made to start headings by remote text', () => {
 		const md = buildAppMarkdown(MARKDOWN_SITE, catalog(statsApp('a', 'Ay\n# X', { description: '# Boss' })).apps[0]!);
 		expect(md.match(/^# /gm)).toHaveLength(1);

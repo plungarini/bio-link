@@ -29,6 +29,7 @@ export function appNode(app: AppListing, author: { '@id': string }, language: st
 		url: app.url,
 		// The listing on the Even Hub is where the app is installed from.
 		installUrl: app.url,
+		...(app.website && { sameAs: [app.website] }),
 		inLanguage: language,
 		identifier: app.packageId,
 		...(app.createdAt && { datePublished: app.createdAt }),
