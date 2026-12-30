@@ -17,14 +17,14 @@
 		},
 		"app_overrides": {
 			"defaultValue": {
-				"value": "[{\"packageId\":\"com.plungarini.redditfeed\",\"color\":\"peach\"},{\"packageId\":\"com.plungarini.birdie\",\"color\":\"sage\"},{\"packageId\":\"com.plungarini.blackjack\",\"color\":\"lilac\"},{\"packageId\":\"com.plungarini.smokeless\",\"color\":\"clay\"},{\"packageId\":\"com.plungarini.thisday\",\"color\":\"sky\"},{\"packageId\":\"com.plungarini.phase\",\"color\":\"mint\"},{\"packageId\":\"com.plungarini.thevoid\",\"color\":\"rose\"},{\"packageId\":\"com.plungarini.quietminutes\",\"color\":\"butter\"}]"
+				"value": "[{\"packageId\":\"com.plungarini.redditfeed\",\"color\":\"peach\"},{\"packageId\":\"com.plungarini.birdie\",\"color\":\"sage\",\"website\":\"https://birdielog.app/\"},{\"packageId\":\"com.plungarini.blackjack\",\"color\":\"lilac\"},{\"packageId\":\"com.plungarini.smokeless\",\"color\":\"clay\"},{\"packageId\":\"com.plungarini.thisday\",\"color\":\"sky\"},{\"packageId\":\"com.plungarini.phase\",\"color\":\"mint\"},{\"packageId\":\"com.plungarini.thevoid\",\"color\":\"rose\"},{\"packageId\":\"com.plungarini.quietminutes\",\"color\":\"butter\"}]"
 			},
-			"description": "Order = card order. packageId, color, name, tagline, about, url, hidden (optional)",
+			"description": "Order = card order. packageId, color, name, tagline, about, url, website, hidden (optional)",
 			"valueType": "JSON"
 		},
 		"content_updated": {
 			"defaultValue": {
-				"value": "2026-12-27T00:00:00Z"
+				"value": "2026-12-30T00:00:00Z"
 			},
 			"description": "Set to the current UTC time whenever you change a value here (dates the pages)",
 			"valueType": "STRING"
