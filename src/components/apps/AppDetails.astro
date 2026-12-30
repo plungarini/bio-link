@@ -23,6 +23,16 @@ const sections = body ? parseDescription(body) : [];
 			url={app.url}
 			tracking={appTracking(app, 'app_page')}
 		/>
+		{
+			app.website && (
+				<LinkCard
+					title={new URL(app.website).host}
+					description={`The ${app.name} website`}
+					url={app.website}
+					tracking={appTracking(app, 'app_page_website')}
+				/>
+			)
+		}
 	</nav>
 	{
 		sections.length > 0 && (
