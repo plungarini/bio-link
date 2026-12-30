@@ -102,6 +102,7 @@ export function buildAppMarkdown(site: MarkdownSite, app: AppListing): string {
 		bullets([
 			`Page: ${page}`,
 			`Listing: ${app.url}`,
+			app.website && `Website: ${app.website}`,
 			`Package: ${inline(app.packageId)}`,
 			categoryText(app).replace(/\.$/, ''),
 			tagsText(app).replace(/\.$/, ''),
