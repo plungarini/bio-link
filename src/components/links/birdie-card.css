@@ -1,0 +1,114 @@
+/* ── Birdie card ──
+   A piece of Birdie's own sky: it stays light in both themes, like the site it leads to. */
+.birdie-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	overflow: hidden;
+	padding: var(--sp-5) var(--sp-5) 0;
+	background: var(--birdie-sky) url('../../assets/birdie/sky.webp?no-inline') center / cover;
+	border: 1px solid var(--birdie-border);
+	border-radius: var(--r-lg);
+	box-shadow: var(--shadow-md);
+	color: var(--birdie-ink);
+	text-decoration: none;
+	transition:
+		box-shadow var(--dur-base) var(--ease-out),
+		transform var(--dur-base) var(--ease-out);
+}
+
+.birdie-card:hover {
+	box-shadow: var(--shadow-lg);
+	transform: translateY(-2px);
+}
+
+.birdie-card:active {
+	transform: translateY(1px);
+}
+
+.birdie-card:focus-visible {
+	outline: 2px solid var(--border-focus);
+	outline-offset: 2px;
+}
+
+.birdie-title {
+	font-family: var(--font-display);
+	font-size: 30px;
+	font-weight: 800;
+	line-height: 1.08;
+	letter-spacing: var(--ls-display);
+	text-wrap: balance;
+}
+
+.birdie-desc {
+	margin-top: var(--sp-3);
+	font-size: var(--fs-body);
+	line-height: 1.45;
+}
+
+.birdie-action {
+	margin-top: var(--sp-4);
+	padding: 11px 18px;
+	background: var(--birdie-ink);
+	border-radius: var(--r-md);
+	color: var(--birdie-paper);
+	font-weight: var(--fw-strong);
+	line-height: var(--lh-snug);
+}
+
+.birdie-logo {
+	margin: 72px 0 var(--sp-5);
+}
+
+.birdie-wren {
+	position: absolute;
+	right: 0;
+	bottom: -14px;
+	width: 190px;
+	height: auto;
+}
+
+/* The song: four bars in front of the open beak. */
+.birdie-song {
+	position: absolute;
+	right: 198px;
+	bottom: 84px;
+	display: flex;
+	align-items: center;
+	gap: 3px;
+	height: 24px;
+}
+
+.birdie-song i {
+	width: 3px;
+	height: 100%;
+	background: var(--birdie-coral);
+	transform: scaleY(0.25);
+	animation: birdie-sing 900ms var(--ease-soft) infinite alternate;
+}
+
+.birdie-song i:nth-child(2) {
+	animation-delay: -300ms;
+}
+
+.birdie-song i:nth-child(3) {
+	animation-delay: -650ms;
+}
+
+.birdie-song i:nth-child(4) {
+	animation-delay: -150ms;
+}
+
+@keyframes birdie-sing {
+	to {
+		transform: scaleY(1);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.birdie-song i {
+		animation: none;
+		transform: scaleY(0.6);
+	}
+}

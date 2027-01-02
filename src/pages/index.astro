@@ -1,6 +1,7 @@
 ---
 import Footer from '../components/footer/Footer.astro';
 import GithubProfileCard from '../components/github/GithubProfileCard.astro';
+import BirdiePhotoCredit from '../components/links/BirdiePhotoCredit.astro';
 import LinkList from '../components/links/LinkList.astro';
 import Profile from '../components/profile/Profile.astro';
 import TopBar from '../components/theme/TopBar.astro';
@@ -26,5 +27,6 @@ setPageCache(Astro.response.headers, degraded);
 	</Fragment>
 	<LinkList links={homeLinks} />
 	<GithubProfileCard profile={profile} />
+	{homeLinks.some((link) => link.kind === 'birdie') && <BirdiePhotoCredit />}
 	<Fragment slot="footer"><Footer /></Fragment>
 </BaseLayout>

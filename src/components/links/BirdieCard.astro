@@ -1,0 +1,20 @@
+---
+import lockup from '../../assets/birdie/lockup.svg?url&no-inline';
+import wren from '../../assets/birdie/wren.webp?url&no-inline';
+import { linkAttributes } from '../../core/content';
+import type { LinkEntryProps } from './link-entry';
+import './birdie-card.css';
+
+type Props = LinkEntryProps;
+
+const { title, description, action, url, tracking } = Astro.props;
+---
+
+<a href={url} class="birdie-card" {...linkAttributes(url)} {...tracking}>
+	<span class="birdie-title">{title}</span>
+	<span class="birdie-desc">{description}</span>
+	{action && <span class="birdie-action">{action}</span>}
+	<img class="birdie-logo" src={lockup} alt="Birdie" width="103" height="29" />
+	<span class="birdie-song" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+	<img class="birdie-wren" src={wren} alt="" width="560" height="398" />
+</a>
