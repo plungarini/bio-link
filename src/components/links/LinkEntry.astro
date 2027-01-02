@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { link, tracking } = Astro.props;
-const { kind, title, description, note, url } = link;
+const { kind, title, description, note, action, url } = link;
 const Entry = LINK_KIND_COMPONENTS[kind];
 ---
 
@@ -16,6 +16,7 @@ const Entry = LINK_KIND_COMPONENTS[kind];
 	title={title}
 	description={description}
 	note={note}
+	action={action}
 	url={url}
 	tracking={tracking}
 />

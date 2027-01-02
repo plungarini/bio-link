@@ -53,6 +53,13 @@ describe('parseSiteContent', () => {
 	});
 });
 
+describe('homeLinkSchema', () => {
+	it('keeps the button words of the Birdie card', () => {
+		const link = { ...home[0], kind: 'birdie', action: 'Get Birdie' };
+		expect(homeLinkSchema.parse(link)).toMatchObject({ kind: 'birdie', action: 'Get Birdie' });
+	});
+});
+
 describe('linkAttributes', () => {
 	it('opens web links in a new tab', () => {
 		expect(linkAttributes('https://a.it')).toEqual({ target: '_blank', rel: 'noopener' });
