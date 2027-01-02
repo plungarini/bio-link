@@ -1,4 +1,5 @@
 import type { LinkKind } from '../../core/content';
+import BirdieCard from './BirdieCard.astro';
 import BmcCard from './BmcCard.astro';
 import type { LinkEntryProps } from './link-entry';
 import LinkCard from './LinkCard.astro';
@@ -10,4 +11,5 @@ export const LINK_KIND_COMPONENTS: Record<LinkKind, LinkKindComponent> = {
 	card: LinkCard,
 	referral: RefCard,
 	highlight: BmcCard,
+	birdie: BirdieCard,
 };

@@ -53,6 +53,12 @@ describe('parseSiteContent', () => {
 	});
 });
 
+describe('homeLinkSchema', () => {
+	it('accepts the Birdie card', () => {
+		expect(homeLinkSchema.parse({ ...home[0], kind: 'birdie' }).kind).toBe('birdie');
+	});
+});
+
 describe('linkAttributes', () => {
 	it('opens web links in a new tab', () => {
 		expect(linkAttributes('https://a.it')).toEqual({ target: '_blank', rel: 'noopener' });
@@ -78,7 +84,13 @@ describe('linkAttributes', () => {
 
 describe('tracking attributes', () => {
 	it('matches the old home link markup', () => {
-		expect(home.map((link) => homeLinkTracking(link, 'main_links')).slice(0, 4)).toEqual([
+		expect(home.map((link) => homeLinkTracking(link, 'main_links')).slice(0, 5)).toEqual([
+			{
+				'data-umami-event': 'project_click',
+				'data-umami-event-project': 'birdie-beta',
+				'data-umami-event-location': 'main_links',
+				'data-umami-event-destination-type': 'product',
+			},
 			{
 				'data-umami-event': 'project_click',
 				'data-umami-event-project': 'birdie',

@@ -20,7 +20,7 @@ const webUrl = z.string().regex(/^https:\/\/\S+$/i, 'Unsupported URL');
 
 export const homeLinkSchema = z.object({
 	id: z.string().min(1),
-	kind: z.enum(['card', 'referral', 'highlight']),
+	kind: z.enum(['card', 'referral', 'highlight', 'birdie']),
 	title: z.string().min(1),
 	description: z.string().default(''),
 	note: z.string().optional(),
