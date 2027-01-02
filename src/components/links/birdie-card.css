@@ -1,0 +1,113 @@
+/* ── Birdie card ──
+   A piece of Birdie's own sky: it stays light in both themes, like the site it leads to. */
+.birdie-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	padding: var(--sp-4) var(--sp-5) 18px;
+	background: var(--birdie-sky) url('../../assets/birdie/sky.webp?no-inline') center / cover;
+	border: 1px solid var(--birdie-border);
+	border-radius: var(--r-lg);
+	box-shadow: var(--shadow-md);
+	color: var(--birdie-ink);
+	text-decoration: none;
+	transition:
+		box-shadow var(--dur-base) var(--ease-out),
+		transform var(--dur-base) var(--ease-out);
+}
+
+.birdie-card:hover {
+	box-shadow: var(--shadow-lg);
+	transform: translateY(-2px);
+}
+
+.birdie-card:active {
+	transform: translateY(1px);
+}
+
+.birdie-card:focus-visible {
+	outline: 2px solid var(--border-focus);
+	outline-offset: 2px;
+}
+
+.birdie-title {
+	font-family: var(--font-display);
+	font-size: var(--fs-h3);
+	font-weight: 800;
+	line-height: 1.15;
+	letter-spacing: var(--ls-heading);
+}
+
+.birdie-desc {
+	max-width: 190px;
+	margin-top: 6px;
+	font-size: var(--fs-small);
+	line-height: 1.4;
+}
+
+.birdie-wren {
+	position: absolute;
+	right: 0;
+	bottom: -10px;
+	width: 112px;
+	height: auto;
+}
+
+/* The song: four bars in front of the open beak. */
+.birdie-song {
+	position: absolute;
+	right: 116px;
+	bottom: 50px;
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	height: 16px;
+}
+
+.birdie-song i {
+	width: 2px;
+	height: 100%;
+	background: var(--birdie-coral);
+	transform: scaleY(0.25);
+	animation: birdie-sing 900ms var(--ease-soft) infinite alternate;
+}
+
+.birdie-song i:nth-child(2) {
+	animation-delay: -300ms;
+}
+
+.birdie-song i:nth-child(3) {
+	animation-delay: -650ms;
+}
+
+.birdie-song i:nth-child(4) {
+	animation-delay: -150ms;
+}
+
+@keyframes birdie-sing {
+	to {
+		transform: scaleY(1);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.birdie-song i {
+		animation: none;
+		transform: scaleY(0.6);
+	}
+}
+
+@media (max-width: 359px) {
+	.birdie-desc {
+		max-width: 150px;
+	}
+
+	.birdie-wren {
+		width: 92px;
+	}
+
+	.birdie-song {
+		display: none;
+	}
+}

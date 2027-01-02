@@ -1,4 +1,5 @@
 [
+	{ "id": "birdie-beta", "kind": "birdie", "title": "Try the Birdie beta", "description": "My free app that names the birds you hear.", "url": "https://birdielog.app/download/", "enabled": true, "tracking": { "event": "project_click", "destinationType": "product" } },
 	{ "id": "birdie", "kind": "card", "title": "Birdie - AI bird identifier", "description": "Hear a bird. Get its name.", "url": "https://birdielog.app/", "enabled": true, "tracking": { "event": "project_click", "destinationType": "product" } },
 	{ "id": "even-hub-apps", "kind": "card", "title": "Even Hub - Apps", "description": "Apps I built for Even Realities glasses", "url": "/evenhub-apps/", "enabled": true, "tracking": { "event": "project_click" } },
 	{ "id": "portfolio", "kind": "card", "title": "Web Dev Portfolio", "description": "My web projects", "url": "https://pietro.lungarini.it", "enabled": true, "tracking": { "event": "project_click", "destinationType": "demo" } },

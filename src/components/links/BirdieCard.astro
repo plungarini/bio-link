@@ -1,0 +1,17 @@
+---
+import wren from '../../assets/birdie/wren.webp?url&no-inline';
+import { linkAttributes } from '../../core/content';
+import type { LinkEntryProps } from './link-entry';
+import './birdie-card.css';
+
+type Props = LinkEntryProps;
+
+const { title, description, url, tracking } = Astro.props;
+---
+
+<a href={url} class="birdie-card" {...linkAttributes(url)} {...tracking}>
+	<span class="birdie-title">{title}</span>
+	<span class="birdie-desc">{description}</span>
+	<span class="birdie-song" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+	<img class="birdie-wren" src={wren} alt="" width="560" height="398" />
+</a>

@@ -8,7 +8,7 @@ const PARAMETERS = [
 		key: 'home_links',
 		file: 'home-links.json',
 		description:
-			'List: id, kind card|referral|highlight, title, description, note, url, enabled, tracking',
+			'List: id, kind card|referral|highlight|birdie, title, description, note, url, enabled, tracking',
 	},
 	{
 		key: 'social_links',

@@ -80,6 +80,10 @@
 	--ref-note: oklch(66% 0.03 150);
 	--ref-arrow-bg: oklch(87% 0.16 148);
 	--ref-arrow-fg: oklch(20% 0.03 155);
+	--birdie-ink: #161b33;
+	--birdie-sky: #b4cff2;
+	--birdie-border: oklch(82% 0.045 255);
+	--birdie-coral: #ff6a45;
 	--focus-ring: oklch(68% 0.1 240 / 0.12);
 	--lang-typescript: oklch(65% 0.12 250);
 	--lang-javascript: oklch(86% 0.15 90);

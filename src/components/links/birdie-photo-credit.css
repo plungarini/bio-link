@@ -1,0 +1,10 @@
+.birdie-credit {
+	font-family: var(--font-mono);
+	font-size: var(--fs-micro);
+	color: var(--fg-3);
+	text-align: center;
+}
+
+.birdie-credit a {
+	color: inherit;
+}
