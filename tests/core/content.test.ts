@@ -54,9 +54,8 @@ describe('parseSiteContent', () => {
 });
 
 describe('homeLinkSchema', () => {
-	it('keeps the button words of the Birdie card', () => {
-		const link = { ...home[0], kind: 'birdie', action: 'Get Birdie' };
-		expect(homeLinkSchema.parse(link)).toMatchObject({ kind: 'birdie', action: 'Get Birdie' });
+	it('accepts the Birdie card', () => {
+		expect(homeLinkSchema.parse({ ...home[0], kind: 'birdie' }).kind).toBe('birdie');
 	});
 });
 
@@ -85,7 +84,13 @@ describe('linkAttributes', () => {
 
 describe('tracking attributes', () => {
 	it('matches the old home link markup', () => {
-		expect(home.map((link) => homeLinkTracking(link, 'main_links')).slice(0, 4)).toEqual([
+		expect(home.map((link) => homeLinkTracking(link, 'main_links')).slice(0, 5)).toEqual([
+			{
+				'data-umami-event': 'project_click',
+				'data-umami-event-project': 'birdie-beta',
+				'data-umami-event-location': 'main_links',
+				'data-umami-event-destination-type': 'product',
+			},
 			{
 				'data-umami-event': 'project_click',
 				'data-umami-event-project': 'birdie',

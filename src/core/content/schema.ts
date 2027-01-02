@@ -24,8 +24,6 @@ export const homeLinkSchema = z.object({
 	title: z.string().min(1),
 	description: z.string().default(''),
 	note: z.string().optional(),
-	/** The words on the button, for a kind that has one. */
-	action: z.string().optional(),
 	url: safeUrl,
 	enabled: z.boolean().default(true),
 	tracking: z.object({

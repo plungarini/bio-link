@@ -4,9 +4,8 @@
 	position: relative;
 	display: flex;
 	flex-direction: column;
-	align-items: flex-start;
 	overflow: hidden;
-	padding: var(--sp-5) var(--sp-5) 0;
+	padding: var(--sp-4) var(--sp-5) 18px;
 	background: var(--birdie-sky) url('../../assets/birdie/sky.webp?no-inline') center / cover;
 	border: 1px solid var(--birdie-border);
 	border-radius: var(--r-lg);
@@ -34,54 +33,40 @@
 
 .birdie-title {
 	font-family: var(--font-display);
-	font-size: 30px;
+	font-size: var(--fs-h3);
 	font-weight: 800;
-	line-height: 1.08;
-	letter-spacing: var(--ls-display);
-	text-wrap: balance;
+	line-height: 1.15;
+	letter-spacing: var(--ls-heading);
 }
 
 .birdie-desc {
-	margin-top: var(--sp-3);
-	font-size: var(--fs-body);
-	line-height: 1.45;
-}
-
-.birdie-action {
-	margin-top: var(--sp-4);
-	padding: 11px 18px;
-	background: var(--birdie-ink);
-	border-radius: var(--r-md);
-	color: var(--birdie-paper);
-	font-weight: var(--fw-strong);
-	line-height: var(--lh-snug);
-}
-
-.birdie-logo {
-	margin: 72px 0 var(--sp-5);
+	max-width: 190px;
+	margin-top: 6px;
+	font-size: var(--fs-small);
+	line-height: 1.4;
 }
 
 .birdie-wren {
 	position: absolute;
 	right: 0;
-	bottom: -14px;
-	width: 190px;
+	bottom: -10px;
+	width: 112px;
 	height: auto;
 }
 
 /* The song: four bars in front of the open beak. */
 .birdie-song {
 	position: absolute;
-	right: 198px;
-	bottom: 84px;
+	right: 116px;
+	bottom: 50px;
 	display: flex;
 	align-items: center;
-	gap: 3px;
-	height: 24px;
+	gap: 2px;
+	height: 16px;
 }
 
 .birdie-song i {
-	width: 3px;
+	width: 2px;
 	height: 100%;
 	background: var(--birdie-coral);
 	transform: scaleY(0.25);
@@ -110,5 +95,19 @@
 	.birdie-song i {
 		animation: none;
 		transform: scaleY(0.6);
+	}
+}
+
+@media (max-width: 359px) {
+	.birdie-desc {
+		max-width: 150px;
+	}
+
+	.birdie-wren {
+		width: 92px;
+	}
+
+	.birdie-song {
+		display: none;
 	}
 }
